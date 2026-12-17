@@ -1,0 +1,4314 @@
+<!DOCTYPE html>
+<html lang="mn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <title>Б.Түвшин — Портфолио &amp; 2.5D Урлан</title>
+  <meta name="description" content="Төв аймаг, Зуунмод сумын 17 настай хөгжүүлэгч Баярмагнайн Түвшингийн портфолио, 2.5D интерактив урлан болон бүтээлүүд." />
+  <meta property="og:title" content="Б.Түвшин — Портфолио &amp; 2.5D Урлан" />
+  <meta property="og:description" content="17 настай хөгжүүлэгч Баярмагнайн Түвшингийн цахим портфолио, шатрын AI боттой 2.5D тоглоом, бүтээл болон амжилтууд." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1x_pwu11gD33OtjffYmq9DpxBu0WhByAl=w1200" />
+
+  <script>
+    (function () {
+      var mode = 'dark';
+      try {
+        if (localStorage.getItem('tuvshin_luxury_theme') === 'light') {
+          mode = 'light';
+        }
+      } catch (e) {}
+      var root = document.documentElement;
+      root.classList.remove('dark', 'light');
+      root.classList.add(mode);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', mode === 'light' ? '#F3EDE2' : '#0B0B0D');
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
+  <link rel="preconnect" href="https://drive.google.com" crossorigin />
+  <link rel="dns-prefetch" href="https://lh3.googleusercontent.com" />
+  <link rel="dns-prefetch" href="https://drive.google.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0B0B0D;
+      --surface: #121216;
+      --surface-elevated: #18181E;
+      --text: #F3EDE2;
+      --text-muted: #B8B0A2;
+      --accent: #D4A853;
+      --accent-hover: #E5BC6B;
+      --accent-ink: #0B0B0D;
+      --border: rgba(243, 237, 226, 0.14);
+      --border-strong: rgba(212, 168, 83, 0.48);
+      --nav-bg: rgba(11, 11, 13, 0.9);
+      --modal-backdrop: rgba(11, 11, 13, 0.88);
+      --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.light {
+      --bg: #F3EDE2;
+      --surface: #FAF6EE;
+      --surface-elevated: #EFE7D8;
+      --text: #141311;
+      --text-muted: #4A453D;
+      --accent: #825A14;
+      --accent-hover: #6B490E;
+      --accent-ink: #FAF6EE;
+      --border: rgba(20, 19, 17, 0.18);
+      --border-strong: rgba(130, 90, 20, 0.55);
+      --nav-bg: rgba(243, 237, 226, 0.94);
+      --modal-backdrop: rgba(20, 19, 17, 0.78);
+      --card-shadow: 0 12px 32px rgba(20, 19, 17, 0.12);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 1024px) {
+      body {
+        font-size: 17px;
+      }
+    }
+
+    body.menu-locked,
+    body.modal-locked {
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    img, iframe, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 16px;
+      z-index: 2000;
+      background: var(--accent);
+      color: var(--accent-ink);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .container {
+        padding: 0 12px;
+      }
+    }
+
+    /* Loader (always dark) */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0B0B0D;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+    }
+
+    #loader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-name {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #F3EDE2;
+    }
+
+    .loader-track {
+      width: 220px;
+      height: 1px;
+      background: rgba(243, 237, 226, 0.18);
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: #D4A853;
+      transition: width 0.12s linear;
+    }
+
+    .loader-pct {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #B8B0A2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 10px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      flex-shrink: 0;
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 1px solid transparent;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      border-bottom-color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 15px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 44px;
+      min-height: 48px;
+      padding: 0 24px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 64px;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .lang-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-toggle .lang-opt.active {
+      color: var(--accent);
+    }
+
+    .lang-toggle .lang-sep {
+      opacity: 0.45;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hamburger-btn {
+      display: none;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 880;
+      background: rgba(11, 11, 13, 0.72);
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: relative;
+      z-index: 901;
+      flex-direction: column;
+      padding: 12px 24px 20px;
+      max-height: calc(100dvh - 70px);
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      transition: background-color 0.35s var(--ease);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .mobile-drawer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      gap: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links {
+        display: none;
+      }
+      .hamburger-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .btn-outline-text-full {
+        display: none;
+      }
+      .nav-lang-desktop {
+        display: none;
+      }
+      .brand {
+        font-size: 1.2rem;
+        gap: 7px;
+      }
+      .nav-inner {
+        gap: 4px;
+      }
+      .nav-actions {
+        gap: 4px;
+      }
+      .btn-outline {
+        padding: 0 11px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .brand {
+        font-size: 1.08rem;
+        gap: 6px;
+      }
+      .brand-avatar {
+        width: 32px;
+        height: 32px;
+      }
+      .nav-actions .btn-outline {
+        font-size: 12px;
+        padding: 0 9px;
+      }
+    }
+
+    @media (min-width: 461px) {
+      .btn-outline-text-short {
+        display: none;
+      }
+    }
+
+    /* Sections & Cards */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 70px;
+      transition: border-color 0.35s var(--ease);
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 36px 0;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 1024px) {
+      .eyebrow {
+        font-size: 12.5px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 768px) {
+      .section-head {
+        margin-bottom: 20px;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      overflow-wrap: break-word;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: background-color 0.35s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--card-shadow);
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px;
+      }
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image Fallback Block */
+    .img-fallback-box {
+      width: 100%;
+      height: 100%;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      background: var(--surface-elevated);
+      border: 1px dashed var(--border-strong);
+      color: var(--text-muted);
+      gap: 4px;
+    }
+
+    .img-fallback-box strong {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .img-fallback-box span {
+      font-size: 12px;
+    }
+
+    /* 1. HERO */
+    .hero-section {
+      padding: 56px 0 48px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 24px 0 32px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 6vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+      overflow-wrap: break-word;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 68ch;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-lead {
+        font-size: 17px;
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .badge-chip::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-cta .btn-outline {
+      min-height: 48px;
+      padding: 0 24px;
+    }
+
+    @media (max-width: 480px) {
+      .hero-cta {
+        order: 3;
+        margin-bottom: 16px;
+      }
+      .hero-badges {
+        order: 4;
+        margin-bottom: 0;
+      }
+      .hero-cta .btn-primary,
+      .hero-cta .btn-outline {
+        flex: 1 1 auto;
+        padding: 0 14px;
+      }
+    }
+
+    .hero-portrait-frame {
+      position: relative;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--surface);
+      max-width: 360px;
+      width: 100%;
+      margin: 0 auto;
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    @media (max-width: 480px) {
+      .hero-portrait-frame {
+        max-width: 220px;
+        padding: 8px;
+      }
+    }
+
+    .hero-portrait-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-elevated);
+    }
+
+    .hero-portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .hero-portrait-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero-portrait-meta span:last-child {
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Stats Strip after Hero */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .stats-strip {
+        margin-top: 26px;
+      }
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px 8px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Other small games strip inside Projects */
+    .other-games-strip {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .other-games-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .other-games-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .other-games-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .game-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 15px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    a.game-pill {
+      border-color: var(--border-strong);
+      transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+    }
+
+    a.game-pill:hover {
+      border-color: var(--accent);
+    }
+
+    /* 2. ABOUT (3 short 2-sentence paragraphs + 4 collapsible pillars) */
+    .about-bio {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 68ch;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    @media (min-width: 1024px) {
+      .about-bio {
+        font-size: 17px;
+      }
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pillar-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    @media (min-width: 1024px) {
+      .pillar-text,
+      .pillar-more-body {
+        font-size: 16px;
+      }
+    }
+
+    .pillar-more {
+      margin-top: 8px;
+    }
+
+    .pillar-more-summary {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .pillar-more-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .pillar-more-summary::after {
+      content: "↓";
+      transition: transform 0.25s var(--ease);
+    }
+
+    .pillar-more[open] .pillar-more-summary::after {
+      transform: rotate(180deg);
+    }
+
+    .pillar-more-body {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    @media (max-width: 780px) {
+      .pillar-more-summary {
+        display: inline-flex;
+      }
+      .pillar-more:not([open]) .pillar-more-body {
+        display: none;
+      }
+      .pillar-more[open] .pillar-more-body {
+        display: block;
+        padding-top: 4px;
+        animation: fadeSlideDown 0.3s var(--ease);
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .about-details {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 14px 22px;
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .about-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--accent);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+
+    .about-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .about-details summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .about-details[open] summary::after {
+      content: "−";
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .skill-tag {
+      padding: 6px 13px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* 3. GAME SECTION */
+    .game-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 480px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0B0B0D;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .game-stage {
+        aspect-ratio: auto;
+        height: 78vh;
+        min-height: 480px;
+        max-height: 720px;
+      }
+    }
+
+    .game-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .game-poster {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: #0B0B0D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s var(--ease), visibility 0.45s var(--ease);
+    }
+
+    .game-poster.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .game-poster img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55) blur(1px);
+    }
+
+    .game-poster-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0B0B0D;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.6vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #D4A853;
+      text-align: center;
+      padding: 16px 24px 96px;
+    }
+
+    .game-poster-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .game-start-btn {
+      min-height: 54px;
+      padding: 0 32px;
+      font-size: 16px;
+      background: #D4A853;
+      color: #0B0B0D;
+      border-color: #D4A853;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    .game-start-btn:hover {
+      background: #E5BC6B;
+      border-color: #E5BC6B;
+    }
+
+    .game-poster-fullscreen {
+      background: rgba(11, 11, 13, 0.86);
+      color: #F3EDE2;
+      border-color: rgba(212, 168, 83, 0.65);
+    }
+
+    .game-poster-fullscreen:hover {
+      background: #D4A853;
+      color: #0B0B0D;
+      border-color: #D4A853;
+    }
+
+    .game-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      background: var(--surface);
+      color: var(--text);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 16px;
+    }
+
+    .game-fallback.active {
+      display: flex;
+    }
+
+    .game-fallback-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .game-guide {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .game-guide {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .guide-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .guide-step-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 1024px) {
+      .guide-step-label {
+        font-size: 12.5px;
+      }
+      .guide-step p {
+        font-size: 16px;
+      }
+    }
+
+    .guide-step p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* 4. ACHIEVEMENTS TIMELINE */
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 24px;
+      border-left: 1px solid var(--border-strong);
+    }
+
+    @media (max-width: 600px) {
+      .timeline-list {
+        padding-left: 16px;
+        gap: 12px;
+      }
+    }
+
+    .timeline-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 680px) {
+      .timeline-card {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: -30px;
+      top: 28px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .timeline-card::before {
+        left: -22px;
+        top: 22px;
+      }
+    }
+
+    .timeline-period {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-period {
+        font-size: 12.5px;
+      }
+    }
+
+    .timeline-heading {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .timeline-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 68ch;
+    }
+
+    @media (min-width: 1024px) {
+      .timeline-body {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .timeline-body {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .timeline-thumb,
+      .timeline-icon-box {
+        display: none;
+      }
+    }
+
+    .timeline-thumb {
+      width: 120px;
+      height: 88px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      justify-self: end;
+    }
+
+    .timeline-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 5. PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+    }
+
+    .project-card {
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-media {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-elevated);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease);
+    }
+
+    .project-card:hover .project-media img {
+      transform: scale(1.03);
+    }
+
+    /* Animated GitHub Pages Invitation Preview */
+    .gh-motion-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 18%, rgba(212, 168, 83, 0.24), transparent 55%),
+        radial-gradient(circle at 82% 85%, rgba(232, 134, 154, 0.2), transparent 55%),
+        linear-gradient(145deg, #0E0E14 0%, #171522 52%, #111018 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 14px 14px;
+      overflow: hidden;
+      color: #F3EDE2;
+      user-select: none;
+    }
+
+    .gh-motion-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.22;
+      filter: saturate(1.1);
+      pointer-events: none;
+    }
+
+    .gh-browser-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(11, 11, 13, 0.72);
+      border: 1px solid rgba(243, 237, 226, 0.14);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      color: #D4CBB8;
+    }
+
+    .gh-dots {
+      display: inline-flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .gh-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(243, 237, 226, 0.35);
+    }
+
+    .gh-dots i:first-child { background: #E06C75; }
+    .gh-dots i:nth-child(2) { background: #E5C07B; }
+    .gh-dots i:nth-child(3) { background: #98C379; }
+
+    .gh-url {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      opacity: 0.92;
+    }
+
+    .gh-live-pill {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(212, 168, 83, 0.18);
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      color: #E5BC6B;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .gh-live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px #4ADE80;
+      animation: ghPulseDot 1.8s ease-in-out infinite;
+    }
+
+    .gh-invite-scene {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0 2px;
+    }
+
+    .gh-particles span {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      opacity: 0.85;
+      animation: ghFloatParticle 4.2s ease-in-out infinite;
+    }
+
+    .gh-particles span:nth-child(1) {
+      top: 14%;
+      left: 12%;
+      background: #D4A853;
+      animation-delay: 0s;
+    }
+    .gh-particles span:nth-child(2) {
+      top: 20%;
+      right: 14%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F472B6;
+      animation-delay: 0.8s;
+    }
+    .gh-particles span:nth-child(3) {
+      bottom: 16%;
+      left: 16%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #60A5FA;
+      animation-delay: 1.5s;
+    }
+    .gh-particles span:nth-child(4) {
+      bottom: 18%;
+      right: 15%;
+      background: #E5BC6B;
+      transform: rotate(25deg);
+      animation-delay: 2.1s;
+    }
+    .gh-particles span:nth-child(5) {
+      top: 48%;
+      left: 7%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #A78BFA;
+      animation-delay: 2.7s;
+    }
+    .gh-particles span:nth-child(6) {
+      top: 46%;
+      right: 8%;
+      width: 6px;
+      height: 6px;
+      background: #34D399;
+      animation-delay: 1.1s;
+    }
+
+    .gh-invite-card {
+      position: relative;
+      width: min(82%, 310px);
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(28, 26, 36, 0.94), rgba(16, 15, 22, 0.96));
+      border: 1px solid rgba(212, 168, 83, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      overflow: hidden;
+      animation: ghCardFloat 3.8s ease-in-out infinite;
+      transition: transform 0.45s var(--ease), border-color 0.35s var(--ease);
+    }
+
+    .project-card:hover .gh-invite-card {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #E5BC6B;
+    }
+
+    .gh-invite-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(212, 168, 83, 0.16) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: ghCardShimmer 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .gh-invite-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #D4A853;
+      margin-bottom: 5px;
+    }
+
+    .gh-invite-heading {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #F3EDE2;
+      margin-bottom: 6px;
+    }
+
+    .gh-invite-sub {
+      font-size: 11px;
+      color: #B8B0A2;
+      margin-bottom: 10px;
+    }
+
+    .gh-invite-btn-mock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D4A853, #E5BC6B);
+      color: #0B0B0D;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      animation: ghBtnPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes ghCardFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+      50% { transform: translateY(-6px) rotate(0.6deg); }
+    }
+
+    @keyframes ghFloatParticle {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-10px) scale(1.25); opacity: 1; }
+    }
+
+    @keyframes ghCardShimmer {
+      0%, 35% { transform: translateX(-120%); }
+      75%, 100% { transform: translateX(120%); }
+    }
+
+    @keyframes ghBtnPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(212, 168, 83, 0); }
+    }
+
+    @keyframes ghPulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .project-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .project-content {
+        padding: 18px;
+      }
+    }
+
+    .project-meta {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    @media (min-width: 1024px) {
+      .project-meta {
+        font-size: 12.5px;
+      }
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .project-summary {
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    @media (min-width: 1024px) {
+      .project-summary {
+        font-size: 16px;
+      }
+    }
+
+    /* 6. GALLERY & VIDEOS (10 unique items) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.25fr repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: stretch;
+    }
+
+    .gallery-grid .gallery-btn[data-index="0"] {
+      grid-row: 1 / span 3;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .gallery-grid .gallery-btn[data-index="0"] {
+        grid-column: span 1;
+        grid-row: span 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .gallery-grid .gallery-btn[data-index="0"] {
+        grid-column: span 2;
+        grid-row: span 1;
+        aspect-ratio: 3 / 4;
+      }
+    }
+
+    .gallery-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
+    }
+
+    .gallery-btn:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--card-shadow);
+    }
+
+    .gallery-btn img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .gallery-btn:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-btn[data-index="0"] img {
+      object-position: center 18%;
+    }
+
+    .gallery-btn[data-index="7"] img {
+      object-position: center bottom;
+    }
+
+    .gallery-label {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 24px 8px 8px;
+      background: linear-gradient(to top, rgba(11, 11, 13, 0.94) 0%, rgba(11, 11, 13, 0.72) 55%, transparent 100%);
+      color: #F3EDE2;
+      font-size: 11px;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .videos-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+
+    .video-box {
+      padding: 18px;
+    }
+
+    .video-embed {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0B0B0D;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-embed iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+      margin: 0 auto;
+    }
+
+    .video-poster {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: brightness(0.62);
+      transition: transform 0.5s var(--ease), filter 0.35s var(--ease);
+    }
+
+    .video-poster:hover img {
+      transform: scale(1.03);
+      filter: brightness(0.75);
+    }
+
+    .video-play-btn {
+      position: absolute;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 44px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: #D4A853;
+      color: #0B0B0D;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      transition: background-color 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+
+    .video-poster:hover .video-play-btn {
+      background: #E5BC6B;
+      transform: scale(1.03);
+    }
+
+    .video-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .video-title {
+      font-weight: 600;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* Invite Strip before Contact */
+    .invite-section {
+      padding: 44px 0;
+    }
+
+    @media (max-width: 768px) {
+      .invite-section {
+        padding: 28px 0;
+      }
+    }
+
+    .invite-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .invite-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .invite-text {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 56ch;
+    }
+
+    @media (min-width: 1024px) {
+      .invite-text {
+        font-size: 16px;
+      }
+    }
+
+    /* 7. CONTACT */
+    .contact-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 100%;
+    }
+
+    .contact-email-link {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    footer {
+      padding: 24px 0 36px;
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Modals (Lightbox & CV) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 900px;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      color: var(--text);
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    .lightbox-stage {
+      background: #0B0B0D;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 64dvh;
+      overflow: hidden;
+    }
+
+    .lightbox-stage img {
+      max-height: 64dvh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-stage .img-fallback-box {
+      min-height: 220px;
+      border: none;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lightbox-controls .btn-outline {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 14px;
+    }
+
+    .cv-dialog {
+      width: 100%;
+      max-width: 780px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: background-color 0.35s var(--ease), color 0.35s var(--ease);
+    }
+
+    @media (max-width: 600px) {
+      .cv-dialog {
+        padding: 18px;
+      }
+    }
+
+    .cv-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .cv-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cv-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      line-height: 1.15;
+    }
+
+    .cv-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      flex-shrink: 0;
+    }
+
+    .cv-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .cv-block {
+      margin-bottom: 20px;
+    }
+
+    .cv-block h3 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .cv-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    .cv-block li {
+      padding-left: 16px;
+      position: relative;
+      overflow-wrap: anywhere;
+    }
+
+    .cv-block li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1500;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      max-width: calc(100vw - 40px);
+      overflow-wrap: anywhere;
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .card:hover,
+      .gallery-btn:hover {
+        box-shadow: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #cvModal, #cvModal * {
+        visibility: visible;
+      }
+      #cvModal {
+        position: absolute;
+        inset: 0;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .cv-dialog {
+        max-height: none !important;
+        border: none !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+  <noscript>
+    <style>#loader { display: none !important; }</style>
+  </noscript>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Үндсэн агуулга руу шилжих</a>
+
+  <!-- Эхлэх экран -->
+  <div id="loader" role="status" aria-label="Хуудас ачаалж байна" data-i18n-aria="loader_aria">
+    <div class="loader-name" data-i18n="loader_name">ТҮВШИН</div>
+    <div class="loader-track"><i class="loader-fill" id="loaderFill"></i></div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+  </div>
+  <script>
+    (function () {
+      var loader = document.getElementById('loader');
+      var fill = document.getElementById('loaderFill');
+      var pct = document.getElementById('loaderPct');
+      var progress = 0;
+      var finished = false;
+      var interval = null;
+
+      function hideLoader() {
+        if (finished) return;
+        finished = true;
+        if (interval) clearInterval(interval);
+        if (fill) fill.style.width = '100%';
+        if (pct) pct.textContent = '100%';
+        if (loader) loader.classList.add('done');
+      }
+
+      interval = setInterval(function () {
+        progress = Math.min(100, progress + 18);
+        if (fill) fill.style.width = progress + '%';
+        if (pct) pct.textContent = progress + '%';
+        if (progress >= 100) {
+          setTimeout(hideLoader, 160);
+        }
+      }, 160);
+
+      if (document.readyState === 'complete') {
+        setTimeout(hideLoader, 300);
+      } else {
+        window.addEventListener('load', function () {
+          setTimeout(hideLoader, 300);
+        }, { once: true });
+      }
+
+      setTimeout(hideLoader, 1600);
+      setTimeout(hideLoader, 3000);
+    })();
+  </script>
+
+  <!-- Навигац -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-avatar">
+          <img
+            data-drive-id="1x_pwu11gD33OtjffYmq9DpxBu0WhByAl"
+            src="https://lh3.googleusercontent.com/d/1x_pwu11gD33OtjffYmq9DpxBu0WhByAl=w160"
+            alt="Б.Түвшин"
+            data-i18n-alt="brand_name"
+            width="68"
+            height="68"
+            loading="eager"
+            decoding="async"
+            referrerpolicy="no-referrer"
+            data-fallback-title="Б.Т"
+            data-fallback-sub=""
+          />
+        </span>
+        <span data-i18n="brand_name">Б.Түвшин</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Үндсэн цэс" data-i18n-aria="nav_aria">
+        <a href="#about" data-i18n="nav_about">Миний тухай</a>
+        <a href="#game" data-i18n="nav_game">Тоглоом</a>
+        <a href="#achievements" data-i18n="nav_achievements">Амжилт</a>
+        <a href="#projects" data-i18n="nav_projects">Бүтээл</a>
+        <a href="#media" data-i18n="nav_media">Зураг</a>
+        <a href="#contact" data-i18n="nav_contact">Холбоо барих</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-outline" id="openCvNavBtn">
+          <span class="btn-outline-text-full" data-i18n="nav_cv">Миний Замнал</span>
+          <span class="btn-outline-text-short" data-i18n="nav_cv_short">Замнал</span>
+        </button>
+
+        <button type="button" class="lang-toggle nav-lang-desktop" id="langToggleBtn" aria-label="Хэл солих / Switch language">
+          <span class="lang-opt active" data-lang-opt="mn">МН</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Өнгөний горим солих" title="Харанхуй / Гэгээлэг горим" data-i18n-aria="theme_aria" data-i18n-title="theme_title">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="iconMoon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button type="button" class="icon-btn hamburger-btn" id="mobileMenuBtn" aria-label="Цэс нээх" aria-expanded="false" aria-controls="mobileDrawer" data-i18n-aria="menu_aria">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Гар утасны цэс" data-i18n-aria="mobile_nav_aria">
+      <a href="#about" data-i18n="nav_about">Миний тухай</a>
+      <a href="#game" data-i18n="nav_game">Тоглоом</a>
+      <a href="#achievements" data-i18n="nav_achievements">Амжилт</a>
+      <a href="#projects" data-i18n="nav_projects">Бүтээл</a>
+      <a href="#media" data-i18n="nav_media">Зураг</a>
+      <a href="#contact" data-i18n="nav_contact">Холбоо барих</a>
+      <div class="mobile-drawer-footer">
+        <span style="font-size: 13px; color: var(--text-muted);" data-i18n="lang_label">Хэл / Language</span>
+        <button type="button" class="lang-toggle" id="langToggleMobileBtn" aria-label="Хэл солих / Switch language">
+          <span class="lang-opt active" data-lang-opt="mn">МН</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+
+  <main id="main-content">
+    <!-- 1. HERO -->
+    <section id="hero" class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow" data-i18n="hero_eyebrow">17 настай хөгжүүлэгч · 2026</span>
+            <h1 class="hero-title" data-i18n="hero_title">Баярмагнайн Түвшин</h1>
+            <p class="hero-lead" data-i18n="hero_lead">
+              17 настай хөгжүүлэгч (Төв аймаг, Зуунмод сум). Шатрын логик, модон машины инженерчлэл болон хиймэл оюуны тусламжтай бүтээсэн 2.5D интерактив урлангаа танилцуулж байна.
+            </p>
+
+            <div class="hero-badges">
+              <span class="badge-chip" data-i18n="badge_chess">Шатрын Аварга</span>
+              <span class="badge-chip" data-i18n="badge_dudu">Дүдү Машин Аймгийн 1-р байр</span>
+              <span class="badge-chip" data-i18n="badge_national">Бүтээлийн Уралдаан Улсын III байр</span>
+            </div>
+
+            <div class="hero-cta">
+              <a href="#game" class="btn-primary" data-i18n="cta_play">Тоглоом тоглох</a>
+              <button type="button" class="btn-outline" id="openCvHeroBtn" data-i18n="cta_cv">Миний Замнал</button>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <figure class="hero-portrait-frame">
+              <div class="hero-portrait-wrap">
+                <img
+                  data-drive-id="1x_pwu11gD33OtjffYmq9DpxBu0WhByAl"
+                  src="https://lh3.googleusercontent.com/d/1x_pwu11gD33OtjffYmq9DpxBu0WhByAl=w800"
+                  alt="Миний хөрөг зураг"
+                  data-i18n-alt="portrait_alt"
+                  width="480"
+                  height="600"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  data-fallback-title="Б.ТҮВШИН"
+                  data-fallback-sub="17 настай хөгжүүлэгч · Хүмүүн 2-р сургууль"
+                />
+              </div>
+              <figcaption class="hero-portrait-meta">
+                <span data-i18n="portrait_club">Зуунмод · ХУРДАН IT Клуб</span>
+                <span data-i18n="portrait_grade">17 настай</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="stats-strip reveal" aria-label="Товч үзүүлэлтүүд" data-i18n-aria="stats_aria">
+          <div class="stat-item">
+            <span class="stat-num" data-i18n="stat_1_num" data-count-target="7">7</span>
+            <span class="stat-label" data-i18n="stat_1">Амжилт</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">2024–2026</span>
+            <span class="stat-label" data-i18n="stat_2">Бүтээлч жил</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-count-target="4">4</span>
+            <span class="stat-label" data-i18n="stat_3">Бүтээсэн тоглоом (жижиг хэмжээний)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. МИНИЙ ТУХАЙ -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="about_eyebrow">01 · Танилцуулга</span>
+            <h2 class="section-title" data-i18n="about_title">Миний тухай</h2>
+          </div>
+        </div>
+
+        <div class="about-bio reveal">
+          <p data-i18n="about_p1">
+            Би Төв аймгийн Зуунмод сумын Хүмүүн 2-р сургуулийн сурагч, "ХУРДАН" IT клубийн гишүүн (17 настай). Чөлөөт цагаараа шатар тоглож, веб болон тоглоом хөгжүүлж, модон загварын машин угсардаг.
+          </p>
+          <p data-i18n="about_p2">
+            Аливаа сонирхсон зүйлдээ тууштай хандаж, алдаанаасаа суралцан эцсийг нь үзэх нь миний гол зарчим. Өвөөтэйгөө шатар тоглож, аавыгаа дагаж уралдаан үзсэн маань өнөөдрийн бүтээл хийх сонирхлын эхлэл болсон.
+          </p>
+          <p data-i18n="about_p3">
+            Миний зорилго бол код бичих суурийг бусдад ойлгомжтой зааж, хиймэл оюуны инженерчлэлийг эзэмших явдал юм. Цаашид Монголдоо хэрэгцээтэй програм хангамж хөгжүүлэхийг зорьж байна.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="card reveal">
+            <div class="pillar-num">01</div>
+            <h3 class="pillar-title" data-i18n="p1_title">Шатар</h3>
+            <p class="pillar-text" data-i18n="p1_text">
+              Шатрыг анх өвөөтэйгөө тоглож эхэлсэн бөгөөд өвөөгөө хэрхэн хожих тухай бодсон нь надад тэвчээр, урьдчилан тооцоолох чадварыг суулгасан.
+            </p>
+            <details class="pillar-more">
+              <summary class="pillar-more-summary" data-i18n="read_more">Цааш унших</summary>
+              <p class="pillar-more-body" data-i18n="p1_more">
+                Сургуулийн тэмцээнд 3-р байраас эхэлж, улмаар 2-р байр, 1-р байрт шалгарсан.
+              </p>
+            </details>
+          </article>
+
+          <article class="card reveal">
+            <div class="pillar-num">02</div>
+            <h3 class="pillar-title" data-i18n="p2_title">Код</h3>
+            <p class="pillar-text" data-i18n="p2_text">
+              Төв аймгийн мэдээллийн технологийн 'ХУРДАН' клубт багаараа нэгдэн веб хөгжүүлэлтийн суурийг тууштай судалж эхэлсэн.
+            </p>
+            <details class="pillar-more">
+              <summary class="pillar-more-summary" data-i18n="read_more">Цааш унших</summary>
+              <p class="pillar-more-body" data-i18n="p2_more">
+                Бид CSS, JavaScript сурч Төв аймгийн багийн тэмцээнд 3-р байр эзэлсэн бөгөөд үүний дараа C++ хэл рүү орсон.
+              </p>
+            </details>
+          </article>
+
+          <article class="card reveal">
+            <div class="pillar-num">03</div>
+            <h3 class="pillar-title" data-i18n="p3_title">Уралдаан (Дүдү машин)</h3>
+            <p class="pillar-text" data-i18n="p3_text">
+              Аавыгаа дагаж уралдаан үзсээр техник, хурдны спортод татагдаж модон загварын "Дүдү машин" бүтээсэн.
+            </p>
+            <details class="pillar-more">
+              <summary class="pillar-more-summary" data-i18n="read_more">Цааш унших</summary>
+              <p class="pillar-more-body" data-i18n="p3_more">
+                Төв аймагтаа түрүүлээд Найрамдал зусланд болсон улсын тэмцээнд оролцсон нь надад өрсөлдөгчөө хүндлэх, анхаарлаа төвлөрүүлэх туршлага өгсөн.
+              </p>
+            </details>
+          </article>
+
+          <article class="card reveal">
+            <div class="pillar-num">04</div>
+            <h3 class="pillar-title" data-i18n="p4_title">Зорилго</h3>
+            <p class="pillar-text" data-i18n="p4_text">
+              Бусдад код бичих суурийг ойлгомжтой заахаас гадна хиймэл оюуны инженерчлэлийг бодитоор эзэмших нь миний зорилго.
+            </p>
+            <details class="pillar-more">
+              <summary class="pillar-more-summary" data-i18n="read_more">Цааш унших</summary>
+              <p class="pillar-more-body" data-i18n="p4_more">
+                Сурсан мэдлэгээ ашиглан Монголдоо хэрэгцээтэй програм хангамж бүтээхийг зорьж байна.
+              </p>
+            </details>
+          </article>
+        </div>
+
+        <details class="about-details reveal">
+          <summary data-i18n="skills_summary">Эзэмшиж буй ур чадвар ба технологиуд</summary>
+          <div class="skills-row">
+            <span class="skill-tag">HTML5 &amp; CSS3</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag" data-i18n="skill_cpp">C++ Суурь</span>
+            <span class="skill-tag" data-i18n="skill_canvas">2.5D Canvas &amp; Тоглоомын логик</span>
+            <span class="skill-tag" data-i18n="skill_wood">Модон инженерчлэл (Дүдү машин)</span>
+            <span class="skill-tag" data-i18n="skill_chess">Шатрын тактик</span>
+            <span class="skill-tag" data-i18n="skill_english">Англи хэл (Jolly Teens Honors)</span>
+            <span class="skill-tag" data-i18n="skill_ucmas">UCMAS Хурдан тооцоолол</span>
+            <span class="skill-tag">GitHub</span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 3. ТОГЛООМ -->
+    <section id="game">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="game_eyebrow">02 · Интерактив Урлан</span>
+            <h2 class="section-title" data-i18n="game_title">2.5D Урлан ба Шатрын AI Бот</h2>
+          </div>
+          <a href="./game.html?lang=mn&amp;theme=dark" target="_blank" rel="noopener noreferrer" class="btn-outline game-external-link" data-i18n="game_fullscreen">Бүтэн дэлгэцээр нээх ↗</a>
+        </div>
+
+        <div class="game-stage reveal" id="gameStage">
+          <div class="game-poster" id="gamePoster">
+            <div class="game-poster-fallback" id="gamePosterFallback" data-i18n="game_poster_title">Б.ТҮВШИН · 2.5D УРЛАН</div>
+            <img
+              id="gamePosterImg"
+              src="./game-shot.jpg"
+              alt="2.5D Интерактив Урлангийн урьдчилсан зураг"
+              data-i18n-alt="game_poster_alt"
+              width="960"
+              height="600"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="game-poster-actions">
+              <button type="button" class="btn-primary game-start-btn" id="startGameBtn" data-i18n="game_start">▶ Тоглож эхлэх</button>
+              <a href="./game.html?lang=mn&amp;theme=dark" target="_blank" rel="noopener noreferrer" class="btn-outline game-poster-fullscreen game-external-link" data-i18n="game_fullscreen">Бүтэн дэлгэцээр нээх ↗</a>
+            </div>
+          </div>
+
+          <iframe
+            id="gameIframe"
+            title="Баярмагнайн Түвшингийн 2.5D Интерактив Тоглоом"
+            data-i18n-title="game_iframe_title"
+            allow="fullscreen"
+          ></iframe>
+
+          <div class="game-fallback" id="gameFallback" role="alert">
+            <p data-i18n="game_fallback_msg">Тоглоомын цонх ачаалахад саатал гарлаа. Доорх холбоосоор шууд нээж тоглоно уу.</p>
+            <div class="game-fallback-actions">
+              <button type="button" class="btn-outline" id="retryGameBtn" data-i18n="game_retry">Дахин ачаалах</button>
+              <a href="./game.html?lang=mn&amp;theme=dark" target="_blank" rel="noopener noreferrer" class="btn-primary game-external-link" data-i18n="game_fullscreen">Бүтэн дэлгэцээр нээх ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-guide reveal">
+          <div class="guide-step">
+            <span class="guide-step-label" data-i18n="guide_1_label">Удирдлага</span>
+            <p data-i18n-html="guide_1_text">Дэлгэц дээр дарж эсвэл <strong>WASD / сумтай товчоор</strong> 2.5D урлан дотор чөлөөтэй алхана.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-label" data-i18n="guide_2_label">Даалгавар</span>
+            <p data-i18n="guide_2_text">Турник дээр суниаж, сагсан бөмбөг шидэн, урлан дахь миний түүхийн самбаруудтай танилцана.</p>
+          </div>
+          <div class="guide-step">
+            <span class="guide-step-label" data-i18n="guide_3_label">Шатрын Бот</span>
+            <p data-i18n="guide_3_text">Урлангийн шатрын ширээнд ойртож харилцан үйлдэл хийснээр 2 үе шаттай шатрын ботыг нээж тоглоно.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. АМЖИЛТ -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="ach_eyebrow">03 · Тэмцээн &amp; Гэрчилгээ</span>
+            <h2 class="section-title" data-i18n="ach_title">Амжилтын Он Цагийн Хэлхээс</h2>
+          </div>
+        </div>
+
+        <div class="timeline-list">
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period">2025 &amp; 2026.12.10</span>
+              <h3 class="timeline-heading" data-i18n="ach_1_head">Сургуулийн 11-12-р ангийн шатрын аварга, алтан медаль</h3>
+              <p class="timeline-body" data-i18n="ach_1_body">Хүмүүн 2-р сургуулийн ахлах ангийн шатрын аварга шалгаруулах тэмцээнд түрүүлж алтан медаль хүртсэн.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2"
+                src="https://lh3.googleusercontent.com/d/1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2=w400"
+                alt="Тэмцээний шагнал гардуулах мөч"
+                data-i18n-alt="gal_1"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="АЛТАН МЕДАЛЬ"
+                data-fallback-sub="Шатрын аварга"
+              />
+            </div>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period">2026.04</span>
+              <h3 class="timeline-heading" data-i18n="ach_2_head">"Дүдү машин" Төв аймгийн 1-р байр, алтан медаль</h3>
+              <p class="timeline-body" data-i18n="ach_2_body">Төв аймгийн аварга шалгаруулах модон машины уралдаанд 1-р байр эзэлж алтан медаль хүртсэн.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="1Dum2IVRiLC96pOHVwlwTRh87ulMriFxc"
+                src="https://lh3.googleusercontent.com/d/1Dum2IVRiLC96pOHVwlwTRh87ulMriFxc=w400"
+                alt="Дүдү машин Төв аймгийн 1-р байр, алтан медаль"
+                data-i18n-alt="ach_2_head"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                style="object-position: center bottom;"
+                data-fallback-title="ДҮДҮ МАШИН"
+                data-fallback-sub="Аймгийн 1-р байр"
+              />
+            </div>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period">2026.05</span>
+              <h3 class="timeline-heading" data-i18n="ach_3_head">"Дүдү машин" улсын тэмцээнд Найрамдал зусланд оролцсон</h3>
+              <p class="timeline-body" data-i18n="ach_3_body">Найрамдал зусланд зохион байгуулагдсан улсын аварга шалгаруулах тэмцээнд Төв аймгаа төлөөлөн уралдсан.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi"
+                src="https://lh3.googleusercontent.com/d/1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi=w400"
+                alt="Улсын тэмцээний үеэр Найрамдал зусланд"
+                data-i18n-alt="gal_2"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="НАЙРАМДАЛ ЗУСЛАН"
+                data-fallback-sub="Улсын тэмцээн"
+              />
+            </div>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period" data-i18n="ach_4_period">Улсын II даваа</span>
+              <h3 class="timeline-heading" data-i18n="ach_4_head">"Бүтээлийн уралдаан" Улсын III байр, хүрэл медаль</h3>
+              <p class="timeline-body" data-i18n="ach_4_body">Улсын II давааны бүтээлийн уралдаанд өөрийн бүтээлч шийдлээр оролцож III байр, хүрэл медалийн эзэн болсон.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV"
+                src="https://lh3.googleusercontent.com/d/1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV=w400"
+                alt="Бүтээлийн уралдааны өргөмжлөл"
+                data-i18n-alt="ach_4_alt"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="УЛСЫН III БАЙР"
+                data-fallback-sub="Хүрэл медаль"
+              />
+            </div>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period" data-i18n="ach_5_period">Аймгийн тэмцээн</span>
+              <h3 class="timeline-heading" data-i18n="ach_5_head">Төв аймгийн CSS, JavaScript багийн тэмцээн · 3-р байр</h3>
+              <p class="timeline-body" data-i18n="ach_5_body">Дөрвөн хүний бүрэлдэхүүнтэй багаар веб хөгжүүлэлтийн даалгавар гүйцэтгэж Төв аймагтаа 3-р байр эзэлсэн.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="1JzfLiWfpwagazNIIIEGHr_6zTUzXSJ5G"
+                src="https://lh3.googleusercontent.com/d/1JzfLiWfpwagazNIIIEGHr_6zTUzXSJ5G=w400"
+                alt="Веб хөгжүүлэлтийн багийн бүтээл"
+                data-i18n-alt="ach_5_alt"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="CSS &amp; JS"
+                data-fallback-sub="Аймгийн 3-р байр"
+              />
+            </div>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period" data-i18n="ach_6_period">2024–2025 хичээлийн жил</span>
+              <h3 class="timeline-heading" data-i18n="ach_6_head">The Academy of English, Jolly Teens 1-2 төгссөн</h3>
+              <p class="timeline-body" data-i18n="ach_6_body">Англи хэлний Jolly Teens 1-2 шатны хөтөлбөрийг онц дүнтэй дүүргэсэн.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="18rkArwUixi3dgSDFj888J9gv2vkluwZR"
+                src="https://lh3.googleusercontent.com/d/18rkArwUixi3dgSDFj888J9gv2vkluwZR=w400"
+                alt="The Academy of English, Jolly Teens 1-2 төгссөн"
+                data-i18n-alt="ach_6_head"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="JOLLY TEENS"
+                data-fallback-sub="Англи хэл"
+              />
+            </div>
+          </article>
+
+          <article class="card timeline-card reveal">
+            <div>
+              <span class="timeline-period" data-i18n="ach_7_period">Оюуны хөгжил</span>
+              <h3 class="timeline-heading" data-i18n="ach_7_head">UCMAS оюуны хөгжлийн хөтөлбөрийн гэрчилгээ</h3>
+              <p class="timeline-body" data-i18n="ach_7_body">UCMAS хурдан тооцоолол, оюуны хөгжлийн хөтөлбөрийг амжилттай дүүргэж гэрчилгээ авсан.</p>
+            </div>
+            <div class="timeline-thumb">
+              <img
+                data-drive-id="1XKWJ4fZ4F5i-uofb9Bif1p7ccCRDXKuh"
+                src="https://lh3.googleusercontent.com/d/1XKWJ4fZ4F5i-uofb9Bif1p7ccCRDXKuh=w400"
+                alt="UCMAS оюуны хөгжлийн хөтөлбөрийн гэрчилгээ"
+                data-i18n-alt="ach_7_head"
+                width="256"
+                height="192"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="UCMAS"
+                data-fallback-sub="Гэрчилгээ"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. БҮТЭЭЛ -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="proj_eyebrow">04 · Хөгжүүлсэн Төслүүд</span>
+            <h2 class="section-title" data-i18n="proj_title">Бүтээлүүд</h2>
+          </div>
+          <a href="https://github.com/sysbbbue" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="proj_github">GitHub Профайл ↗</a>
+        </div>
+
+        <div class="projects-grid">
+          <article class="card project-card reveal">
+            <div class="project-media">
+              <img
+                data-drive-id="1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y"
+                src="https://lh3.googleusercontent.com/d/1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y=w800"
+                alt="2.5D Интерактив Урлан тоглоомын дэлгэцийн зураг"
+                data-i18n-alt="proj_1_alt"
+                width="640"
+                height="400"
+                loading="eager"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                data-fallback-title="2.5D УРЛАН"
+                data-fallback-sub="./game.html"
+              />
+            </div>
+            <div class="project-content">
+              <div>
+                <div class="project-meta" data-i18n="proj_1_meta">Тоглоом &amp; Интерактив орчин</div>
+                <h3 class="project-name" data-i18n="proj_1_name">2.5D Интерактив Урлан</h3>
+                <p class="project-summary" data-i18n="proj_1_desc">
+                  Шатар, сагсан бөмбөг болон миний түүхийн хэсгүүдийг нэг өрөөнд нэгтгэсэн 2.5D хөтөч дээрх тоглоом. Зохиомж, агуулгыг өөрөө боловсруулж, хиймэл оюуны тусламжтайгаар кодыг нь бүтээсэн.
+                </p>
+              </div>
+              <div>
+                <a href="./game.html?lang=mn&amp;theme=dark" target="_blank" rel="noopener noreferrer" class="btn-primary game-external-link" data-i18n="proj_1_cta">Шууд тоглох ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project-card reveal">
+            <a href="https://sysbbbue.github.io/Torson-odriin-urilga/" target="_blank" rel="noopener noreferrer" class="project-media" aria-label="Интерактив Урилгын Веб — GitHub Pages дээр нээх" data-i18n-aria="proj_2_alt">
+              <div class="gh-motion-stage">
+                <img
+                  class="gh-motion-bg"
+                  data-drive-id="1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj"
+                  src="https://lh3.googleusercontent.com/d/1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj=w640"
+                  alt=""
+                  aria-hidden="true"
+                  width="640"
+                  height="400"
+                  loading="eager"
+                  decoding="async"
+                  referrerpolicy="no-referrer"
+                  data-fallback-title="GITHUB PAGES"
+                  data-fallback-sub="Torson-odriin-urilga"
+                />
+                <div class="gh-browser-bar">
+                  <span class="gh-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="gh-url">sysbbbue.github.io/Torson-odriin-urilga/</span>
+                  <span class="gh-live-pill">LIVE</span>
+                </div>
+                <div class="gh-invite-scene">
+                  <div class="gh-particles" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="gh-invite-card">
+                    <span class="gh-invite-tag" data-i18n="gh_inv_tag">✨ Цахим Урилга</span>
+                    <div class="gh-invite-heading" data-i18n="gh_inv_title">Төрсөн Өдрийн Урилга</div>
+                    <div class="gh-invite-sub" data-i18n="gh_inv_sub">Хөдөлгөөнт анимаци · GitHub Pages</div>
+                    <span class="gh-invite-btn-mock" data-i18n="gh_inv_btn">Урилга нээх ↗</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+            <div class="project-content">
+              <div>
+                <div class="project-meta" data-i18n="proj_2_meta">Веб Хөгжүүлэлт</div>
+                <h3 class="project-name" data-i18n="proj_2_name">Интерактив Урилгын Веб</h3>
+                <p class="project-summary" data-i18n="proj_2_desc">
+                  Төрсөн өдрийн урилгыг цахим хэлбэрт шилжүүлж, хөдөлгөөнтэй элементүүдтэй болгон хийсэн веб хуудас. Санаагаа өөрөө гаргаж, хиймэл оюуны тусламжтайгаар кодлон GitHub Pages дээр байршуулсан.
+                </p>
+              </div>
+              <div>
+                <a href="https://sysbbbue.github.io/Torson-odriin-urilga/" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="proj_2_cta">Урилга нээх ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="card other-games-strip reveal">
+          <div class="other-games-head">
+            <div>
+              <h3 class="other-games-title" data-i18n="other_games_title">Бусад жижиг тоглоомууд</h3>
+              <p class="other-games-sub" data-i18n="other_games_sub">Миний бусад жижиг хэмжээний тоглоомууд GitHub дээр</p>
+            </div>
+            <a href="https://github.com/sysbbbue" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="other_games_cta">GitHub дээр үзэх ↗</a>
+          </div>
+          <div class="game-pills-row">
+            <span class="game-pill">royalll</span>
+            <span class="game-pill">royal-game</span>
+            <span class="game-pill">Game1</span>
+            <a href="./game.html?lang=mn&amp;theme=dark" target="_blank" rel="noopener noreferrer" class="game-pill game-external-link"><span data-i18n="proj_1_name">2.5D Интерактив Урлан</span> ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ЗУРАГ, БИЧЛЭГ (10 өөр зураг) -->
+    <section id="media">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="media_eyebrow">05 · Архив &amp; Дүрс Бичлэг</span>
+            <h2 class="section-title" data-i18n="media_title">Зураг ба Бичлэг</h2>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <button type="button" class="gallery-btn reveal" data-index="0" aria-label="Миний хөрөг зураг" data-i18n-aria="gal_0">
+            <img
+              data-drive-id="1x_pwu11gD33OtjffYmq9DpxBu0WhByAl"
+              src="https://lh3.googleusercontent.com/d/1x_pwu11gD33OtjffYmq9DpxBu0WhByAl=w640"
+              alt="Миний хөрөг зураг"
+              data-i18n-alt="gal_0"
+              width="480"
+              height="600"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="МИНИЙ ХӨРӨГ"
+              data-fallback-sub="17 настай"
+            />
+            <span class="gallery-label" data-i18n="gal_0">Миний хөрөг</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="1" aria-label="Шатрын аварга шалгаруулах тэмцээний шагнал гардуулах мөч" data-i18n-aria="gal_1">
+            <img
+              data-drive-id="1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2"
+              src="https://lh3.googleusercontent.com/d/1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2=w640"
+              alt="Шатрын аварга шалгаруулах тэмцээний шагнал гардуулах мөч"
+              data-i18n-alt="gal_1"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="ШАГНАЛ ГАРДУУЛАХ МӨЧ"
+              data-fallback-sub="Шатрын аварга"
+            />
+            <span class="gallery-label" data-i18n="gal_1">Тэмцээний шагнал гардуулах мөч</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="2" aria-label="Дүдү машины улсын тэмцээний үеэр Найрамдал зусланд" data-i18n-aria="gal_2">
+            <img
+              data-drive-id="1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi"
+              src="https://lh3.googleusercontent.com/d/1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi=w640"
+              alt="Дүдү машины улсын тэмцээний үеэр Найрамдал зусланд"
+              data-i18n-alt="gal_2"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="НАЙРАМДАЛ ЗУСЛАН"
+              data-fallback-sub="Улсын тэмцээн"
+            />
+            <span class="gallery-label" data-i18n="gal_2">Улсын тэмцээний үеэр Найрамдал зусланд</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="3" aria-label="2.5D Интерактив урлан ба тоглоомын орчин" data-i18n-aria="gal_3">
+            <img
+              data-drive-id="1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y"
+              src="https://lh3.googleusercontent.com/d/1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y=w640"
+              alt="2.5D Интерактив урлан ба тоглоомын орчин"
+              data-i18n-alt="gal_3"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="2.5D УРЛАН"
+              data-fallback-sub="Тоглоомын орчин"
+            />
+            <span class="gallery-label" data-i18n="gal_3">2.5D Урлан, тоглоомын орчин</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="4" aria-label="Хиймэл оюуны тусламжтай бүтээсэн интерактив вебийн орон зай" data-i18n-aria="gal_4">
+            <img
+              data-drive-id="1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj"
+              src="https://lh3.googleusercontent.com/d/1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj=w640"
+              alt="Хиймэл оюуны тусламжтай бүтээсэн интерактив вебийн орон зай"
+              data-i18n-alt="gal_4"
+              width="480"
+              height="360"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="AI УРЛАН"
+              data-fallback-sub="Бүтээлч орон зай"
+            />
+            <span class="gallery-label" data-i18n="gal_4">Миний AI урлан, бүтээлч орон зай</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="5" aria-label="Модон загварын Дүдү машины уралдааны зам" data-i18n-aria="gal_5">
+            <img
+              data-drive-id="1_t58DHX_EMzvNXArjBe4OBZub0rc9wwW"
+              src="https://lh3.googleusercontent.com/d/1_t58DHX_EMzvNXArjBe4OBZub0rc9wwW=w640"
+              alt="Модон загварын Дүдү машины уралдааны зам"
+              data-i18n-alt="gal_5"
+              width="480"
+              height="360"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="УРАЛДААНЫ ЗАМ"
+              data-fallback-sub="Дүдү машин"
+            />
+            <span class="gallery-label" data-i18n="gal_5">Дүдү машины уралдааны зам</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="6" aria-label="Бүтээлийн уралдааны улсын III байрын өргөмжлөл" data-i18n-aria="gal_6">
+            <img
+              data-drive-id="1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV"
+              src="https://lh3.googleusercontent.com/d/1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV=w640"
+              alt="Бүтээлийн уралдааны улсын III байрын өргөмжлөл"
+              data-i18n-alt="gal_6"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="ӨРГӨМЖЛӨЛ"
+              data-fallback-sub="Улсын III байр"
+            />
+            <span class="gallery-label" data-i18n="gal_6">Бүтээлийн уралдааны улсын III байрын өргөмжлөл</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="7" aria-label="Дүдү машин Төв аймгийн 1-р байрын алтан медаль ба загвар" data-i18n-aria="gal_7">
+            <img
+              data-drive-id="1Dum2IVRiLC96pOHVwlwTRh87ulMriFxc"
+              src="https://lh3.googleusercontent.com/d/1Dum2IVRiLC96pOHVwlwTRh87ulMriFxc=w640"
+              alt="Дүдү машин Төв аймгийн 1-р байрын алтан медаль ба загвар"
+              data-i18n-alt="gal_7"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="ДҮДҮ МАШИН"
+              data-fallback-sub="Аймгийн 1-р байр"
+            />
+            <span class="gallery-label" data-i18n="gal_7">Дүдү машин аймгийн 1-р байр, алтан медаль</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="8" aria-label="Төв аймгийн CSS, JavaScript багийн тэмцээний 3-р байрын бүтээл" data-i18n-aria="gal_8">
+            <img
+              data-drive-id="1JzfLiWfpwagazNIIIEGHr_6zTUzXSJ5G"
+              src="https://lh3.googleusercontent.com/d/1JzfLiWfpwagazNIIIEGHr_6zTUzXSJ5G=w640"
+              alt="Төв аймгийн CSS, JavaScript багийн тэмцээний 3-р байрын бүтээл"
+              data-i18n-alt="gal_8"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="CSS &amp; JS"
+              data-fallback-sub="Аймгийн 3-р байр"
+            />
+            <span class="gallery-label" data-i18n="gal_8">Төв аймгийн CSS, JavaScript багийн тэмцээн</span>
+          </button>
+
+          <button type="button" class="gallery-btn reveal" data-index="9" aria-label="Англи хэлний Jolly Teens болон UCMAS оюуны хөгжлийн гэрчилгээ" data-i18n-aria="gal_9">
+            <img
+              data-drive-id="18rkArwUixi3dgSDFj888J9gv2vkluwZR"
+              src="https://lh3.googleusercontent.com/d/18rkArwUixi3dgSDFj888J9gv2vkluwZR=w640"
+              alt="Англи хэлний Jolly Teens болон UCMAS оюуны хөгжлийн гэрчилгээ"
+              data-i18n-alt="gal_9"
+              width="480"
+              height="360"
+              loading="eager"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="JOLLY TEENS"
+              data-fallback-sub="Англи хэлний гэрчилгээ"
+            />
+            <span class="gallery-label" data-i18n="gal_9">Jolly Teens 1-2 англи хэлний гэрчилгээ</span>
+          </button>
+        </div>
+
+        <div class="videos-grid">
+          <article class="card video-box reveal">
+            <div class="video-embed" data-video-id="11ycSnuIPXH9Hmtw1h6oaOWGaWVcJZa5F" data-video-title-key="vid_1_title">
+              <iframe
+                src="https://drive.google.com/file/d/11ycSnuIPXH9Hmtw1h6oaOWGaWVcJZa5F/preview"
+                title="Миний тухай танилцуулга бичлэг"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="video-bar">
+              <span class="video-title" data-i18n="vid_1_title">Миний тухай танилцуулга бичлэг</span>
+              <a href="https://drive.google.com/file/d/11ycSnuIPXH9Hmtw1h6oaOWGaWVcJZa5F/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="drive_open">Drive дээр нээх ↗</a>
+            </div>
+          </article>
+
+          <article class="card video-box reveal">
+            <div class="video-embed" data-video-id="1MNWhWgqTSIP19iLpSTDh8W4W2FcM66bV" data-video-title-key="vid_2_title">
+              <iframe
+                src="https://drive.google.com/file/d/1MNWhWgqTSIP19iLpSTDh8W4W2FcM66bV/preview"
+                title="Дүдү машины улсын уралдааны бичлэг"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+            </div>
+            <div class="video-bar">
+              <span class="video-title" data-i18n="vid_2_title">Дүдү машины улсын уралдааны бичлэг</span>
+              <a href="https://drive.google.com/file/d/1MNWhWgqTSIP19iLpSTDh8W4W2FcM66bV/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="btn-outline" data-i18n="drive_open">Drive дээр нээх ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТОГЛООМД УРИХ МӨР -->
+    <section class="invite-section" aria-label="Тоглоомд урих хэсэг" data-i18n-aria="invite_aria">
+      <div class="container">
+        <div class="card invite-panel reveal">
+          <div>
+            <h2 class="invite-title" data-i18n="invite_title">Тоглоом тоглоод үз</h2>
+            <p class="invite-text" data-i18n="invite_text">
+              Миний 2.5D урлангаар зочилж, шатрын AI боттой оюун ухаанаа сориорой.
+            </p>
+          </div>
+          <a href="#game" class="btn-primary" data-i18n="invite_cta">Тоглоом руу очих</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ХОЛБОО БАРИХ -->
+    <section id="contact" style="border-bottom: none;">
+      <div class="container">
+        <div class="card contact-panel reveal">
+          <div>
+            <span class="eyebrow" data-i18n="contact_eyebrow">06 · Холбоо</span>
+            <h2 class="section-title" style="margin-bottom: 8px;" data-i18n="contact_title">Холбоо барих</h2>
+            <p style="color: var(--text-muted); max-width: 48ch; font-size: 15px;" data-i18n="contact_desc">
+              Тэмцээн уралдаан, хамтарсан төсөл болон санал хүсэлтээ доорх сувгуудаар илгээнэ үү.
+            </p>
+          </div>
+
+          <div class="contact-links">
+            <a href="tel:89790648" class="btn-primary">89790648</a>
+            <a href="mailto:tuvshin84yv@moes.edu.mn" class="btn-outline contact-email-link">tuvshin84yv@moes.edu.mn</a>
+            <button type="button" class="btn-outline" id="copyEmailBtn" data-i18n="copy_email">Имэйл хуулах</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Баярмагнайн Түвшин</span>
+      <span data-i18n="footer_loc">17 настай хөгжүүлэгч · Зуунмод сум · Хүмүүн 2-р сургууль</span>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Зураг томруулж үзэх" data-i18n-aria="lb_aria">
+    <div class="lightbox-dialog">
+      <div class="lightbox-stage" id="lightboxStage">
+        <img src="" alt="" id="lightboxImg" width="900" height="675" decoding="async" referrerpolicy="no-referrer" />
+      </div>
+      <div class="lightbox-bar">
+        <span id="lightboxCaption" style="font-size: 14px;"></span>
+        <div class="lightbox-controls">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" id="lbDriveLink" data-i18n="drive_open">Drive дээр нээх ↗</a>
+          <button type="button" class="btn-outline" id="lbPrevBtn" aria-label="Өмнөх зураг" data-i18n="lb_prev" data-i18n-aria="lb_prev_aria">← Өмнөх</button>
+          <button type="button" class="btn-outline" id="lbNextBtn" aria-label="Дараагийн зураг" data-i18n="lb_next" data-i18n-aria="lb_next_aria">Дараах →</button>
+          <button type="button" class="btn-outline" id="lbCloseBtn" aria-label="Хаах" data-i18n="close_btn" data-i18n-aria="close_aria">Хаах ✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV MODAL ("Миний Замнал") -->
+  <div class="modal-overlay" id="cvModal" role="dialog" aria-modal="true" aria-label="Миний Замнал" data-i18n-aria="nav_cv">
+    <div class="cv-dialog">
+      <div class="cv-header">
+        <div class="cv-identity">
+          <div class="cv-avatar">
+            <img
+              data-drive-id="1x_pwu11gD33OtjffYmq9DpxBu0WhByAl"
+              src="https://lh3.googleusercontent.com/d/1x_pwu11gD33OtjffYmq9DpxBu0WhByAl=w240"
+              alt="Баярмагнайн Түвшин"
+              data-i18n-alt="hero_title"
+              width="128"
+              height="128"
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-fallback-title="Б.Т"
+              data-fallback-sub=""
+            />
+          </div>
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px;" data-i18n="cv_eyebrow">Товч Намтар</span>
+            <h2 class="cv-title" data-i18n="hero_title">Баярмагнайн Түвшин</h2>
+            <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;" data-i18n="cv_subtitle">
+              Хүмүүн 2-р сургуулийн сурагч, "ХУРДАН" IT клубийн гишүүн (17 настай)
+            </p>
+          </div>
+        </div>
+        <div class="no-print" style="display: flex; gap: 8px;">
+          <button type="button" class="btn-primary" id="printCvBtn" data-i18n="cv_print">Хэвлэх / PDF</button>
+          <button type="button" class="btn-outline" id="closeCvBtn" aria-label="Хаах" data-i18n="close_btn" data-i18n-aria="close_aria">Хаах ✕</button>
+        </div>
+      </div>
+
+      <div class="cv-block">
+        <h3 data-i18n="cv_edu_title">Боловсрол</h3>
+        <ul>
+          <li data-i18n="cv_edu_1">Төв аймаг, Зуунмод сумын Хүмүүн 2-р сургуулийн сурагч (17 настай)</li>
+          <li data-i18n="cv_edu_2">Төв аймгийн мэдээллийн технологийн "ХУРДАН" клубийн гишүүн</li>
+          <li data-i18n="cv_edu_3">The Academy of English — Jolly Teens 1-2 онц дүнтэй төгссөн</li>
+          <li data-i18n="cv_edu_4">UCMAS — Оюуны хөгжлийн гэрчилгээ</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <h3 data-i18n="cv_ach_title">Амжилт</h3>
+        <ul>
+          <li data-i18n="cv_ach_1">2025 &amp; 2026.12.10 · Сургуулийн 11-12-р ангийн шатрын аварга, алтан медаль</li>
+          <li data-i18n="cv_ach_2">2026.04 · "Дүдү машин" Төв аймгийн 1-р байр, алтан медаль</li>
+          <li data-i18n="cv_ach_3">2026.05 · "Дүдү машин" улсын тэмцээнд Найрамдал зусланд оролцсон</li>
+          <li data-i18n="cv_ach_4">Улсын II даваа · "Бүтээлийн уралдаан" Улсын III байр, хүрэл медаль</li>
+          <li data-i18n="cv_ach_5">Төв аймгийн CSS, JavaScript багийн тэмцээн · 3-р байр</li>
+        </ul>
+      </div>
+
+      <div class="cv-block">
+        <h3 data-i18n="cv_skills_title">Ур чадвар</h3>
+        <ul>
+          <li data-i18n="cv_skill_1">Веб хөгжүүлэлт: HTML, CSS, JavaScript болон C++ хэлний суурь</li>
+          <li data-i18n="cv_skill_2">Тоглоом хөгжүүлэлт: 2.5D интерактив урлан, шатрын AI логик (хиймэл оюуны тусламжтай бүтээсэн)</li>
+          <li data-i18n="cv_skill_3">Модон инженерчлэл: "Дүдү машин" зохион бүтээх, угсрах</li>
+        </ul>
+      </div>
+
+      <div class="cv-block" style="margin-bottom: 0;">
+        <h3 data-i18n="cv_contact_title">Холбоо барих</h3>
+        <ul>
+          <li data-i18n="cv_phone">Утас: 89790648</li>
+          <li data-i18n="cv_email">Имэйл: tuvshin84yv@moes.edu.mn</li>
+          <li>GitHub: github.com/sysbbbue</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 0. Translations Dictionary (Default: Mongolian 'mn') */
+      var OFFICIAL_EMAIL = 'tuvshin84yv@moes.edu.mn';
+      var I18N = {
+        mn: {
+          page_title: 'Б.Түвшин — Портфолио & 2.5D Урлан',
+          page_desc: 'Төв аймаг, Зуунмод сумын 17 настай хөгжүүлэгч Баярмагнайн Түвшингийн портфолио, 2.5D интерактив урлан болон бүтээлүүд.',
+          skip_link: 'Үндсэн агуулга руу шилжих',
+          loader_aria: 'Хуудас ачаалж байна',
+          loader_name: 'ТҮВШИН',
+          brand_name: 'Б.Түвшин',
+          nav_aria: 'Үндсэн цэс',
+          mobile_nav_aria: 'Гар утасны цэс',
+          nav_about: 'Миний тухай',
+          nav_game: 'Тоглоом',
+          nav_achievements: 'Амжилт',
+          nav_projects: 'Бүтээл',
+          nav_media: 'Зураг',
+          nav_contact: 'Холбоо барих',
+          nav_cv: 'Миний Замнал',
+          nav_cv_short: 'Замнал',
+          theme_aria: 'Өнгөний горим солих',
+          theme_title: 'Харанхуй / Гэгээлэг горим',
+          menu_aria: 'Цэс нээх',
+          lang_label: 'Хэл / Language',
+          hero_eyebrow: '17 настай хөгжүүлэгч · 2026',
+          hero_title: 'Баярмагнайн Түвшин',
+          hero_lead: '17 настай хөгжүүлэгч (Төв аймаг, Зуунмод сум). Шатрын логик, модон машины инженерчлэл болон хиймэл оюуны тусламжтай бүтээсэн 2.5D интерактив урлангаа танилцуулж байна.',
+          badge_chess: 'Шатрын Аварга',
+          badge_dudu: 'Дүдү Машин Аймгийн 1-р байр',
+          badge_national: 'Бүтээлийн Уралдаан Улсын III байр',
+          cta_play: 'Тоглоом тоглох',
+          cta_cv: 'Миний Замнал',
+          portrait_alt: 'Миний хөрөг зураг',
+          portrait_club: 'Зуунмод · ХУРДАН IT Клуб',
+          portrait_grade: '17 настай',
+          stats_aria: 'Товч үзүүлэлтүүд',
+          stat_1_num: '7',
+          stat_1: 'Амжилт',
+          stat_2: 'Бүтээлч жил',
+          stat_3: 'Бүтээсэн тоглоом (жижиг хэмжээний)',
+          about_eyebrow: '01 · Танилцуулга',
+          about_title: 'Миний тухай',
+          about_p1: 'Би Төв аймгийн Зуунмод сумын Хүмүүн 2-р сургуулийн сурагч, "ХУРДАН" IT клубийн гишүүн (17 настай). Чөлөөт цагаараа шатар тоглож, веб болон тоглоом хөгжүүлж, модон загварын машин угсардаг.',
+          about_p2: 'Аливаа сонирхсон зүйлдээ тууштай хандаж, алдаанаасаа суралцан эцсийг нь үзэх нь миний гол зарчим. Өвөөтэйгөө шатар тоглож, аавыгаа дагаж уралдаан үзсэн маань өнөөдрийн бүтээл хийх сонирхлын эхлэл болсон.',
+          about_p3: 'Миний зорилго бол код бичих суурийг бусдад ойлгомжтой зааж, хиймэл оюуны инженерчлэлийг эзэмших явдал юм. Цаашид Монголдоо хэрэгцээтэй програм хангамж хөгжүүлэхийг зорьж байна.',
+          read_more: 'Цааш унших',
+          p1_title: 'Шатар',
+          p1_text: 'Шатрыг анх өвөөтэйгөө тоглож эхэлсэн бөгөөд өвөөгөө хэрхэн хожих тухай бодсон нь надад тэвчээр, урьдчилан тооцоолох чадварыг суулгасан.',
+          p1_more: 'Сургуулийн тэмцээнд 3-р байраас эхэлж, улмаар 2-р байр, 1-р байрт шалгарсан.',
+          p2_title: 'Код',
+          p2_text: "Төв аймгийн мэдээллийн технологийн 'ХУРДАН' клубт багаараа нэгдэн веб хөгжүүлэлтийн суурийг тууштай судалж эхэлсэн.",
+          p2_more: 'Бид CSS, JavaScript сурч Төв аймгийн багийн тэмцээнд 3-р байр эзэлсэн бөгөөд үүний дараа C++ хэл рүү орсон.',
+          p3_title: 'Уралдаан (Дүдү машин)',
+          p3_text: 'Аавыгаа дагаж уралдаан үзсээр техник, хурдны спортод татагдаж модон загварын "Дүдү машин" бүтээсэн.',
+          p3_more: 'Төв аймагтаа түрүүлээд Найрамдал зусланд болсон улсын тэмцээнд оролцсон нь надад өрсөлдөгчөө хүндлэх, анхаарлаа төвлөрүүлэх туршлага өгсөн.',
+          p4_title: 'Зорилго',
+          p4_text: 'Бусдад код бичих суурийг ойлгомжтой заахаас гадна хиймэл оюуны инженерчлэлийг бодитоор эзэмших нь миний зорилго.',
+          p4_more: 'Сурсан мэдлэгээ ашиглан Монголдоо хэрэгцээтэй програм хангамж бүтээхийг зорьж байна.',
+          skills_summary: 'Эзэмшиж буй ур чадвар ба технологиуд',
+          skill_cpp: 'C++ Суурь',
+          skill_canvas: '2.5D Canvas & Тоглоомын логик',
+          skill_wood: 'Модон инженерчлэл (Дүдү машин)',
+          skill_chess: 'Шатрын тактик',
+          skill_english: 'Англи хэл (Jolly Teens Honors)',
+          skill_ucmas: 'UCMAS Хурдан тооцоолол',
+          game_eyebrow: '02 · Интерактив Урлан',
+          game_title: '2.5D Урлан ба Шатрын AI Бот',
+          game_fullscreen: 'Бүтэн дэлгэцээр нээх ↗',
+          game_poster_title: 'Б.ТҮВШИН · 2.5D УРЛАН',
+          game_poster_alt: '2.5D Интерактив Урлангийн урьдчилсан зураг',
+          game_start: '▶ Тоглож эхлэх',
+          game_retry: 'Дахин ачаалах',
+          game_iframe_title: 'Баярмагнайн Түвшингийн 2.5D Интерактив Тоглоом',
+          game_fallback_msg: 'Тоглоомын цонх ачаалахад саатал гарлаа. Доорх холбоосоор шууд нээж тоглоно уу.',
+          guide_1_label: 'Удирдлага',
+          guide_1_text: 'Дэлгэц дээр дарж эсвэл <strong>WASD / сумтай товчоор</strong> 2.5D урлан дотор чөлөөтэй алхана.',
+          guide_2_label: 'Даалгавар',
+          guide_2_text: 'Турник дээр суниаж, сагсан бөмбөг шидэн, урлан дахь миний түүхийн самбаруудтай танилцана.',
+          guide_3_label: 'Шатрын Бот',
+          guide_3_text: 'Урлангийн шатрын ширээнд ойртож харилцан үйлдэл хийснээр 2 үе шаттай шатрын ботыг нээж тоглоно.',
+          ach_eyebrow: '03 · Тэмцээн & Гэрчилгээ',
+          ach_title: 'Амжилтын Он Цагийн Хэлхээс',
+          ach_1_head: 'Сургуулийн 11-12-р ангийн шатрын аварга, алтан медаль',
+          ach_1_body: 'Хүмүүн 2-р сургуулийн ахлах ангийн шатрын аварга шалгаруулах тэмцээнд түрүүлж алтан медаль хүртсэн.',
+          ach_2_head: '"Дүдү машин" Төв аймгийн 1-р байр, алтан медаль',
+          ach_2_body: 'Төв аймгийн аварга шалгаруулах модон машины уралдаанд 1-р байр эзэлж алтан медаль хүртсэн.',
+          ach_3_head: '"Дүдү машин" улсын тэмцээнд Найрамдал зусланд оролцсон',
+          ach_3_body: 'Найрамдал зусланд зохион байгуулагдсан улсын аварга шалгаруулах тэмцээнд Төв аймгаа төлөөлөн уралдсан.',
+          ach_4_period: 'Улсын II даваа',
+          ach_4_head: '"Бүтээлийн уралдаан" Улсын III байр, хүрэл медаль',
+          ach_4_body: 'Улсын II давааны бүтээлийн уралдаанд өөрийн бүтээлч шийдлээр оролцож III байр, хүрэл медалийн эзэн болсон.',
+          ach_4_alt: 'Бүтээлийн уралдааны өргөмжлөл',
+          ach_5_period: 'Аймгийн тэмцээн',
+          ach_5_head: 'Төв аймгийн CSS, JavaScript багийн тэмцээн · 3-р байр',
+          ach_5_body: 'Дөрвөн хүний бүрэлдэхүүнтэй багаар веб хөгжүүлэлтийн даалгавар гүйцэтгэж Төв аймагтаа 3-р байр эзэлсэн.',
+          ach_5_alt: 'Веб хөгжүүлэлтийн багийн бүтээл',
+          ach_6_period: '2024–2025 хичээлийн жил',
+          ach_6_head: 'The Academy of English, Jolly Teens 1-2 төгссөн',
+          ach_6_body: 'Англи хэлний Jolly Teens 1-2 шатны хөтөлбөрийг онц дүнтэй дүүргэсэн.',
+          ach_7_period: 'Оюуны хөгжил',
+          ach_7_head: 'UCMAS оюуны хөгжлийн хөтөлбөрийн гэрчилгээ',
+          ach_7_body: 'UCMAS хурдан тооцоолол, оюуны хөгжлийн хөтөлбөрийг амжилттай дүүргэж гэрчилгээ авсан.',
+          proj_eyebrow: '04 · Хөгжүүлсэн Төслүүд',
+          proj_title: 'Бүтээлүүд',
+          proj_github: 'GitHub Профайл ↗',
+          proj_1_alt: '2.5D Интерактив Урлан тоглоомын дэлгэцийн зураг',
+          proj_1_meta: 'Тоглоом & Интерактив орчин',
+          proj_1_name: '2.5D Интерактив Урлан',
+          proj_1_desc: 'Шатар, сагсан бөмбөг болон миний түүхийн хэсгүүдийг нэг өрөөнд нэгтгэсэн 2.5D хөтөч дээрх тоглоом. Зохиомж, агуулгыг өөрөө боловсруулж, хиймэл оюуны тусламжтайгаар кодыг нь бүтээсэн.',
+          proj_1_cta: 'Шууд тоглох ↗',
+          proj_2_alt: 'Интерактив Урилгын Веб бүтээлийн зураг',
+          proj_2_meta: 'Веб Хөгжүүлэлт',
+          proj_2_name: 'Интерактив Урилгын Веб',
+          proj_2_desc: 'Төрсөн өдрийн урилгыг цахим хэлбэрт шилжүүлж, хөдөлгөөнтэй элементүүдтэй болгон хийсэн веб хуудас. Санаагаа өөрөө гаргаж, хиймэл оюуны тусламжтайгаар кодлон GitHub Pages дээр байршуулсан.',
+          proj_2_cta: 'Урилга нээх ↗',
+          gh_inv_tag: '✨ Цахим Урилга',
+          gh_inv_title: 'Төрсөн Өдрийн Урилга',
+          gh_inv_sub: 'Хөдөлгөөнт анимаци · GitHub Pages',
+          gh_inv_btn: 'Урилга нээх ↗',
+          other_games_title: 'Бусад жижиг тоглоомууд',
+          other_games_sub: 'Миний бусад жижиг хэмжээний тоглоомууд GitHub дээр',
+          other_games_cta: 'GitHub дээр үзэх ↗',
+          media_eyebrow: '05 · Архив & Дүрс Бичлэг',
+          media_title: 'Зураг ба Бичлэг',
+          gal_0: 'Миний хөрөг',
+          gal_1: 'Тэмцээний шагнал гардуулах мөч',
+          gal_2: 'Улсын тэмцээний үеэр Найрамдал зусланд',
+          gal_3: '2.5D Урлан, тоглоомын орчин',
+          gal_4: 'Миний AI урлан, бүтээлч орон зай',
+          gal_5: 'Дүдү машины уралдааны зам',
+          gal_6: 'Бүтээлийн уралдааны улсын III байрын өргөмжлөл',
+          gal_7: 'Дүдү машин аймгийн 1-р байр, алтан медаль',
+          gal_8: 'Төв аймгийн CSS, JavaScript багийн тэмцээн',
+          gal_9: 'Jolly Teens 1-2 англи хэлний гэрчилгээ',
+          vid_play: '▶ Тоглуулах',
+          vid_play_all: '▶ Бичлэгүүдийг тоглуулах',
+          vid_all_loaded: '✓ Бичлэгүүд бэлэн боллоо',
+          vid_1_title: 'Миний тухай танилцуулга бичлэг',
+          vid_2_title: 'Дүдү машины улсын уралдааны бичлэг',
+          drive_open: 'Drive дээр нээх ↗',
+          invite_aria: 'Тоглоомд урих хэсэг',
+          invite_title: 'Тоглоом тоглоод үз',
+          invite_text: 'Миний 2.5D урлангаар зочилж, шатрын AI боттой оюун ухаанаа сориорой.',
+          invite_cta: 'Тоглоом руу очих',
+          contact_eyebrow: '06 · Холбоо',
+          contact_title: 'Холбоо барих',
+          contact_desc: 'Тэмцээн уралдаан, хамтарсан төсөл болон санал хүсэлтээ доорх сувгуудаар илгээнэ үү.',
+          copy_email: 'Имэйл хуулах',
+          footer_copy: '© 2026 Баярмагнайн Түвшин',
+          footer_loc: '17 настай хөгжүүлэгч · Зуунмод сум · Хүмүүн 2-р сургууль',
+          lb_aria: 'Зураг томруулж үзэх',
+          lb_prev: '← Өмнөх',
+          lb_next: 'Дараах →',
+          lb_prev_aria: 'Өмнөх зураг',
+          lb_next_aria: 'Дараагийн зураг',
+          close_btn: 'Хаах ✕',
+          close_aria: 'Хаах',
+          cv_eyebrow: 'Товч Намтар',
+          cv_subtitle: 'Хүмүүн 2-р сургуулийн сурагч, "ХУРДАН" IT клубийн гишүүн (17 настай)',
+          cv_print: 'Хэвлэх / PDF',
+          cv_edu_title: 'Боловсрол',
+          cv_edu_1: 'Төв аймаг, Зуунмод сумын Хүмүүн 2-р сургуулийн сурагч (17 настай)',
+          cv_edu_2: 'Төв аймгийн мэдээллийн технологийн "ХУРДАН" клубийн гишүүн',
+          cv_edu_3: 'The Academy of English — Jolly Teens 1-2 онц дүнтэй төгссөн',
+          cv_edu_4: 'UCMAS — Оюуны хөгжлийн гэрчилгээ',
+          cv_ach_title: 'Амжилт',
+          cv_ach_1: '2025 & 2026.12.10 · Сургуулийн 11-12-р ангийн шатрын аварга, алтан медаль',
+          cv_ach_2: '2026.04 · "Дүдү машин" Төв аймгийн 1-р байр, алтан медаль',
+          cv_ach_3: '2026.05 · "Дүдү машин" улсын тэмцээнд Найрамдал зусланд оролцсон',
+          cv_ach_4: 'Улсын II даваа · "Бүтээлийн уралдаан" Улсын III байр, хүрэл медаль',
+          cv_ach_5: 'Төв аймгийн CSS, JavaScript багийн тэмцээн · 3-р байр',
+          cv_skills_title: 'Ур чадвар',
+          cv_skill_1: 'Веб хөгжүүлэлт: HTML, CSS, JavaScript болон C++ хэлний суурь',
+          cv_skill_2: 'Тоглоом хөгжүүлэлт: 2.5D интерактив урлан, шатрын AI логик (хиймэл оюуны тусламжтай бүтээсэн)',
+          cv_skill_3: 'Модон инженерчлэл: "Дүдү машин" зохион бүтээх, угсрах',
+          cv_contact_title: 'Холбоо барих',
+          cv_phone: 'Утас: 89790648',
+          cv_email: 'Имэйл: ' + OFFICIAL_EMAIL,
+          toast_copied: 'Имэйл хуулагдлаа: ',
+          toast_email: 'Имэйл: ',
+          drive_photo_sub: 'Google Drive зураг'
+        },
+        en: {
+          page_title: 'B. Tuvshin — Portfolio & 2.5D Studio',
+          page_desc: 'Portfolio of 17-year-old developer Bayarmagnai Tuvshin from Zuunmod, Tuv Province — featuring a 2.5D interactive studio, chess AI bot, and projects.',
+          skip_link: 'Skip to main content',
+          loader_aria: 'Loading page',
+          loader_name: 'TUVSHIN',
+          brand_name: 'B. Tuvshin',
+          nav_aria: 'Primary navigation',
+          mobile_nav_aria: 'Mobile navigation',
+          nav_about: 'About',
+          nav_game: 'Game',
+          nav_achievements: 'Achievements',
+          nav_projects: 'Projects',
+          nav_media: 'Gallery',
+          nav_contact: 'Contact',
+          nav_cv: 'Curriculum Vitae',
+          nav_cv_short: 'CV',
+          theme_aria: 'Switch color theme',
+          theme_title: 'Dark / Light mode',
+          menu_aria: 'Open menu',
+          lang_label: 'Language / Хэл',
+          hero_eyebrow: '17-year-old Developer · 2026',
+          hero_title: 'Bayarmagnai Tuvshin',
+          hero_lead: '17-year-old developer from Zuunmod, Tuv Province. Presenting my 2.5D interactive studio built with chess logic, wooden car engineering, and AI assistance.',
+          badge_chess: 'School Chess Champion',
+          badge_dudu: 'Dudu Car · 1st Place (Tuv Province)',
+          badge_national: 'Creative Contest · 3rd Place (National)',
+          cta_play: 'Play Game',
+          cta_cv: 'Curriculum Vitae',
+          portrait_alt: 'Portrait of Bayarmagnai Tuvshin',
+          portrait_club: 'Zuunmod · "KHURDAN" IT Club',
+          portrait_grade: 'Age 17',
+          stats_aria: 'Key highlights',
+          stat_1_num: '7',
+          stat_1: 'Achievements',
+          stat_2: 'Creative Years',
+          stat_3: 'Games built (small-scale)',
+          about_eyebrow: '01 · Introduction',
+          about_title: 'About Me',
+          about_p1: 'I am a student at Khumuun-2 School in Zuunmod, Tuv Province, and a member of the "KHURDAN" IT Club (age 17). In my free time, I play chess, build web and game projects, and assemble wooden model cars.',
+          about_p2: 'Staying persistent with what I care about, learning from mistakes, and seeing things through to the end is my core principle. Playing chess with my grandfather and watching races with my father sparked my interest in building projects today.',
+          about_p3: 'My goal is to teach coding fundamentals clearly to others and master AI engineering. Looking ahead, I aim to build practical software needed in Mongolia.',
+          read_more: 'Read more',
+          p1_title: 'Chess',
+          p1_text: 'I started playing chess with my grandfather, and figuring out how to beat him taught me patience and forward calculation.',
+          p1_more: 'In school tournaments, I progressed from 3rd place to 2nd place, and eventually won 1st place.',
+          p2_title: 'Code',
+          p2_text: "I joined the 'KHURDAN' IT Club in Tuv Province and persistently studied the fundamentals of web development with my team.",
+          p2_more: 'We learned CSS and JavaScript to win 3rd place in the Tuv Province team competition before moving on to C++.',
+          p3_title: 'Racing (Dudu Car)',
+          p3_text: 'Watching races with my father drew me into mechanics and speed sports, leading me to build a wooden "Dudu Car" model.',
+          p3_more: 'Winning 1st place in Tuv Province and competing at the national championship in Nairamdal Camp taught me focus and respect for competitors.',
+          p4_title: 'Goal',
+          p4_text: 'My goal is to teach coding basics clearly to others while mastering practical AI engineering.',
+          p4_more: 'I want to apply these skills to develop useful software solutions for Mongolia.',
+          skills_summary: 'Skills & Technologies',
+          skill_cpp: 'C++ Fundamentals',
+          skill_canvas: '2.5D Canvas & Game Logic',
+          skill_wood: 'Wooden Engineering (Dudu Car)',
+          skill_chess: 'Chess Tactics',
+          skill_english: 'English (Jolly Teens Honors)',
+          skill_ucmas: 'UCMAS Mental Arithmetic',
+          game_eyebrow: '02 · Interactive Studio',
+          game_title: '2.5D Studio & Chess AI Bot',
+          game_fullscreen: 'Open Fullscreen ↗',
+          game_poster_title: 'B. TUVSHIN · 2.5D STUDIO',
+          game_poster_alt: '2.5D Interactive Studio preview',
+          game_start: '▶ Start Playing',
+          game_retry: 'Reload Game',
+          game_iframe_title: 'Bayarmagnai Tuvshin 2.5D Interactive Game',
+          game_fallback_msg: 'The game frame could not load inline. Open it directly in a new tab using the link below.',
+          guide_1_label: 'Controls',
+          guide_1_text: 'Click/tap on screen or use <strong>WASD / Arrow keys</strong> to walk freely inside the 2.5D studio.',
+          guide_2_label: 'Activities',
+          guide_2_text: 'Do pull-ups on the bar, shoot basketballs, and explore the story boards around the room.',
+          guide_3_label: 'Chess Bot',
+          guide_3_text: 'Walk up to the chess table and interact to launch and play against a 2-stage chess bot.',
+          ach_eyebrow: '03 · Competitions & Certificates',
+          ach_title: 'Achievements Timeline',
+          ach_1_head: 'School 11th–12th Grade Chess Champion, Gold Medal',
+          ach_1_body: 'Won 1st place and the gold medal at the Khumuun-2 School senior chess championship.',
+          ach_2_head: '"Dudu Car" 1st Place (Tuv Province), Gold Medal',
+          ach_2_body: 'Won 1st place and the gold medal at the Tuv Province wooden car championship.',
+          ach_3_head: 'Competed in "Dudu Car" National Championship at Nairamdal Camp',
+          ach_3_body: 'Represented Tuv Province at the national championship held at Nairamdal Camp.',
+          ach_4_period: 'National Stage II',
+          ach_4_head: '"Creative Contest" 3rd Place (National), Bronze Medal',
+          ach_4_body: 'Awarded 3rd place and the bronze medal at Stage II of the national creative competition.',
+          ach_4_alt: 'National Creative Contest certificate',
+          ach_5_period: 'Provincial Contest',
+          ach_5_head: 'Tuv Province CSS & JavaScript Team Competition · 3rd Place',
+          ach_5_body: 'Completed web development challenges in a four-member team and placed 3rd in Tuv Province.',
+          ach_5_alt: 'Web development team project',
+          ach_6_period: '2024–2025 Academic Year',
+          ach_6_head: 'Graduated The Academy of English, Jolly Teens 1–2',
+          ach_6_body: 'Completed the Jolly Teens levels 1–2 English program with honors.',
+          ach_7_period: 'Mental Development',
+          ach_7_head: 'UCMAS Mental Development Program Certificate',
+          ach_7_body: 'Completed the UCMAS mental arithmetic and cognitive development program and earned certification.',
+          proj_eyebrow: '04 · Built Projects',
+          proj_title: 'Projects',
+          proj_github: 'GitHub Profile ↗',
+          proj_1_alt: '2.5D Interactive Studio game screenshot',
+          proj_1_meta: 'Game & Interactive Environment',
+          proj_1_name: '2.5D Interactive Studio',
+          proj_1_desc: 'A browser-based 2.5D game combining chess, basketball, and my story chapters in one room. I designed the concept and content myself, and built the code with AI assistance.',
+          proj_1_cta: 'Play Live ↗',
+          proj_2_alt: 'Interactive Birthday Invitation Web preview',
+          proj_2_meta: 'Web Development',
+          proj_2_name: 'Interactive Invitation Web',
+          proj_2_desc: 'A digital birthday invitation webpage featuring interactive animated elements. I created the concept myself, coded it with AI assistance, and deployed it on GitHub Pages.',
+          proj_2_cta: 'Open Invitation ↗',
+          gh_inv_tag: '✨ Digital Invitation',
+          gh_inv_title: 'Birthday Invitation',
+          gh_inv_sub: 'Animated Elements · GitHub Pages',
+          gh_inv_btn: 'Open Invitation ↗',
+          other_games_title: 'Other Small Games',
+          other_games_sub: 'My other small-scale games are available on GitHub',
+          other_games_cta: 'View on GitHub ↗',
+          media_eyebrow: '05 · Archive & Video',
+          media_title: 'Photos & Videos',
+          gal_0: 'My portrait',
+          gal_1: 'Competition award ceremony moment',
+          gal_2: 'At Nairamdal Camp during the National Championship',
+          gal_3: '2.5D Studio & game environment',
+          gal_4: 'My AI studio & creative workspace',
+          gal_5: 'Dudu Car racing track',
+          gal_6: 'National Creative Contest 3rd place certificate',
+          gal_7: 'Dudu Car 1st Place (Tuv Province) gold medal & model',
+          gal_8: 'Tuv Province CSS & JavaScript team competition',
+          gal_9: 'Jolly Teens 1–2 English honors certificate',
+          vid_play: '▶ Play Video',
+          vid_play_all: '▶ Play All Videos',
+          vid_all_loaded: '✓ Videos loaded',
+          vid_1_title: 'About Me Introduction Video',
+          vid_2_title: 'Dudu Car National Race Video',
+          drive_open: 'Open on Drive ↗',
+          invite_aria: 'Game invitation',
+          invite_title: 'Try the Game',
+          invite_text: 'Step inside my 2.5D studio and test your strategy against the chess AI bot.',
+          invite_cta: 'Go to Game',
+          contact_eyebrow: '06 · Contact',
+          contact_title: 'Contact',
+          contact_desc: 'Reach out via the channels below for competitions, collaborations, or feedback.',
+          copy_email: 'Copy Email',
+          footer_copy: '© 2026 Bayarmagnai Tuvshin',
+          footer_loc: '17-year-old Developer · Zuunmod · Khumuun-2 School',
+          lb_aria: 'Enlarged photo view',
+          lb_prev: '← Prev',
+          lb_next: 'Next →',
+          lb_prev_aria: 'Previous photo',
+          lb_next_aria: 'Next photo',
+          close_btn: 'Close ✕',
+          close_aria: 'Close',
+          cv_eyebrow: 'Curriculum Vitae',
+          cv_subtitle: 'Student at Khumuun-2 School, Member of "KHURDAN" IT Club (age 17)',
+          cv_print: 'Print / PDF',
+          cv_edu_title: 'Education',
+          cv_edu_1: 'Student at Khumuun-2 School, Zuunmod, Tuv Province (age 17)',
+          cv_edu_2: 'Member of the "KHURDAN" IT Club of Tuv Province',
+          cv_edu_3: 'The Academy of English — Graduated Jolly Teens 1–2 with Honors',
+          cv_edu_4: 'UCMAS — Mental Development Certificate',
+          cv_ach_title: 'Achievements',
+          cv_ach_1: '2025 & 2026.12.10 · School 11th–12th Grade Chess Champion, Gold Medal',
+          cv_ach_2: '2026.04 · "Dudu Car" 1st Place (Tuv Province), Gold Medal',
+          cv_ach_3: '2026.05 · Competed in "Dudu Car" National Championship at Nairamdal Camp',
+          cv_ach_4: 'National Stage II · "Creative Contest" 3rd Place (National), Bronze Medal',
+          cv_ach_5: 'Tuv Province CSS & JavaScript Team Competition · 3rd Place',
+          cv_skills_title: 'Skills',
+          cv_skill_1: 'Web Development: HTML, CSS, JavaScript, and C++ fundamentals',
+          cv_skill_2: 'Game Development: 2.5D interactive studio and chess AI logic (built with AI assistance)',
+          cv_skill_3: 'Wooden Engineering: Designing and assembling "Dudu Car" models',
+          cv_contact_title: 'Contact',
+          cv_phone: 'Phone: 89790648',
+          cv_email: 'Email: ' + OFFICIAL_EMAIL,
+          toast_copied: 'Email copied: ',
+          toast_email: 'Email: ',
+          drive_photo_sub: 'Google Drive photo'
+        }
+      };
+
+      var currentLang = 'mn';
+      var currentTheme = document.documentElement.classList.contains('light') ? 'light' : 'dark';
+      var gameStarted = false;
+      var gameLoaded = false;
+      var gameLoadTimer = null;
+      var currentLbIdx = 0;
+
+      function t(key) {
+        var pack = I18N[currentLang] || I18N.mn;
+        return pack[key] !== undefined ? pack[key] : (I18N.mn[key] || '');
+      }
+
+      function formatStatCounter(el, num) {
+        var key = el.getAttribute('data-i18n');
+        if (!key) return String(num);
+        var template = t(key);
+        return template.replace(/^\d+/, String(num));
+      }
+
+      function buildGameUrl() {
+        return './game.html?lang=' + encodeURIComponent(currentLang) + '&theme=' + encodeURIComponent(currentTheme);
+      }
+
+      function postPrefsToGame() {
+        var iframe = document.getElementById('gameIframe');
+        if (!iframe || !iframe.contentWindow) return;
+        try {
+          iframe.contentWindow.postMessage(
+            { type: 'SYNC_PREFS', lang: currentLang, theme: currentTheme },
+            '*'
+          );
+        } catch (err) {}
+      }
+
+      function syncGameLinks() {
+        var url = buildGameUrl();
+        document.querySelectorAll('.game-external-link').forEach(function (a) {
+          a.href = url;
+        });
+        if (gameStarted && gameLoaded) {
+          postPrefsToGame();
+        }
+      }
+
+      function applyLanguage(lang, persist) {
+        currentLang = lang === 'en' ? 'en' : 'mn';
+        document.documentElement.lang = currentLang;
+        document.title = t('page_title');
+
+        var descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (el.hasAttribute('data-count-target') && el.dataset.countDone !== '1') {
+            el.textContent = formatStatCounter(el, 0);
+            return;
+          }
+          el.textContent = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-html');
+          el.innerHTML = t(key);
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-alt');
+          el.setAttribute('alt', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-aria');
+          el.setAttribute('aria-label', t(key));
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n-title');
+          el.setAttribute('title', t(key));
+        });
+
+        document.querySelectorAll('.video-embed[data-video-title-key]').forEach(function (box) {
+          var key = box.getAttribute('data-video-title-key');
+          var iframe = box.querySelector('iframe');
+          if (iframe) iframe.title = t(key);
+        });
+
+        document.querySelectorAll('[data-lang-opt]').forEach(function (span) {
+          span.classList.toggle('active', span.getAttribute('data-lang-opt') === currentLang);
+        });
+
+        var lbModal = document.getElementById('lightboxModal');
+        if (lbModal && lbModal.classList.contains('open')) {
+          renderLightbox(currentLbIdx);
+        }
+
+        syncGameLinks();
+
+        if (persist) {
+          try {
+            localStorage.setItem('tuvshin_luxury_lang', currentLang);
+          } catch (err) {}
+        }
+      }
+
+      /* 1. Multi-stage Google Drive -> Local -> Styled Box Image Fallback */
+      var LOCAL_MAP = {
+        '1x_pwu11gD33OtjffYmq9DpxBu0WhByAl': './profile.jpeg',
+        '1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi': './nairamdal.jpg',
+        '1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y': './game-shot.jpg',
+        '1_t58DHX_EMzvNXArjBe4OBZub0rc9wwW': './dudu-race.jpg',
+        '1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV': './awards.png',
+        '1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2': './awards.png',
+        '1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj': './ai-art.png'
+      };
+
+      function getDriveSources(id) {
+        var list = [];
+        if (id) {
+          list.push('https://lh3.googleusercontent.com/d/' + id + '=w800');
+          list.push('https://drive.google.com/thumbnail?id=' + id + '&sz=w800');
+          list.push('https://drive.google.com/uc?export=view&id=' + id);
+          if (LOCAL_MAP[id]) list.push(LOCAL_MAP[id]);
+        }
+        return list;
+      }
+
+      function renderImageFallbackBox(img) {
+        if (!img || img.dataset.hasFallback === '1') return;
+        img.dataset.hasFallback = '1';
+        if (img.classList.contains('gh-motion-bg')) {
+          img.style.display = 'none';
+          return;
+        }
+        var title = img.dataset.fallbackTitle || (currentLang === 'en' ? 'B. TUVSHIN' : 'Б.ТҮВШИН');
+        var sub = img.dataset.fallbackSub !== undefined ? img.dataset.fallbackSub : (img.alt || '');
+        var box = document.createElement('div');
+        box.className = 'img-fallback-box';
+        box.setAttribute('role', 'img');
+        box.setAttribute('aria-label', img.alt || title);
+        var strong = document.createElement('strong');
+        strong.textContent = title;
+        box.appendChild(strong);
+        if (sub) {
+          var span = document.createElement('span');
+          span.textContent = sub;
+          box.appendChild(span);
+        }
+        if (img.parentNode) {
+          img.parentNode.replaceChild(box, img);
+        }
+      }
+
+      function handleImageError() {
+        var id = this.dataset.driveId;
+        var sources = getDriveSources(id);
+        var step = Number(this.dataset.fallbackStep || '0') + 1;
+        this.dataset.fallbackStep = String(step);
+
+        if (step < sources.length) {
+          this.src = sources[step];
+          return;
+        }
+
+        renderImageFallbackBox(this);
+      }
+
+      function attachImageFallback(img) {
+        if (!img || img.dataset.fallbackBound === '1') return;
+        img.dataset.fallbackBound = '1';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', handleImageError);
+
+        if (img.complete && img.naturalWidth === 0) {
+          handleImageError.call(img);
+        }
+      }
+
+      document.querySelectorAll('img[data-drive-id]').forEach(attachImageFallback);
+
+      /* 2. Theme Toggle (Default: Dark, no system preference override) */
+      var htmlEl = document.documentElement;
+      var themeBtn = document.getElementById('themeToggleBtn');
+      var iconSun = document.getElementById('iconSun');
+      var iconMoon = document.getElementById('iconMoon');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function setTheme(mode, persist) {
+        currentTheme = mode === 'light' ? 'light' : 'dark';
+        if (currentTheme === 'light') {
+          htmlEl.classList.remove('dark');
+          htmlEl.classList.add('light');
+          if (iconSun) iconSun.style.display = 'none';
+          if (iconMoon) iconMoon.style.display = 'block';
+          if (themeMeta) themeMeta.setAttribute('content', '#F3EDE2');
+        } else {
+          htmlEl.classList.remove('light');
+          htmlEl.classList.add('dark');
+          if (iconSun) iconSun.style.display = 'block';
+          if (iconMoon) iconMoon.style.display = 'none';
+          if (themeMeta) themeMeta.setAttribute('content', '#0B0B0D');
+        }
+        syncGameLinks();
+        if (persist) {
+          try {
+            localStorage.setItem('tuvshin_luxury_theme', currentTheme);
+          } catch (err) {}
+        }
+      }
+
+      setTheme(currentTheme, false);
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var next = currentTheme === 'light' ? 'dark' : 'light';
+          setTheme(next, true);
+        });
+      }
+
+      /* 2b. Language Toggle Initialization (Default: 'mn', supports ?lang=en & localStorage) */
+      var initialLang = 'mn';
+      try {
+        var urlLang = new URLSearchParams(window.location.search).get('lang');
+        if (urlLang === 'en' || urlLang === 'mn') {
+          initialLang = urlLang;
+        } else {
+          var savedLang = localStorage.getItem('tuvshin_luxury_lang');
+          if (savedLang === 'en' || savedLang === 'mn') {
+            initialLang = savedLang;
+          }
+        }
+      } catch (err) {
+        initialLang = 'mn';
+      }
+
+      applyLanguage(initialLang, false);
+
+      function handleLangSwitch() {
+        var nextLang = currentLang === 'mn' ? 'en' : 'mn';
+        applyLanguage(nextLang, true);
+      }
+
+      var langToggleBtn = document.getElementById('langToggleBtn');
+      if (langToggleBtn) langToggleBtn.addEventListener('click', handleLangSwitch);
+      var langToggleMobileBtn = document.getElementById('langToggleMobileBtn');
+      if (langToggleMobileBtn) langToggleMobileBtn.addEventListener('click', handleLangSwitch);
+
+      /* 3. Mobile Navigation Drawer (Scroll Lock, Backdrop, Resize, Esc) & Active Section Highlight */
+      var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      var mobileDrawer = document.getElementById('mobileDrawer');
+      var drawerBackdrop = document.getElementById('drawerBackdrop');
+
+      function setMobileMenu(isOpen) {
+        if (!mobileDrawer || !mobileMenuBtn || !drawerBackdrop) return;
+        var open = Boolean(isOpen);
+        mobileDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('menu-locked', open);
+      }
+
+      if (mobileMenuBtn && mobileDrawer && drawerBackdrop) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isCurrentlyOpen = mobileDrawer.classList.contains('open');
+          setMobileMenu(!isCurrentlyOpen);
+        });
+
+        drawerBackdrop.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            setMobileMenu(false);
+          });
+        });
+
+        window.addEventListener('resize', function () {
+          if (window.innerWidth > 1080 && mobileDrawer.classList.contains('open')) {
+            setMobileMenu(false);
+          }
+        }, { passive: true });
+      }
+
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+      var trackedSections = navLinks
+        .map(function (link) {
+          var id = link.getAttribute('href').slice(1);
+          return document.getElementById(id);
+        })
+        .filter(Boolean);
+
+      var navTicking = false;
+      function updateActiveNav() {
+        var scrollPos = window.scrollY + 140;
+        var currentId = '';
+        trackedSections.forEach(function (sec) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        });
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+        navTicking = false;
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!navTicking) {
+          navTicking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      updateActiveNav();
+
+      /* 4. Scroll Reveal & Stats Count-Up Animation */
+      var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var statCounterEls = Array.prototype.slice.call(document.querySelectorAll('.stat-num[data-count-target]'));
+
+      function animateStatCounters() {
+        statCounterEls.forEach(function (el) {
+          if (el.dataset.countStarted === '1') return;
+          el.dataset.countStarted = '1';
+          var target = Number(el.getAttribute('data-count-target') || 0);
+          if (prefersReducedMotion || target <= 0) {
+            el.dataset.countDone = '1';
+            el.textContent = formatStatCounter(el, target);
+            return;
+          }
+          var duration = 1200;
+          var startTime = null;
+          function tick(now) {
+            if (!startTime) startTime = now;
+            var elapsed = now - startTime;
+            var ratio = Math.min(1, elapsed / duration);
+            var eased = 1 - Math.pow(1 - ratio, 3);
+            var currentVal = Math.round(eased * target);
+            el.textContent = formatStatCounter(el, currentVal);
+            if (ratio < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              el.dataset.countDone = '1';
+              el.textContent = formatStatCounter(el, target);
+            }
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      var statsStripEl = document.querySelector('.stats-strip');
+      if (statsStripEl) {
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+          animateStatCounters();
+        } else {
+          var statsObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                animateStatCounters();
+                obs.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          statsObserver.observe(statsStripEl);
+        }
+      }
+
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var revealObserver = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        revealEls.forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        revealEls.forEach(function (el) {
+          el.classList.add('visible');
+        });
+      }
+
+      /* 5. Game Poster Click-to-Play & 6s Load Fallback + Retry */
+      var gamePoster = document.getElementById('gamePoster');
+      var gamePosterImg = document.getElementById('gamePosterImg');
+      var startGameBtn = document.getElementById('startGameBtn');
+      var retryGameBtn = document.getElementById('retryGameBtn');
+      var gameIframe = document.getElementById('gameIframe');
+      var gameFallback = document.getElementById('gameFallback');
+
+      function showGameError() {
+        if (gameLoadTimer) clearTimeout(gameLoadTimer);
+        if (gameFallback) gameFallback.classList.add('active');
+      }
+
+      function verifySameOriginFrame(frame) {
+        try {
+          var doc = frame.contentDocument;
+          if (!doc || !doc.body || doc.body.innerHTML.trim() === '') {
+            return false;
+          }
+          if (doc.title && /404|not found/i.test(doc.title)) {
+            return false;
+          }
+          return true;
+        } catch (err) {
+          return true;
+        }
+      }
+
+      function launchGameFrame() {
+        if (!gameIframe || !gamePoster) return;
+        gameStarted = true;
+        gameLoaded = false;
+        gamePoster.classList.add('hidden');
+        if (gameFallback) gameFallback.classList.remove('active');
+        if (gameLoadTimer) clearTimeout(gameLoadTimer);
+        gameIframe.removeAttribute('src');
+        requestAnimationFrame(function () {
+          gameIframe.src = buildGameUrl();
+        });
+        gameLoadTimer = setTimeout(function () {
+          if (!gameLoaded) {
+            showGameError();
+          }
+        }, 6000);
+      }
+
+      if (gamePosterImg) {
+        gamePosterImg.addEventListener('error', function () {
+          this.style.display = 'none';
+        }, { once: true });
+      }
+
+      if (gameIframe) {
+        gameIframe.addEventListener('load', function () {
+          if (!gameStarted || !gameIframe.getAttribute('src')) return;
+          if (!verifySameOriginFrame(gameIframe)) {
+            showGameError();
+            return;
+          }
+          gameLoaded = true;
+          if (gameLoadTimer) clearTimeout(gameLoadTimer);
+          if (gameFallback) gameFallback.classList.remove('active');
+          postPrefsToGame();
+        });
+
+        gameIframe.addEventListener('error', function () {
+          if (!gameStarted) return;
+          showGameError();
+        });
+      }
+
+      if (startGameBtn) {
+        startGameBtn.addEventListener('click', function () {
+          if (gameStarted) return;
+          launchGameFrame();
+        });
+      }
+
+      if (retryGameBtn) {
+        retryGameBtn.addEventListener('click', function () {
+          launchGameFrame();
+        });
+      }
+
+      /* 6. Click-to-Play Google Drive Videos */
+      function mountVideoIframe(container) {
+        if (!container || container.dataset.videoMounted === '1') return;
+        var id = container.dataset.videoId;
+        if (!id) return;
+        container.dataset.videoMounted = '1';
+        var titleKey = container.dataset.videoTitleKey || 'vid_1_title';
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://drive.google.com/file/d/' + id + '/preview';
+        iframe.title = t(titleKey);
+        iframe.allow = 'autoplay; fullscreen';
+        iframe.setAttribute('allowfullscreen', '');
+        container.innerHTML = '';
+        container.appendChild(iframe);
+      }
+
+      var videoEmbeds = Array.prototype.slice.call(document.querySelectorAll('.video-embed[data-video-id]'));
+      videoEmbeds.forEach(function (container) {
+        var posterBtn = container.querySelector('.video-poster');
+        if (!posterBtn) return;
+        posterBtn.addEventListener('click', function () {
+          mountVideoIframe(container);
+        });
+      });
+
+      var playAllVideosBtn = document.getElementById('playAllVideosBtn');
+      if (playAllVideosBtn) {
+        playAllVideosBtn.addEventListener('click', function () {
+          videoEmbeds.forEach(mountVideoIframe);
+          this.setAttribute('data-i18n', 'vid_all_loaded');
+          this.textContent = t('vid_all_loaded');
+          this.disabled = true;
+          this.style.opacity = '0.78';
+          this.style.cursor = 'default';
+        });
+      }
+
+      /* 7. Focus Trap Helper for Modals */
+      var lastTriggerEl = null;
+      var activeTrapModal = null;
+
+      function getFocusable(container) {
+        if (!container) return [];
+        return Array.prototype.slice.call(
+          container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        );
+      }
+
+      function trapKeydown(e) {
+        if (!activeTrapModal || e.key !== 'Tab') return;
+        var focusable = getFocusable(activeTrapModal);
+        if (!focusable.length) return;
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+
+      function openModal(modalEl, triggerEl) {
+        if (!modalEl) return;
+        setMobileMenu(false);
+        lastTriggerEl = triggerEl || document.activeElement;
+        activeTrapModal = modalEl;
+        modalEl.classList.add('open');
+        document.body.classList.add('modal-locked');
+        var focusable = getFocusable(modalEl);
+        if (focusable.length) focusable[0].focus();
+      }
+
+      function closeAllModals() {
+        document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
+          m.classList.remove('open');
+        });
+        document.body.classList.remove('modal-locked');
+        activeTrapModal = null;
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+        }
+      }
+
+      /* 8. Lightbox Gallery (10 Unique Drive IDs, Drive Link, Esc, Left/Right, Swipe, Focus Trap) */
+      var galleryItems = [
+        { id: '1x_pwu11gD33OtjffYmq9DpxBu0WhByAl', key: 'gal_0' },
+        { id: '1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2', key: 'gal_1' },
+        { id: '1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi', key: 'gal_2' },
+        { id: '1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y', key: 'gal_3' },
+        { id: '1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj', key: 'gal_4' },
+        { id: '1_t58DHX_EMzvNXArjBe4OBZub0rc9wwW', key: 'gal_5' },
+        { id: '1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV', key: 'gal_6' },
+        { id: '1Dum2IVRiLC96pOHVwlwTRh87ulMriFxc', key: 'gal_7' },
+        { id: '1JzfLiWfpwagazNIIIEGHr_6zTUzXSJ5G', key: 'gal_8' },
+        { id: '18rkArwUixi3dgSDFj888J9gv2vkluwZR', key: 'gal_9' }
+      ];
+
+      var lightboxModal = document.getElementById('lightboxModal');
+      var lightboxStage = document.getElementById('lightboxStage');
+      var lightboxCaption = document.getElementById('lightboxCaption');
+      var lbDriveLink = document.getElementById('lbDriveLink');
+      var lbPrevBtn = document.getElementById('lbPrevBtn');
+      var lbNextBtn = document.getElementById('lbNextBtn');
+      var lbCloseBtn = document.getElementById('lbCloseBtn');
+
+      function renderLightbox(idx) {
+        if (!lightboxStage || !galleryItems.length) return;
+        currentLbIdx = (idx + galleryItems.length) % galleryItems.length;
+        var item = galleryItems[currentLbIdx];
+        var cap = t(item.key);
+        var img = document.createElement('img');
+        img.id = 'lightboxImg';
+        img.width = 900;
+        img.height = 675;
+        img.decoding = 'async';
+        img.dataset.driveId = item.id;
+        img.dataset.fallbackStep = '0';
+        img.dataset.fallbackTitle = cap;
+        img.dataset.fallbackSub = t('drive_photo_sub');
+        img.alt = cap;
+        img.referrerPolicy = 'no-referrer';
+        img.src = 'https://lh3.googleusercontent.com/d/' + item.id + '=w1200';
+        attachImageFallback(img);
+
+        lightboxStage.innerHTML = '';
+        lightboxStage.appendChild(img);
+        if (lightboxCaption) {
+          lightboxCaption.textContent = (currentLbIdx + 1) + ' / ' + galleryItems.length + ' · ' + cap;
+        }
+        if (lbDriveLink) {
+          lbDriveLink.href = 'https://drive.google.com/file/d/' + item.id + '/view?usp=drive_link';
+        }
+      }
+
+      document.querySelectorAll('.gallery-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderLightbox(Number(this.dataset.index || 0));
+          openModal(lightboxModal, this);
+        });
+      });
+
+      if (lbPrevBtn) {
+        lbPrevBtn.addEventListener('click', function () {
+          renderLightbox(currentLbIdx - 1);
+        });
+      }
+
+      if (lbNextBtn) {
+        lbNextBtn.addEventListener('click', function () {
+          renderLightbox(currentLbIdx + 1);
+        });
+      }
+
+      if (lbCloseBtn) {
+        lbCloseBtn.addEventListener('click', closeAllModals);
+      }
+
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', function (e) {
+          if (e.target === lightboxModal) closeAllModals();
+        });
+      }
+
+      if (lightboxStage) {
+        var touchStartX = 0;
+        lightboxStage.addEventListener('touchstart', function (e) {
+          if (e.changedTouches && e.changedTouches.length) {
+            touchStartX = e.changedTouches[0].clientX;
+          }
+        }, { passive: true });
+
+        lightboxStage.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          var deltaX = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 40) {
+            renderLightbox(deltaX > 0 ? currentLbIdx - 1 : currentLbIdx + 1);
+          }
+        }, { passive: true });
+      }
+
+      /* 9. CV Modal */
+      var cvModal = document.getElementById('cvModal');
+      var openCvNavBtn = document.getElementById('openCvNavBtn');
+      var openCvHeroBtn = document.getElementById('openCvHeroBtn');
+      var closeCvBtn = document.getElementById('closeCvBtn');
+      var printCvBtn = document.getElementById('printCvBtn');
+
+      if (openCvNavBtn) {
+        openCvNavBtn.addEventListener('click', function () {
+          openModal(cvModal, this);
+        });
+      }
+      if (openCvHeroBtn) {
+        openCvHeroBtn.addEventListener('click', function () {
+          openModal(cvModal, this);
+        });
+      }
+      if (closeCvBtn) {
+        closeCvBtn.addEventListener('click', closeAllModals);
+      }
+      if (printCvBtn) {
+        printCvBtn.addEventListener('click', function () {
+          window.print();
+        });
+      }
+      if (cvModal) {
+        cvModal.addEventListener('click', function (e) {
+          if (e.target === cvModal) closeAllModals();
+        });
+      }
+
+      document.addEventListener('keydown', function (e) {
+        trapKeydown(e);
+        if (e.key === 'Escape') {
+          if (mobileDrawer && mobileDrawer.classList.contains('open')) {
+            setMobileMenu(false);
+            if (mobileMenuBtn) mobileMenuBtn.focus();
+          } else if (activeTrapModal) {
+            closeAllModals();
+          }
+        } else if (lightboxModal && lightboxModal.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') renderLightbox(currentLbIdx - 1);
+          if (e.key === 'ArrowRight') renderLightbox(currentLbIdx + 1);
+        }
+      });
+
+      /* 10. Copy Email with Fallback & Toast */
+      var toastEl = document.getElementById('toast');
+      var copyEmailBtn = document.getElementById('copyEmailBtn');
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2600);
+      }
+
+      function legacyCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(t('toast_copied') + text);
+        } catch (err) {
+          showToast(t('toast_email') + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(OFFICIAL_EMAIL).then(function () {
+              showToast(t('toast_copied') + OFFICIAL_EMAIL);
+            }).catch(function () {
+              legacyCopy(OFFICIAL_EMAIL);
+            });
+          } else {
+            legacyCopy(OFFICIAL_EMAIL);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

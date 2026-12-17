@@ -1,0 +1,4668 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>game.html — Tuvshiiin 2.5D Интерактив Урлан ба Шатрын AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --bg-color: #f6f8fb;
+      --dot-color: rgba(30, 41, 59, 0.065);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --card-solid: #ffffff;
+      --card-border: rgba(15, 23, 42, 0.09);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --gold: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --success: #059669;
+      --danger: #dc2626;
+      --shadow-soft: 0 12px 32px -6px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
+      --dialogue-bg: rgba(15, 23, 42, 0.97);
+      --dialogue-text: #f8fafc;
+    }
+
+    body.dark-mode {
+      --bg-color: #090d16;
+      --dot-color: rgba(56, 189, 248, 0.11);
+      --card-bg: rgba(17, 24, 39, 0.94);
+      --card-solid: #111827;
+      --card-border: rgba(56, 189, 248, 0.2);
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --gold-bright: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --success: #34d399;
+      --shadow-soft: 0 14px 38px -6px rgba(0, 0, 0, 0.65), 0 0 22px rgba(56, 189, 248, 0.08);
+      --dialogue-bg: rgba(9, 13, 24, 0.98);
+      --dialogue-text: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      overscroll-behavior-y: contain;
+      font-family: var(--font-sans);
+      background-color: var(--bg-color);
+      background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, .sq:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .svg-ico {
+      display: inline-block;
+      vertical-align: -0.16em;
+      width: 1.1em;
+      height: 1.1em;
+      flex-shrink: 0;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Header Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 9px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--accent);
+      background: #1e293b;
+      flex-shrink: 0;
+    }
+
+    .brand-info h1 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-champ {
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brand-info p {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-sport {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-basket {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Main Game Stage */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HUD outside canvas at top so it never covers room/avatar */
+    .stage-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: rgba(15, 23, 42, 0.04);
+      border-bottom: 1px solid var(--card-border);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    body.dark-mode .stage-hud {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hud-pill {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #xpBadge, #questBadge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      flex-shrink: 0;
+    }
+
+    .quest-pill {
+      cursor: pointer;
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(6, 78, 59, 0.92);
+      color: #a7f3d0;
+    }
+
+    .quest-pill.done {
+      border-color: rgba(245, 158, 11, 0.7);
+      background: rgba(120, 53, 15, 0.92);
+      color: #fde68a;
+    }
+
+    /* Contextual Interaction Bar inside Room */
+    .room-actions-bar {
+      display: none;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 8px 10px;
+      background: rgba(37, 99, 235, 0.07);
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .room-actions-bar.visible {
+      display: flex;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      touch-action: none;
+    }
+
+    /* Responsive Canvas Height for iframe & mobile */
+    #worldCanvas {
+      display: block;
+      width: 100%;
+      height: clamp(240px, 46vh, 480px);
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    /* Subtle Luxury Watermark Badge inside bottom-right of canvas (never overlaps D-pad) */
+    .gemini-watermark {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      z-index: 20;
+      pointer-events: none;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(15, 23, 42, 0.68);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      transition: opacity 0.25s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark-mode .gemini-watermark {
+      color: rgba(248, 250, 252, 0.68);
+      background: rgba(9, 13, 24, 0.58);
+      border-color: rgba(56, 189, 248, 0.2);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    .gemini-spark {
+      width: 10px;
+      height: 10px;
+      color: var(--accent);
+      opacity: 0.88;
+      flex-shrink: 0;
+    }
+
+    /* RPG Dialogue Box outside canvas at bottom - iframe friendly */
+    .rpg-dialogue {
+      background: var(--dialogue-bg);
+      color: var(--dialogue-text);
+      border-top: 2px solid rgba(56, 189, 248, 0.45);
+      padding: 12px 14px;
+      display: none;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .rpg-dialogue.active {
+      display: flex;
+    }
+
+    .rpg-portrait {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+      object-position: center 20%;
+      flex-shrink: 0;
+      background: #1e293b;
+    }
+
+    .rpg-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rpg-speaker {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rpg-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #f1f5f9;
+      min-height: 38px;
+      word-break: break-word;
+    }
+
+    .rpg-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Bottom Action & Touch Controls */
+    .mobile-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px 12px;
+      background: rgba(15, 23, 42, 0.04);
+      border-top: 1px solid var(--card-border);
+      touch-action: none;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 50px);
+      grid-template-rows: repeat(2, 50px);
+      gap: 7px;
+      touch-action: none;
+    }
+
+    .dpad-btn {
+      background: var(--card-solid);
+      border: 1.5px solid var(--card-border);
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+      transition: transform 0.08s ease, background 0.1s ease;
+    }
+
+    .dpad-btn.active-press,
+    .dpad-btn:active {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(0.94);
+    }
+
+    .action-buttons-group {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 8px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .mobile-interact-btn {
+      padding: 9px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      min-height: 40px;
+      letter-spacing: -0.01em;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Compact Mobile & Short Iframe Responsive Layout (320px - 540px) */
+    @media (max-width: 540px), (max-height: 700px) {
+      .app-shell {
+        padding: 4px 6px;
+        gap: 4px;
+      }
+      .top-bar {
+        padding: 6px 8px;
+        border-radius: 12px;
+        gap: 5px;
+      }
+      .brand-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+      .brand-info h1 {
+        font-size: 13px;
+      }
+      .brand-info p {
+        display: none;
+      }
+      .top-actions {
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 4px;
+        scrollbar-width: none;
+      }
+      .top-actions::-webkit-scrollbar {
+        display: none;
+      }
+      .top-actions .btn {
+        padding: 5px 8px;
+        font-size: 11px;
+        border-radius: 8px;
+        flex: 1 0 auto;
+      }
+      .stage-card {
+        border-radius: 14px;
+      }
+      .stage-hud {
+        padding: 5px 8px;
+        gap: 4px;
+      }
+      .hud-pill {
+        font-size: 10px;
+        padding: 3px 7px;
+      }
+      #hudLocationHint {
+        display: none;
+      }
+      #worldCanvas {
+        height: clamp(190px, 38vh, 300px);
+      }
+      .gemini-watermark {
+        right: 6px;
+        bottom: 6px;
+        font-size: 8.5px;
+        padding: 3px 7px;
+        opacity: 0.85;
+      }
+      .rpg-dialogue {
+        padding: 7px 10px;
+        gap: 8px;
+      }
+      .rpg-portrait {
+        width: 34px;
+        height: 34px;
+      }
+      .rpg-text {
+        font-size: 11.5px;
+        min-height: 26px;
+        line-height: 1.4;
+      }
+      .mobile-controls {
+        padding: 6px 8px 8px;
+        gap: 6px;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+      }
+      .dpad {
+        grid-template-columns: repeat(3, 40px);
+        grid-template-rows: repeat(2, 40px);
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .dpad-btn {
+        border-radius: 10px;
+        font-size: 14px;
+      }
+      .action-buttons-group {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        width: auto;
+        flex: 1;
+        min-width: 0;
+        align-content: center;
+      }
+      .mobile-interact-btn {
+        padding: 7px 6px;
+        font-size: 11px;
+        min-height: 36px;
+        width: 100%;
+        border-radius: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #mobileInteractBtn {
+        grid-column: 1 / -1;
+      }
+      .footer-bar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 365px) {
+      .dpad {
+        grid-template-columns: repeat(3, 36px);
+        grid-template-rows: repeat(2, 36px);
+        gap: 4px;
+      }
+      .mobile-interact-btn {
+        font-size: 10.5px;
+        padding: 5px 6px;
+      }
+    }
+
+    /* Start Screen Overlay */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 90;
+      background: rgba(11, 15, 25, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .start-box {
+      max-width: 450px;
+      width: 100%;
+      max-height: 100%;
+      overflow-y: auto;
+      background: var(--card-solid);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    .start-box h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: -0.025em;
+    }
+
+    .guide-list {
+      text-align: left;
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin: 8px 0 11px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 420px) {
+      .start-box {
+        padding: 11px 12px;
+      }
+      .start-box h2 {
+        font-size: 15px;
+      }
+      .guide-list {
+        font-size: 11px;
+        padding: 7px 9px;
+        margin: 6px 0 9px;
+      }
+    }
+
+    /* Modals, Quest List, Gallery & Lightbox */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(9, 13, 24, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-window {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card-solid);
+      color: var(--text-main);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .modal-header h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .close-modal {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--bg-color);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .close-modal:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .quest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-color);
+      border: 1px solid var(--card-border);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .quest-row.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .profile-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--bg-color);
+      border: 1px solid var(--card-border);
+    }
+
+    .profile-hero img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .goal-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .ach-item {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-color);
+      border: 1px solid var(--card-border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ach-item span {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-color);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 112px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card p {
+      padding: 8px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(9, 13, 24, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      cursor: zoom-out;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+    }
+
+    .lightbox-overlay img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .lightbox-caption {
+      margin-top: 12px;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .chess-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .chess-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chess-board-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      border: 6px solid #1e293b;
+      border-radius: 12px;
+      overflow: hidden;
+      box-sizing: border-box;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      touch-action: manipulation;
+    }
+
+    .sq {
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: background 0.12s ease;
+    }
+
+    .sq.light { background: #e2e8f0; }
+    .sq.dark { background: #64748b; }
+    .sq.selected { background: #3b82f6 !important; box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.65); }
+    .sq.last-move { background: rgba(245, 158, 11, 0.45) !important; animation: sqGlow 0.55s ease; }
+    .sq.hint-from { box-shadow: inset 0 0 0 3px #10b981; }
+    .sq.hint-to { background: rgba(16, 185, 129, 0.5) !important; }
+
+    @keyframes sqGlow {
+      0% { box-shadow: inset 0 0 18px rgba(251, 191, 36, 0.95); transform: scale(0.95); }
+      60% { box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.55); transform: scale(1.02); }
+      100% { box-shadow: inset 0 0 0 rgba(251, 191, 36, 0); transform: scale(1); }
+    }
+
+    .sq.valid-target::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.6);
+      position: absolute;
+    }
+
+    .chess-piece-svg {
+      width: 78%;
+      height: 78%;
+      display: block;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
+    }
+
+    .chess-sidebar {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(37, 99, 235, 0.14);
+      color: var(--accent);
+    }
+
+    .bot-bubble {
+      background: rgba(15, 23, 42, 0.06);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      border-left: 3px solid var(--gold);
+    }
+
+    .bot-bubble.pulse-msg {
+      animation: msgPop 0.25s ease;
+    }
+
+    @keyframes msgPop {
+      0% { transform: scale(0.97); opacity: 0.75; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    body.dark-mode .bot-bubble {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Victory Challenge Form */
+    .victory-box {
+      display: none;
+      margin-top: 8px;
+      padding: 15px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 12px 30px -6px rgba(0, 0, 0, 0.38), inset 0 0 18px rgba(245, 158, 11, 0.08);
+      color: #f8fafc;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body:not(.dark-mode) .victory-box {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(254, 243, 199, 0.45));
+      color: var(--text-main);
+      box-shadow: 0 12px 28px -6px rgba(217, 119, 6, 0.16);
+    }
+
+    .victory-box.show {
+      display: block;
+      animation: msgPop 0.28s ease;
+    }
+
+    .victory-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .victory-sub-banner {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(37, 99, 235, 0.12);
+      border-left: 3px solid var(--accent);
+      font-size: 11.5px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .challenge-field-group {
+      margin-top: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .challenge-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--card-border);
+      background: var(--bg-color);
+      color: var(--text-main);
+      font-size: 12.5px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    .input-field.input-invalid {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+    }
+
+    .field-warning {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--danger);
+      margin-top: 2px;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-warning.visible {
+      display: flex;
+    }
+
+    .chesscom-preview-card {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chesscom-preview-card.visible {
+      display: flex;
+    }
+
+    .chesscom-preview-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .chesscom-preview-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--success);
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chesscom-preview-handle {
+      font-size: 12.5px;
+      font-weight: 800;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chesscom-preview-link {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      white-space: nowrap;
+    }
+
+    .chesscom-preview-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .challenge-cta-btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: 11px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+    }
+
+    .challenge-cta-btn:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 8px 22px rgba(217, 119, 6, 0.48);
+    }
+
+    /* Footer */
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Header -->
+  <header class="top-bar">
+    <div class="brand">
+      <img id="headerAvatar" class="brand-avatar" src="https://drive.google.com/thumbnail?id=1x_pwu11gD33OtjffYmq9DpxBu0WhByAl&sz=w400" alt="Tuvshiiin" />
+      <div class="brand-info">
+        <h1>Tuvshiiin <span class="badge-champ" id="champBadge"><span data-ico="trophy"></span> Шатрын Аварга</span></h1>
+        <p id="brandSubtitle"><span data-ico="pin"></span> Төв аймаг, Зуунмод сум • 17 настай хөгжүүлэгч • "ХУРДАН" IT Клуб</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn" id="btnSound" title="Дуу нээх/хаах"><span data-ico="volume"></span> Дуу</button>
+      <button class="btn" id="btnTheme" title="Өнгө солих"><span data-ico="moon"></span> Шөнө</button>
+      <button class="btn btn-primary" id="btnQuickPortfolio"><span data-ico="clipboard"></span> CV &amp; Зураг</button>
+      <button class="btn btn-gold" id="btnQuickChess"><span data-ico="chess"></span> Шатрын Бот</button>
+      <button class="btn btn-fullscreen" id="btnOpenNewTab" title="Шинэ цонхонд бүтэн дэлгэцээр нээх"><span data-ico="external"></span> Бүтэн дэлгэцээр нээх</button>
+    </div>
+  </header>
+
+  <!-- Main 2.5D Interactive World -->
+  <main class="stage-card">
+    <!-- Top HUD outside Canvas -->
+    <div class="stage-hud">
+      <div class="hud-pill">
+        <span class="hud-dot"></span>
+        <span id="sceneIndicator">Гадна талбай — Турник, Сагс ба Урлан</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <button class="hud-pill quest-pill" id="questBadge" title="Даалгаврын явц харах">
+          <span data-ico="target"></span> <span id="questCount">0/4</span> <span id="questLabelSuffix">даалгавар</span>
+        </button>
+        <div class="hud-pill" id="xpBadge" style="border-color:rgba(245,158,11,0.45); color:#fbbf24;">
+          <span data-ico="bolt"></span> XP: <span id="xpCount">0</span>
+        </div>
+        <div class="hud-pill" id="hudLocationHint">
+          <span data-ico="mouse"></span> Дарж алхах / WASD
+        </div>
+      </div>
+    </div>
+
+    <!-- Contextual Interaction Bar inside Room -->
+    <div class="room-actions-bar" id="roomActionsBar">
+      <button class="btn btn-primary" id="actOpenInfo"><span data-ico="folder"></span> [1] Миний Зураг ба CV</button>
+      <button class="btn btn-gold" id="actOpenChess"><span data-ico="chess"></span> [2] Шатрын AI Бот</button>
+      <button class="btn" id="actGoOutside"><span data-ico="door"></span> Гадаа гарах</button>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="worldCanvas" aria-label="17 настай хөгжүүлэгч Б.Түвшингийн 2.5D интерактив урлан"></canvas>
+
+      <!-- Subtle Luxury Watermark Badge -->
+      <div class="gemini-watermark" aria-hidden="true">
+        <svg class="gemini-spark" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.2 7.2L21.5 12l-7.3 2.8L12 22l-2.2-7.2L2.5 12l7.3-2.8L12 2z"/>
+        </svg>
+        <span>Built with Gemini Canvas</span>
+      </div>
+
+      <!-- Start Screen Overlay -->
+      <div class="start-overlay" id="startOverlay">
+        <div class="start-box">
+          <div style="display:flex; justify-content:center; gap:10px; margin-bottom:6px; color:var(--accent);">
+            <span data-ico="house" data-size="26"></span>
+            <span data-ico="ball" data-size="26"></span>
+            <span data-ico="chess" data-size="26"></span>
+          </div>
+          <h2 id="startTitle">Б.Түвшингийн 2.5D Интерактив Урлан</h2>
+          <p id="startSub" style="font-size:12px; color:var(--text-sub);">
+            Гаднах талбайгаас эхлээд <strong>4 даалгаврыг</strong> гүйцэтгэж урлантай танилцаарай.
+          </p>
+          <div class="guide-list" id="startGuideList">
+            <strong>Хэрхэн тоглох ба 4 Даалгавар:</strong><br />
+            1. <strong>Турник дээр суниах:</strong> Төмөр турник дээр очиж эсвэл доод товч дарж суниах.<br />
+            2. <strong>3x3 Сагс шидэх:</strong> Сагсны талбай дотор орж 3 удаа оновчтой шидэх.<br />
+            3. <strong>CV &amp; Зураг үзэх:</strong> Байшин руу орж зүүн ширээг нээх.<br />
+            4. <strong>Шатарт нүүдэл хийх:</strong> Шатрын ширээн дээр боттой нүүх.
+          </div>
+          <button class="btn btn-primary" id="btnStartGame" style="width:100%; justify-content:center; padding:11px; font-size:14px;">
+            <span data-ico="play"></span> Тоглоом эхлүүлэх
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RPG Typewriter Dialogue Box outside Canvas -->
+    <div class="rpg-dialogue" id="rpgDialogue" role="status" aria-live="polite">
+      <img id="rpgAvatar" class="rpg-portrait" src="https://drive.google.com/thumbnail?id=1x_pwu11gD33OtjffYmq9DpxBu0WhByAl&sz=w400" alt="Б.Түвшин" />
+      <div class="rpg-content">
+        <div class="rpg-speaker">
+          <span id="rpgSpeakerName">Б.Түвшин (17 настай хөгжүүлэгч)</span>
+          <button class="rpg-close" id="rpgCloseBtn">Хаах <span data-ico="close"></span></button>
+        </div>
+        <div class="rpg-text" id="rpgText"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Touch D-Pad & Direct Action Buttons -->
+    <div class="mobile-controls">
+      <div class="dpad" role="group" aria-label="Чиглэл удирдах товчнууд">
+        <div></div>
+        <button class="dpad-btn" data-dir="up" aria-label="Дээш"><span data-ico="up"></span></button>
+        <div></div>
+        <button class="dpad-btn" data-dir="left" aria-label="Зүүн"><span data-ico="left"></span></button>
+        <button class="dpad-btn" data-dir="down" aria-label="Доош"><span data-ico="down"></span></button>
+        <button class="dpad-btn" data-dir="right" aria-label="Баруун"><span data-ico="right"></span></button>
+      </div>
+      <div class="action-buttons-group">
+        <button class="btn btn-sport mobile-interact-btn" id="btnQuickPullup"><span data-ico="dumbbell"></span> Суниах</button>
+        <button class="btn btn-basket mobile-interact-btn" id="btnQuickBasket"><span data-ico="ball"></span> Сагс тоглох</button>
+        <button class="btn btn-primary mobile-interact-btn" id="mobileInteractBtn"><span data-ico="bolt"></span> Байшин руу орох</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Contact -->
+  <footer class="footer-bar">
+    <div>&copy; 2026 Б.Түвшин (17 настай хөгжүүлэгч) — Gemini Mind Rush</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="tel:89790648" style="color:var(--accent); font-weight:600; text-decoration:none;"><span data-ico="phone"></span> 89790648</a>
+      <a href="mailto:tuvshinbayarmagnai@gmail.com" style="color:var(--accent); font-weight:600; text-decoration:none;"><span data-ico="mail"></span> tuvshinbayarmagnai@gmail.com</a>
+    </div>
+  </footer>
+</div>
+
+<!-- Lightbox for Fullscreen Image Preview -->
+<div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Зураг томруулж харах">
+  <img id="lightboxImg" src="" alt="" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- MODAL 0: Quest Progress & 4/4 Celebration Modal -->
+<div class="modal-backdrop" id="questModal" role="dialog" aria-modal="true" aria-labelledby="questModalTitle">
+  <div class="modal-window" style="max-width: 460px; text-align: center;">
+    <div class="modal-header">
+      <h3 id="questModalTitle"><span data-ico="target"></span> Даалгаврын Явц (<span id="questModalCount">0/4</span>)</h3>
+      <button class="close-modal" data-close="questModal" aria-label="Хаах"><span data-ico="close"></span></button>
+    </div>
+
+    <p id="questModalDesc" style="font-size:13px; color:var(--text-sub); line-height:1.5;">
+      Урлангийн бүх 4 даалгаврыг гүйцэтгэж 100% дуусгаарай!
+    </p>
+
+    <div class="quest-list" style="text-align: left;">
+      <div class="quest-row" id="qRowPullup">
+        <span><span data-ico="dumbbell"></span> 1. Турник дээр суниах (+5 XP)</span>
+        <span id="qStatPullup">Дутуу</span>
+      </div>
+      <div class="quest-row" id="qRowBasket">
+        <span><span data-ico="ball"></span> 2. 3x3 Сагсны цагирагт 3 бөмбөг оруулах (+10 XP)</span>
+        <span id="qStatBasket">0/3 Дутуу</span>
+      </div>
+      <div class="quest-row" id="qRowCv">
+        <span><span data-ico="folder"></span> 3. CV &amp; Зургийн цомгийг нээх</span>
+        <span id="qStatCv">Дутуу</span>
+      </div>
+      <div class="quest-row" id="qRowChess">
+        <span><span data-ico="chess"></span> 4. Шатрын боттой дор хаяж 1 нүүдэл хийх</span>
+        <span id="qStatChess">Дутуу</span>
+      </div>
+    </div>
+
+    <div id="questCompleteBanner" style="display:none; background:linear-gradient(135deg, rgba(245,158,11,0.18), rgba(16,185,129,0.16)); border:2px solid var(--gold); border-radius:16px; padding:14px; margin-top:12px;">
+      <div style="display:flex; justify-content:center; gap:8px; margin-bottom:4px; color:var(--gold);">
+        <span data-ico="trophy" data-size="28"></span>
+      </div>
+      <h4 style="font-size:16px; font-weight:800; color:var(--gold); margin-bottom:4px;">БАЯР ХҮРГЭЕ! 4/4 ДААЛГАВАР БҮРЭН БИЕЛЛЭЭ!</h4>
+      <p style="font-size:12.5px; line-height:1.5; margin-bottom:12px;">
+        Та 17 настай хөгжүүлэгч Б.Түвшингийн 2.5D урлангийн бүх сорилтыг амжилттай дуусгалаа. Баярлалаа!
+      </p>
+      <button class="btn btn-gold" id="btnReplayAll" style="width:100%; justify-content:center; padding:10px; font-size:14px;">
+        <span data-ico="refresh"></span> Дахин тоглох
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 1: Portfolio, Bio, Achievements & Gallery -->
+<div class="modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+  <div class="modal-window">
+    <div class="modal-header">
+      <h3 id="infoModalTitle"><span data-ico="folder"></span> Б.Түвшин — Миний Зураг, Намтар ба Амжилтууд</h3>
+      <button class="close-modal" data-close="infoModal" aria-label="Хаах"><span data-ico="close"></span></button>
+    </div>
+
+    <div class="profile-hero">
+      <img id="modalProfileImg" src="https://drive.google.com/thumbnail?id=1x_pwu11gD33OtjffYmq9DpxBu0WhByAl&sz=w400" alt="Б.Түвшин" />
+      <div style="flex:1; min-width:220px;">
+        <h4 style="font-size:17px; font-weight:800;">Баярмагнайн Түвшин</h4>
+        <div style="font-size:12px; font-weight:700; color:var(--accent); margin-top:2px;"><span data-ico="pin"></span> Төв аймаг, Зуунмод сум • 17 настай хөгжүүлэгч</div>
+        <p style="font-size:13px; color:var(--text-sub); margin:4px 0 8px;">
+          17 настай хөгжүүлэгч, Хүмүүн 2-р сургуулийн сурагч. Төв аймгийн мэдээллийн технологийн "ХУРДАН" клубийн гишүүн.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="tel:89790648" class="btn"><span data-ico="phone"></span> 89790648</a>
+          <a href="mailto:tuvshinbayarmagnai@gmail.com" class="btn"><span data-ico="mail"></span> Имэйл бичих</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="goal-box">
+      <strong style="color:var(--accent);"><span data-ico="target"></span> Миний Зорилго:</strong><br />
+      "Бусдад код бичихийг заахаас гадна хиймэл оюуны инженерчлэлийг гүнзгий таниулж, Монголдоо бодит үнэ цэнэ бүтээх инженер болно."
+    </div>
+
+    <h4 style="font-size:14px; font-weight:800; margin-bottom:6px;"><span data-ico="bolt"></span> Миний ертөнц: Шатар ба Кодыг хэрхэн эхэлсэн түүх</h4>
+    <div class="achievements-grid">
+      <div class="ach-item">
+        <span><span data-ico="chess"></span> ШАТРЫН ХӨЛӨГ ДЭЭРХ УХААРАЛ</span>
+        Шатрыг анх өвөөтэйгөө тоглож эхэлсэн. <em>"Өвөөгөө яаж ялах вэ гэдгээ бод"</em> гэсэн үг нь надад бууж өгөхгүй байхыг сургасан. Сургуулийн тэмцээнд 3-р байраас 2-р, улмаар 1-р байрт хүрсэн.
+      </div>
+      <div class="ach-item">
+        <span><span data-ico="code"></span> КОДЫН ЕРТӨНЦ ДЭХ ЭРХ ЧӨЛӨӨ</span>
+        Багаараа CSS, JavaScript сурч Төв аймгийн 3-р байрт шалгараад, дараа нь C++ руу орсон.
+      </div>
+      <div class="ach-item">
+        <span><span data-ico="car"></span> ХУРД ХҮЧ БА ТОРГОН РЕФЛЕКС</span>
+        Аавыгаа дагаж уралдаан үзсээр энэ ертөнцөд татагдсан. Тэндээс хурднаас гадна өрсөлдөгчөө хүндлэх ёс, сэрэмжтэй ухааныг сурсан.
+      </div>
+    </div>
+
+    <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;"><span data-ico="medal"></span> Онцлох Амжилт &amp; Шагналууд</h4>
+    <div class="achievements-grid">
+      <div class="ach-item">
+        <span><span data-ico="trophy"></span> 2025 &amp; 2026.12.10 • ШАТРЫН АВАРГА</span>
+        <strong>Сургуулийн Шатрын Аварга:</strong> Хүмүүн 2-р сургуулийн ахлах ангийн шатрын тэмцээнд 2 жил дараалан 1-р байр, Алтан медаль.
+      </div>
+      <div class="ach-item">
+        <span><span data-ico="trophy"></span> 2026.04 &amp; 2026.05 • АЙМГИЙН 1-Р БАЙР</span>
+        <strong>"Дүдү Машин" Уралдаан:</strong> 2026 оны 4-р сард Төв аймагт 1-р байр (Алтан медаль) эзэлж, 2026 оны 5-р сард Улсын аваргад (Найрамдал зуслан) оролцсон.
+      </div>
+      <div class="ach-item">
+        <span><span data-ico="medal"></span> УЛСЫН II ДАВАА • III БАЙР</span>
+        <strong>"Бүтээлийн уралдаан":</strong> Улсын II давааны III байр эзэлж Хүрэл медаль хүртсэн.
+      </div>
+    </div>
+
+    <h4 style="font-size:14px; font-weight:800; margin-bottom:8px;"><span data-ico="camera"></span> Бүтээл ба Тэмцээний Зургийн Цомог</h4>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL 2: 2-Stage Chess AI Arena -->
+<div class="modal-backdrop" id="chessModal" role="dialog" aria-modal="true" aria-labelledby="chessModalTitle">
+  <div class="modal-window" style="max-width: 820px;">
+    <div class="modal-header">
+      <h3 id="chessModalTitle"><span data-ico="chess"></span> Шатрын AI Арена — Tuvshiiin-ий Боттой Тулалдах</h3>
+      <button class="close-modal" data-close="chessModal" aria-label="Хаах"><span data-ico="close"></span></button>
+    </div>
+
+    <div class="chess-layout">
+      <div class="chess-board-wrap">
+        <div class="chess-board" id="chessBoard" role="grid" aria-label="Шатрын хөлөг"></div>
+        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center;">
+          <button class="btn" id="btnChessHint"><span data-ico="bulb"></span> Зөвлөгөө</button>
+          <button class="btn" id="btnChessReset"><span data-ico="refresh"></span> Дахин эхлэх</button>
+          <button class="btn btn-gold" id="btnChessStage2" style="display:none;"><span data-ico="flame"></span> 2-р үе (Дахин сорих)</button>
+        </div>
+      </div>
+
+      <div class="chess-sidebar">
+        <div>
+          <span class="stage-badge" id="chessStageBadge">1-Р ҮЕ: Tuvshin-Bot v1.0</span>
+          <div style="font-size:14px; font-weight:800; margin-top:8px;" id="chessTurnText">Таны ээлж (Цагаан)</div>
+        </div>
+
+        <div class="bot-bubble" id="botCommentary" aria-live="polite">
+          "За, өрөг эхэллээ! Миний v1.0 боттой нүүх зориг хүрч байна уу? Цагаан талаас эхэл дээ!"
+        </div>
+
+        <div style="font-size:12px; color:var(--text-sub); line-height:1.5;">
+          • Цагаан дүрс дээр дарж боломжит нүүдлийг харна (Сэлгэлт ба En passant дүрэмтэй).<br />
+          • Ноёнд <strong>Мад</strong> тавихад сорил илгээх хэсэг нээгдэнэ.
+        </div>
+
+        <!-- Victory Challenge Form -->
+        <div class="victory-box" id="victoryChallengeBox">
+          <div class="victory-header-badge"><span data-ico="trophy"></span> BOT DEFEATED • YOU DEFEATED TUVSHIIIN'S AI</div>
+          <div style="font-size:14px; font-weight:800; color:var(--gold); margin-top:6px;" id="victoryHeadline">
+            <span data-ico="swords"></span> REAL PLAYER CHALLENGE
+          </div>
+          <p style="font-size:12px; line-height:1.45; margin-top:3px; color:var(--text-sub);">
+            Одоо <strong>Tuvshiiin</strong>-тэй Chess.com дээр бодитоор тоглох хүсэлтээ илгээнэ үү.
+          </p>
+
+          <div class="victory-sub-banner">
+            <span data-ico="info"></span>
+            <span>Chess.com дээр шууд тоглохын тулд профайлаа шалгаад хүсэлтээ илгээнэ үү.</span>
+          </div>
+
+          <div class="challenge-field-group">
+            <label class="challenge-label" for="challengerName">1. Нэр / Nickname *</label>
+            <input type="text" class="input-field" id="challengerName" placeholder="Таны нэр эсвэл nickname" maxlength="60" />
+            <div class="field-warning" id="warnChallengerName"><span data-ico="warn"></span> Таны нэр эсвэл nickname хоосон байна.</div>
+          </div>
+
+          <div class="challenge-field-group">
+            <label class="challenge-label" for="challengerChessUsername">2. Chess.com Username *</label>
+            <input type="text" class="input-field" id="challengerChessUsername" placeholder="Chess.com username — жишээ: Tuvshiiin" maxlength="40" />
+            <div class="field-warning" id="warnChessUsername"><span data-ico="warn"></span> Chess.com username оруулна уу.</div>
+          </div>
+
+          <div class="challenge-field-group">
+            <label class="challenge-label" for="challengerChessProfile">3. Chess.com Profile URL</label>
+            <input type="url" class="input-field" id="challengerChessProfile" placeholder="https://www.chess.com/member/username" maxlength="120" />
+            <div class="field-warning" id="warnChessProfile"><span data-ico="warn"></span> Зөвхөн https://www.chess.com/member/username форматтай холбоос оруулна уу.</div>
+          </div>
+
+          <!-- Chess.com Profile Preview Card -->
+          <div class="chesscom-preview-card" id="chessProfilePreview">
+            <div class="chesscom-preview-meta">
+              <span class="chesscom-preview-tag"><span data-ico="chess"></span> CHESS.COM PROFILE</span>
+              <span class="chesscom-preview-handle" id="previewChessHandle">@username</span>
+            </div>
+            <a id="previewChessLink" class="chesscom-preview-link" href="https://www.chess.com" target="_blank" rel="noopener noreferrer">
+              View profile &rarr;
+            </a>
+          </div>
+
+          <div class="challenge-field-group">
+            <label class="challenge-label" for="challengerMsg">4. Challenge Message</label>
+            <input type="text" class="input-field" id="challengerMsg" placeholder="Сорилын зурвас…" maxlength="240" />
+          </div>
+
+          <a id="sendChallengeMail" href="mailto:tuvshinbayarmagnai@gmail.com" class="btn btn-gold challenge-cta-btn">
+            <span data-ico="swords"></span> TUVSHIIIN-ИЙГ СОРИХ
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ==========================================================================
+     0. INLINE SVG ICON REGISTRY & CHESS PIECE SILHOUETTES (FONT-INDEPENDENT)
+     ========================================================================== */
+  const ICONS = {
+    chess: '<path fill="currentColor" d="M12 2a2.5 2.5 0 0 0-1.6 4.42L9 11H7.5a1 1 0 0 0 0 2h.6l-1.3 5H5a1 1 0 0 0 0 2h14a1 1 0 0 0 0-2h-1.8l-1.3-5h.6a1 1 0 0 0 0-2H15l-1.4-4.58A2.5 2.5 0 0 0 12 2z"/>',
+    folder: '<path fill="currentColor" d="M3 5a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5z"/>',
+    house: '<path fill="currentColor" d="M12 3L2 11h3v9h5v-6h4v6h5v-9h3L12 3z"/>',
+    ball: '<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3v18M5.8 5.8c3.6 3.6 3.6 8.8 0 12.4M18.2 5.8c-3.6 3.6-3.6 8.8 0 12.4"/></g>',
+    trophy: '<path fill="currentColor" d="M6 3h12v3h3v3c0 2.7-2 4.9-4.6 5.3A5.5 5.5 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1a5.5 5.5 0 0 1-3.4-2.6C5 13.9 3 11.7 3 9V6h3V3zm-1 5v1c0 1.5 1 2.8 2.4 3.2V8H5zm14 0h-2.4v4.2C18 11.8 19 10.5 19 9V8z"/>',
+    close: '<path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>',
+    dumbbell: '<path fill="currentColor" d="M2 9h2v6H2V9zm3-2h2v10H5V7zm3 4h8v2H8v-2zm9-4h2v10h-2V7zm3 2h2v6h-2V9z"/>',
+    pin: '<path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/>',
+    volume: '<path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.47 4.47 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>',
+    mute: '<path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.6 3l3.4-3.4-1.4-1.4-3.4 3.4-3.4-3.4-1.4 1.4 3.4 3.4-3.4 3.4 1.4 1.4 3.4-3.4 3.4 3.4 1.4-1.4-3.4-3.4z"/>',
+    moon: '<path fill="currentColor" d="M12.3 3a9 9 0 1 0 8.7 11.4A7.5 7.5 0 0 1 12.3 3z"/>',
+    sun: '<g fill="currentColor"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></g>',
+    clipboard: '<path fill="currentColor" d="M9 2h6a2 2 0 0 1 2 2h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2-2zm0 2v2h6V4H9zm-2 6v2h10v-2H7zm0 4v2h7v-2H7z"/>',
+    external: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M10 14L20 4M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/>',
+    target: '<g fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g>',
+    bolt: '<path fill="currentColor" d="M13 2L4 14h7l-1 8 10-12h-7l0-8z"/>',
+    mouse: '<path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a5 5 0 0 1 5 5v8a5 5 0 0 1-10 0V8a5 5 0 0 1 5-5zm0 0v5"/>',
+    door: '<path fill="currentColor" d="M5 3h11a1 1 0 0 1 1 1v16h2v2H3v-2h2V4a1 1 0 0 1 1-1zm8 8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>',
+    play: '<path fill="currentColor" d="M6 4l14 8-14 8V4z"/>',
+    up: '<path fill="currentColor" d="M12 6l7 10H5l7-10z"/>',
+    down: '<path fill="currentColor" d="M12 18l7-10H5l7 10z"/>',
+    left: '<path fill="currentColor" d="M6 12l10-7v14L6 12z"/>',
+    right: '<path fill="currentColor" d="M18 12L8 5v14l10-7z"/>',
+    phone: '<path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.27.2 2.48.57 3.6a1 1 0 0 1-.25 1l-2.22 2.2z"/>',
+    mail: '<path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.4 7h15.2L12 12.2zM4 8.8V17h16V8.8l-8 5.4-8-5.4z"/>',
+    check: '<path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12l5 5L20 7"/>',
+    box: '<rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>',
+    refresh: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M20 11A8 8 0 0 0 6.3 5.3L4 8m0-5v5h5M4 13a8 8 0 0 0 13.7 5.7L20 16m0 5v-5h-5"/>',
+    code: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/>',
+    car: '<path fill="currentColor" d="M5 11l2-5h10l2 5h1a1 1 0 0 1 1 1v5h-2v2h-2v-2H7v2H5v-2H3v-5a1 1 0 0 1 1-1h1zm2.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
+    medal: '<g fill="currentColor"><circle cx="12" cy="14" r="6"/><path d="M8 2h3l1 5-2 1-2-6zm8 0h-3l-1 5 2 1 2-6z"/></g>',
+    camera: '<path fill="currentColor" d="M9 4l1.5-2h3L15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4zm3 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',
+    bulb: '<path fill="currentColor" d="M9 21h6v-1.5H9V21zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+    flame: '<path fill="currentColor" d="M12 2c2.5 3.2 6 6.2 6 11a6 6 0 1 1-12 0c0-2.4 1.2-4.8 3-6.7-.2 1.8.8 3.2 2 3.7C10.5 7.4 11 4.5 12 2z"/>',
+    swords: '<path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 20l5-5m-3-1l2 2M14 4l6 0 0 6-9 9-4-4 7-11zM10 4L4 4l0 6 4 4"/>',
+    info: '<g fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="10" width="2" height="6"/><circle cx="12" cy="7.5" r="1.2"/></g>',
+    warn: '<path fill="currentColor" d="M12 3L2 20h20L12 3zm-1 6h2v5h-2V9zm0 7h2v2h-2v-2z"/>',
+    palette: '<path fill="currentColor" d="M12 3a9 9 0 0 0 0 18 1.5 1.5 0 0 0 1.5-1.5c0-.4-.15-.75-.4-1a1.5 1.5 0 0 1 1.1-2.5H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8zm-4.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm4 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>',
+    tent: '<path fill="currentColor" d="M12 3L2 19h20L12 3zm0 6l4.5 8h-9L12 9z"/>',
+    user: '<path fill="currentColor" d="M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4.4 0 8 2 8 4.5V20H4v-1.5C4 16 7.6 14 12 14z"/>',
+    crown: '<path fill="currentColor" d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7zm2 13h14v2H5v-2z"/>'
+  };
+
+  function icon(name, size) {
+    const inner = ICONS[name] || ICONS.bolt;
+    const style = size ? ` style="width:${size}px;height:${size}px;"` : "";
+    return `<svg class="svg-ico"${style} viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`;
+  }
+
+  function hydrateDomIcons(root = document) {
+    root.querySelectorAll("[data-ico]").forEach(el => {
+      const name = el.getAttribute("data-ico");
+      const size = el.getAttribute("data-size");
+      el.innerHTML = icon(name, size);
+    });
+  }
+  hydrateDomIcons();
+
+  // Cached DOM References for 60 FPS Loop Efficiency
+  const DOM = {
+    xpCount: document.getElementById("xpCount"),
+    questCount: document.getElementById("questCount"),
+    questLabelSuffix: document.getElementById("questLabelSuffix"),
+    questModalCount: document.getElementById("questModalCount"),
+    questBadge: document.getElementById("questBadge"),
+    questCompleteBanner: document.getElementById("questCompleteBanner"),
+    questModalDesc: document.getElementById("questModalDesc"),
+    sceneIndicator: document.getElementById("sceneIndicator"),
+    mobileInteractBtn: document.getElementById("mobileInteractBtn"),
+    roomActionsBar: document.getElementById("roomActionsBar"),
+    rpgDialogue: document.getElementById("rpgDialogue"),
+    rpgSpeakerName: document.getElementById("rpgSpeakerName"),
+    rpgText: document.getElementById("rpgText"),
+    startOverlay: document.getElementById("startOverlay"),
+    chessBoard: document.getElementById("chessBoard"),
+    chessTurnText: document.getElementById("chessTurnText"),
+    botCommentary: document.getElementById("botCommentary"),
+    chessStageBadge: document.getElementById("chessStageBadge"),
+    btnChessStage2: document.getElementById("btnChessStage2"),
+    victoryChallengeBox: document.getElementById("victoryChallengeBox"),
+    victoryHeadline: document.getElementById("victoryHeadline")
+  };
+
+  /* ==========================================================================
+     0.5. LANGUAGE & THEME SYNC (URLSearchParams + postMessage SYNC_PREFS)
+     ========================================================================== */
+  let currentLang = "mn";
+  let soundEnabled = true;
+  let scene = "outdoor";
+
+  const UI_I18N = {
+    mn: {
+      champBadge: "Шатрын Аварга",
+      subtitle: 'Төв аймаг, Зуунмод сум • 17 настай хөгжүүлэгч • "ХУРДАН" IT Клуб',
+      soundOn: "Дуу",
+      soundOff: "Дуугүй",
+      themeNight: "Шөнө",
+      themeDay: "Өдөр",
+      cvBtn: "CV & Зураг",
+      chessBtn: "Шатрын Бот",
+      fullscreenBtn: "Бүтэн дэлгэцээр нээх",
+      sceneOutdoor: "Гадна талбай — Турник, Сагс ба Урлан",
+      sceneIndoor: "Түвшингийн Урлан — Ширээ ба Шатар",
+      questWord: "даалгавар",
+      moveHint: "Дарж алхах / WASD",
+      actInfo: "[1] Миний Зураг ба CV",
+      actChess: "[2] Шатрын AI Бот",
+      actOutside: "Гадаа гарах",
+      startTitle: "Б.Түвшингийн 2.5D Интерактив Урлан",
+      startSub: '17 настай хөгжүүлэгчийн ертөнцөд тавтай морил! <strong>4 даалгаврыг</strong> гүйцэтгээрэй.',
+      startGuide: `<strong>Хэрхэн тоглох ба 4 Даалгавар:</strong><br />
+        1. <strong>Турник дээр суниах:</strong> Төмөр турник дээр очиж эсвэл доод товч дарж суниах.<br />
+        2. <strong>3x3 Сагс шидэх:</strong> Сагсны талбай дотор орж 3 удаа оновчтой шидэх.<br />
+        3. <strong>CV &amp; Зураг үзэх:</strong> Байшин руу орж зүүн ширээг нээх.<br />
+        4. <strong>Шатарт нүүдэл хийх:</strong> Шатрын ширээн дээр боттой нүүх.`,
+      startBtn: "Тоглоом эхлүүлэх",
+      pullupBtn: "Суниах",
+      basketBtn: "Сагс тоглох",
+      enterHouseBtn: "Байшин руу орох",
+      closeText: "Хаах"
+    },
+    en: {
+      champBadge: "Chess Champion",
+      subtitle: 'Zuunmod, Tuv Province • 17-year-old Developer • "KHURDAN" IT Club',
+      soundOn: "Sound",
+      soundOff: "Muted",
+      themeNight: "Dark",
+      themeDay: "Light",
+      cvBtn: "CV & Gallery",
+      chessBtn: "Chess Bot",
+      fullscreenBtn: "Open Fullscreen",
+      sceneOutdoor: "Outdoor Yard — Pull-up, Hoops & Studio",
+      sceneIndoor: "Tuvshiiin's Studio — Desk & Chess",
+      questWord: "quests",
+      moveHint: "Click to walk / WASD",
+      actInfo: "[1] My Photos & CV",
+      actChess: "[2] Chess AI Bot",
+      actOutside: "Go Outside",
+      startTitle: "Tuvshiiin's 2.5D Interactive Studio",
+      startSub: 'Welcome to a 17-year-old developer’s studio. Complete <strong>4 quests</strong> to explore!',
+      startGuide: `<strong>How to Play &amp; 4 Quests:</strong><br />
+        1. <strong>Pull-up bar:</strong> Walk to the bar or press the Pull-up button.<br />
+        2. <strong>3x3 Basketball:</strong> Step into the court and sink 3 shots.<br />
+        3. <strong>View CV &amp; Photos:</strong> Enter the studio and open the left desk.<br />
+        4. <strong>Make a Chess move:</strong> Play a move against the AI bot.`,
+      startBtn: "Start Game",
+      pullupBtn: "Pull-up",
+      basketBtn: "Play Hoops",
+      enterHouseBtn: "Enter Studio",
+      closeText: "Close"
+    }
+  };
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.body.classList.toggle("dark-mode", isDark);
+    const t = UI_I18N[currentLang] || UI_I18N.mn;
+    const btnThemeEl = document.getElementById("btnTheme");
+    if (btnThemeEl) {
+      btnThemeEl.innerHTML = isDark
+        ? `${icon("sun")} ${t.themeDay}`
+        : `${icon("moon")} ${t.themeNight}`;
+    }
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "mn";
+    document.documentElement.lang = currentLang;
+    const t = UI_I18N[currentLang];
+
+    const champBadgeEl = document.getElementById("champBadge");
+    if (champBadgeEl) champBadgeEl.innerHTML = `${icon("trophy")} ${t.champBadge}`;
+
+    const brandSubEl = document.getElementById("brandSubtitle");
+    if (brandSubEl) brandSubEl.innerHTML = `${icon("pin")} ${t.subtitle}`;
+
+    const btnSoundEl = document.getElementById("btnSound");
+    if (btnSoundEl) {
+      btnSoundEl.innerHTML = soundEnabled
+        ? `${icon("volume")} ${t.soundOn}`
+        : `${icon("mute")} ${t.soundOff}`;
+    }
+
+    const isDark = document.body.classList.contains("dark-mode");
+    const btnThemeEl = document.getElementById("btnTheme");
+    if (btnThemeEl) {
+      btnThemeEl.innerHTML = isDark
+        ? `${icon("sun")} ${t.themeDay}`
+        : `${icon("moon")} ${t.themeNight}`;
+    }
+
+    const btnPortfolio = document.getElementById("btnQuickPortfolio");
+    if (btnPortfolio) btnPortfolio.innerHTML = `${icon("clipboard")} ${t.cvBtn}`;
+
+    const btnChess = document.getElementById("btnQuickChess");
+    if (btnChess) btnChess.innerHTML = `${icon("chess")} ${t.chessBtn}`;
+
+    const btnNewTab = document.getElementById("btnOpenNewTab");
+    if (btnNewTab) btnNewTab.innerHTML = `${icon("external")} ${t.fullscreenBtn}`;
+
+    if (DOM.sceneIndicator) {
+      DOM.sceneIndicator.textContent = scene === "indoor" ? t.sceneIndoor : t.sceneOutdoor;
+    }
+    if (DOM.questLabelSuffix) {
+      DOM.questLabelSuffix.textContent = t.questWord;
+    }
+    const hintEl = document.getElementById("hudLocationHint");
+    if (hintEl) hintEl.innerHTML = `${icon("mouse")} ${t.moveHint}`;
+
+    const actInfo = document.getElementById("actOpenInfo");
+    if (actInfo) actInfo.innerHTML = `${icon("folder")} ${t.actInfo}`;
+    const actChess = document.getElementById("actOpenChess");
+    if (actChess) actChess.innerHTML = `${icon("chess")} ${t.actChess}`;
+    const actOut = document.getElementById("actGoOutside");
+    if (actOut) actOut.innerHTML = `${icon("door")} ${t.actOutside}`;
+
+    const startTitle = document.getElementById("startTitle");
+    if (startTitle) startTitle.textContent = t.startTitle;
+    const startSub = document.getElementById("startSub");
+    if (startSub) startSub.innerHTML = t.startSub;
+    const startGuide = document.getElementById("startGuideList");
+    if (startGuide) startGuide.innerHTML = t.startGuide;
+    const btnStart = document.getElementById("btnStartGame");
+    if (btnStart) btnStart.innerHTML = `${icon("play")} ${t.startBtn}`;
+
+    const btnPull = document.getElementById("btnQuickPullup");
+    if (btnPull) btnPull.innerHTML = `${icon("dumbbell")} ${t.pullupBtn}`;
+    const btnBask = document.getElementById("btnQuickBasket");
+    if (btnBask) btnBask.innerHTML = `${icon("ball")} ${t.basketBtn}`;
+
+    if (DOM.mobileInteractBtn) {
+      DOM.mobileInteractBtn.innerHTML = scene === "indoor"
+        ? `${icon("door")} ${t.actOutside}`
+        : `${icon("bolt")} ${t.enterHouseBtn}`;
+    }
+
+    const rpgClose = document.getElementById("rpgCloseBtn");
+    if (rpgClose) rpgClose.innerHTML = `${t.closeText} ${icon("close")}`;
+  }
+
+  function syncFromUrlParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const paramTheme = params.get("theme");
+      const paramLang = params.get("lang");
+      if (paramLang === "en" || paramLang === "mn") {
+        currentLang = paramLang;
+      }
+      if (paramTheme === "dark" || paramTheme === "light") {
+        applyTheme(paramTheme);
+      }
+      applyLanguage(currentLang);
+    } catch (e) {}
+  }
+
+  // Listen for SYNC_PREFS and direct theme/lang postMessages from parent index.html
+  window.addEventListener("message", (event) => {
+    const data = event && event.data;
+    if (!data || typeof data !== "object") return;
+    const isSyncPrefs = data.type === "SYNC_PREFS" || !data.type;
+    if (!isSyncPrefs) return;
+    if (data.theme === "dark" || data.theme === "light") {
+      applyTheme(data.theme);
+    }
+    if (data.lang === "en" || data.lang === "mn") {
+      applyLanguage(data.lang);
+    }
+  });
+
+  syncFromUrlParams();
+
+  // 12 Chess Piece SVG Silhouettes
+  const CHESS_SHAPES = {
+    p: '<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"/>',
+    r: '<g><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/></g>',
+    n: '<g><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3"/></g>',
+    b: '<g><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.35.49-2.32.47-3-.5 1.35-1.46 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/></g>',
+    q: '<g><circle cx="6" cy="12" r="2.2"/><circle cx="14" cy="9" r="2.2"/><circle cx="22.5" cy="8" r="2.2"/><circle cx="31" cy="9" r="2.2"/><circle cx="39" cy="12" r="2.2"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2-12-7 11V11l-5.5 13.5-3-15-3 15-5.5-14V25L7 14l2 12z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/></g>',
+    k: '<g><path d="M22.5 11.63V6M20 8h5" fill="none"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/></g>'
+  };
+
+  const PIECES = {};
+  ["P", "R", "N", "B", "Q", "K", "p", "r", "n", "b", "q", "k"].forEach(code => {
+    const isW = code === code.toUpperCase();
+    const fill = isW ? "#ffffff" : "#0f172a";
+    const stroke = isW ? "#0f172a" : "#f8fafc";
+    const shape = CHESS_SHAPES[code.toLowerCase()];
+    PIECES[code] = `<svg class="chess-piece-svg" viewBox="0 0 45 45" aria-hidden="true"><g fill="${fill}" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${shape}</g></svg>`;
+  });
+
+  const canvasBadgeImages = {};
+  function createCanvasIconImage(iconName, colorHex) {
+    const inner = (ICONS[iconName] || ICONS.bolt).replace(/currentColor/g, colorHex);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">${inner}</svg>`;
+    const img = new Image();
+    img._ready = false;
+    img.onload = () => { img._ready = true; };
+    img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    return img;
+  }
+  canvasBadgeImages.houseWhite = createCanvasIconImage("house", "#ffffff");
+  canvasBadgeImages.folderWhite = createCanvasIconImage("folder", "#ffffff");
+  canvasBadgeImages.chessDark = createCanvasIconImage("chess", "#0f172a");
+  canvasBadgeImages.downWhite = createCanvasIconImage("down", "#ffffff");
+  canvasBadgeImages.flameGold = createCanvasIconImage("flame", "#f59e0b");
+
+  /* ==========================================================================
+     1. GOOGLE DRIVE IMAGE LINKS, SVG FALLBACK GENERATOR & GALLERY DATA
+     ========================================================================== */
+  const DRIVE_IDS = {
+    img1: "1x_pwu11gD33OtjffYmq9DpxBu0WhByAl",
+    img2: "1fNw6988CnuFT_hzcOm5LScgDhnNh6pLi",
+    img3: "1rmaUN14W8XPbt0REoJwkHjmWGBrdNK6Y",
+    img4: "1_t58DHX_EMzvNXArjBe4OBZub0rc9wwW",
+    img5: "1v9AchY6bXT2jGJaQn4K0kpGhOPylilDV",
+    img6: "1zzpazlV4tegPCXNZH2T1QXSzNHjO2nZ2",
+    img7: "1heRrr5_rh3ltC1SzN8RmJJ0XKFYH4Llj"
+  };
+
+  function getDriveThumb(id, size = "w800") {
+    return `https://drive.google.com/thumbnail?id=${id}&sz=${size}`;
+  }
+
+  function getDriveExportView(id) {
+    return `https://drive.google.com/uc?export=view&id=${id}`;
+  }
+
+  function createFallbackSVG(title, iconName, c1, c2) {
+    const inner = (ICONS[iconName] || ICONS.trophy).replace(/currentColor/g, "#ffffff");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="${c1}"/>
+          <stop offset="100%" stop-color="${c2}"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="300" fill="url(#g)"/>
+      <circle cx="200" cy="120" r="54" fill="rgba(255,255,255,0.18)"/>
+      <svg x="174" y="94" width="52" height="52" viewBox="0 0 24 24">${inner}</svg>
+      <text x="200" y="216" font-family="sans-serif" font-weight="bold" font-size="16" fill="#ffffff" text-anchor="middle">${title}</text>
+      <text x="200" y="242" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,0.85)" text-anchor="middle">Tuvshiiin • Портфолио</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  // Deduplicated image loader with clean SVG fallback (prevents broken image icon)
+  const imageUrlCache = new Map();
+  function attachRobustImageFallback(imgEl, driveId, title, iconName, c1, c2, localFallback = "") {
+    if (imageUrlCache.has(driveId)) {
+      imgEl.referrerPolicy = "no-referrer";
+      imgEl.src = imageUrlCache.get(driveId);
+      return;
+    }
+    const urls = [
+      `https://lh3.googleusercontent.com/d/${driveId}=w600`,
+      `https://drive.google.com/thumbnail?id=${driveId}&sz=w800`,
+      `https://drive.google.com/uc?export=view&id=${driveId}`
+    ];
+    if (localFallback) urls.push(localFallback);
+    const svgFb = createFallbackSVG(title, iconName, c1, c2);
+    let idx = 0;
+    imgEl.referrerPolicy = "no-referrer";
+    imgEl.onload = () => {
+      if (imgEl.naturalWidth > 0) {
+        imageUrlCache.set(driveId, imgEl.src);
+      }
+    };
+    imgEl.onerror = () => {
+      idx++;
+      if (idx < urls.length) {
+        imgEl.src = urls[idx];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = svgFb;
+        imageUrlCache.set(driveId, svgFb);
+      }
+    };
+    imgEl.src = urls[0];
+  }
+
+  function loadBestDrivePhoto(imgEl, driveId, title, iconName, c1, c2) {
+    attachRobustImageFallback(imgEl, driveId, title, iconName, c1, c2, "./profile.jpeg");
+  }
+
+  ["headerAvatar", "rpgAvatar", "modalProfileImg"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      loadBestDrivePhoto(el, DRIVE_IDS.img1, "Tuvshiiin", "user", "#2563eb", "#1e3a8a");
+    }
+  });
+
+  const galleryItems = [
+    { driveId: DRIVE_IDS.img1, localFallback: "./profile.jpeg", title: "1. Баярмагнайн Түвшин — 17 настай хөгжүүлэгч (Миний зураг)", iconName: "user", c1: "#2563eb", c2: "#1d4ed8", isFace: true },
+    { driveId: DRIVE_IDS.img2, localFallback: "./nairamdal.jpg", title: "2. Найрамдал зуслан — Улсын тэмцээний дурсамж", iconName: "tent", c1: "#0ea5e9", c2: "#0369a1" },
+    { driveId: DRIVE_IDS.img3, localFallback: "./ai-art.png", title: "3. Дижитал бүтээлийн загвар", iconName: "code", c1: "#10b981", c2: "#047857" },
+    { driveId: DRIVE_IDS.img4, localFallback: "./dudu-race.jpg", title: "4. Дүдү машины Улсын аварга шалгаруулах тэмцээн", iconName: "trophy", c1: "#dc2626", c2: "#7f1d1d" },
+    { driveId: DRIVE_IDS.img5, localFallback: "./dudu-car.jpg", title: "5. Өөрийн урласан Дүдү машин (Аймгийн 1-р байр)", iconName: "car", c1: "#ef4444", c2: "#991b1b" },
+    { driveId: DRIVE_IDS.img6, localFallback: "./awards.png", title: "6. Шатрын тэмцээний шагнал, медаль & өргөмжлөл", iconName: "medal", c1: "#f59e0b", c2: "#b45309" },
+    { driveId: DRIVE_IDS.img7, localFallback: "./ai-art.png", title: "7. Миний AI урлан — Дижитал бүтээлийн загвар", iconName: "palette", c1: "#8b5cf6", c2: "#4c1d95" }
+  ];
+
+  function loadCanvasArtwork(driveId, title, subtitle, bg1, bg2, iconName) {
+    const img = new Image();
+    img._broken = false;
+    let tryStep = 0;
+    img.onload = () => { img._loaded = true; };
+    img.onerror = () => {
+      tryStep++;
+      if (tryStep === 1) {
+        img.src = getDriveExportView(driveId);
+      } else {
+        img._broken = true;
+      }
+    };
+    img.src = getDriveThumb(driveId, "w400");
+
+    const fb = new Image();
+    fb._broken = false;
+    fb.onload = () => { fb._loaded = true; };
+    fb.onerror = () => { fb._broken = true; };
+    const inner = (ICONS[iconName] || ICONS.trophy).replace(/currentColor/g, "#ffffff");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="120" viewBox="0 0 160 120">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+      <rect width="160" height="120" fill="url(#g)"/>
+      <circle cx="80" cy="48" r="26" fill="rgba(255,255,255,0.16)"/>
+      <svg x="66" y="34" width="28" height="28" viewBox="0 0 24 24">${inner}</svg>
+      <text x="80" y="92" font-family="sans-serif" font-weight="bold" font-size="11" fill="#ffffff" text-anchor="middle">${title}</text>
+      <text x="80" y="107" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.85)" text-anchor="middle">${subtitle}</text>
+    </svg>`;
+    fb.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    return { img, fb, title, bg1, bg2, iconName };
+  }
+
+  const wallArts = {
+    duduRace: loadCanvasArtwork(DRIVE_IDS.img4, "Улсын Аварга", "Дүдү Машин 2026.05", "#991b1b", "#450a0a", "trophy"),
+    aiArt: loadCanvasArtwork(DRIVE_IDS.img7, "Миний AI Урлан", "Дижитал бүтээл", "#8b5cf6", "#4c1d95", "palette"),
+    awards: loadCanvasArtwork(DRIVE_IDS.img6, "Шатрын Алтан Медаль", "2025 & 2026.12.10", "#d97706", "#78350f", "medal"),
+    dudu: loadCanvasArtwork(DRIVE_IDS.img5, "Дүдү Машин Алт", "Аймгийн 1-р байр", "#dc2626", "#7f1d1d", "car"),
+    camp: loadCanvasArtwork(DRIVE_IDS.img2, "Найрамдал Зуслан", "Улсын II даваа", "#0284c7", "#0c4a6e", "tent")
+  };
+
+  function getArtDrawable(artObj) {
+    if (artObj.img.complete && !artObj.img._broken && artObj.img.naturalWidth > 0) return artObj.img;
+    if (artObj.fb.complete && !artObj.fb._broken && artObj.fb.naturalWidth > 0) return artObj.fb;
+    return null;
+  }
+
+  const lightboxOverlay = document.getElementById("lightboxOverlay");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+
+  if (lightboxOverlay) {
+    lightboxOverlay.addEventListener("click", () => {
+      lightboxOverlay.classList.remove("open");
+    });
+  }
+
+  const galleryGrid = document.getElementById("galleryGrid");
+  if (galleryGrid) {
+    galleryItems.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "gallery-card";
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", item.title);
+      const img = document.createElement("img");
+      img.alt = item.title;
+      if (item.isFace) {
+        img.style.objectPosition = "center 20%";
+        loadBestDrivePhoto(img, item.driveId, item.title, item.iconName, item.c1, item.c2);
+      } else {
+        attachRobustImageFallback(img, item.driveId, item.title, item.iconName, item.c1, item.c2, item.localFallback);
+      }
+      const p = document.createElement("p");
+      p.textContent = item.title;
+      card.appendChild(img);
+      card.appendChild(p);
+      const openLightbox = () => {
+        if (!lightboxOverlay || !lightboxImg || !lightboxCaption) return;
+        lightboxImg.src = img.src;
+        lightboxCaption.textContent = item.title;
+        lightboxOverlay.classList.add("open");
+      };
+      card.addEventListener("click", openLightbox);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox();
+        }
+      });
+      galleryGrid.appendChild(card);
+    });
+  }
+
+  /* ==========================================================================
+     2. WEB AUDIO API SYNTHESIZER
+     ========================================================================== */
+  let audioCtx = null;
+  let audioUnlocked = false;
+
+  function unlockAudio() {
+    audioUnlocked = true;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch (e) {}
+  }
+
+  window.addEventListener("pointerdown", unlockAudio, { once: true, passive: true });
+  window.addEventListener("keydown", unlockAudio, { once: true, passive: true });
+
+  function playTone(freq, duration = 0.08, type = "sine", vol = 0.08) {
+    if (!soundEnabled || !audioUnlocked || !audioCtx) return;
+    try {
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      if (audioCtx.state !== "running") return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function playStepSound() { playTone(240 + Math.random() * 40, 0.04, "triangle", 0.03); }
+  function playTypeSound() { playTone(680, 0.025, "sine", 0.02); }
+  function playMoveSound() {
+    playTone(460, 0.06, "triangle", 0.075);
+    setTimeout(() => playTone(620, 0.05, "sine", 0.05), 35);
+  }
+  function playCaptureSound() { playTone(190, 0.14, "sawtooth", 0.08); }
+  function playDoorSound() {
+    playTone(392, 0.1, "sine", 0.08);
+    setTimeout(() => playTone(523.25, 0.16, "sine", 0.09), 90);
+  }
+  function playWinFanfare() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+      setTimeout(() => playTone(n, 0.22, "triangle", 0.1), idx * 110);
+    });
+  }
+
+  const btnSoundEl = document.getElementById("btnSound");
+  if (btnSoundEl) {
+    btnSoundEl.addEventListener("click", () => {
+      unlockAudio();
+      soundEnabled = !soundEnabled;
+      const t = UI_I18N[currentLang] || UI_I18N.mn;
+      btnSoundEl.innerHTML = soundEnabled
+        ? `${icon("volume")} ${t.soundOn}`
+        : `${icon("mute")} ${t.soundOff}`;
+      if (soundEnabled) playTone(523, 0.08);
+    });
+  }
+
+  const btnOpenNewTabEl = document.getElementById("btnOpenNewTab");
+  if (btnOpenNewTabEl) {
+    btnOpenNewTabEl.addEventListener("click", () => {
+      window.open(window.location.href, "_blank", "noopener,noreferrer");
+    });
+  }
+
+  /* ==========================================================================
+     3. 4/4 QUEST TRACKING SYSTEM
+     ========================================================================== */
+  const quests = {
+    pullup: false,
+    basket: false,
+    cv: false,
+    chess: false
+  };
+  let basketShotsMade = 0;
+  let pullupRepsDone = 0;
+  let allQuestsCelebrated = false;
+
+  function updateQuestUI() {
+    const completedCount = Object.values(quests).filter(Boolean).length;
+    if (DOM.questCount) DOM.questCount.textContent = `${completedCount}/4`;
+    if (DOM.questModalCount) DOM.questModalCount.textContent = `${completedCount}/4`;
+
+    if (DOM.questBadge) {
+      if (completedCount === 4) DOM.questBadge.classList.add("done");
+      else DOM.questBadge.classList.remove("done");
+    }
+
+    const map = [
+      { key: "pullup", row: "qRowPullup", stat: "qStatPullup" },
+      { key: "basket", row: "qRowBasket", stat: "qStatBasket" },
+      { key: "cv", row: "qRowCv", stat: "qStatCv" },
+      { key: "chess", row: "qRowChess", stat: "qStatChess" }
+    ];
+
+    map.forEach(item => {
+      const done = quests[item.key];
+      const rowEl = document.getElementById(item.row);
+      const statEl = document.getElementById(item.stat);
+      if (rowEl) rowEl.classList.toggle("completed", done);
+      if (statEl) {
+        if (item.key === "basket" && !done) {
+          statEl.innerHTML = `${icon("box")} ${basketShotsMade}/3 Дутуу`;
+        } else {
+          statEl.innerHTML = done
+            ? `${icon("check")} Биелсэн`
+            : `${icon("box")} Дутуу`;
+        }
+      }
+    });
+
+    if (DOM.questCompleteBanner && DOM.questModalDesc) {
+      if (completedCount === 4) {
+        DOM.questCompleteBanner.style.display = "block";
+        DOM.questModalDesc.textContent = "Бүх 4 даалгаврыг амжилттай гүйцэтгэлээ!";
+      } else {
+        DOM.questCompleteBanner.style.display = "none";
+        DOM.questModalDesc.textContent = "Урлангийн бүх 4 даалгаврыг гүйцэтгэж 100% дуусгаарай!";
+      }
+    }
+  }
+
+  function completeQuest(key) {
+    if (quests[key]) return;
+    quests[key] = true;
+    updateQuestUI();
+    const completedCount = Object.values(quests).filter(Boolean).length;
+    if (completedCount === 4 && !allQuestsCelebrated) {
+      allQuestsCelebrated = true;
+      setTimeout(() => {
+        playWinFanfare();
+        openModal("questModal");
+      }, 650);
+    }
+  }
+
+  if (DOM.questBadge) {
+    DOM.questBadge.addEventListener("click", () => {
+      unlockAudio();
+      openModal("questModal");
+    });
+  }
+
+  /* ==========================================================================
+     4. THEME TOGGLE, MODALS & ESCAPE KEY
+     ========================================================================== */
+  const btnTheme = document.getElementById("btnTheme");
+  if (btnTheme) {
+    btnTheme.addEventListener("click", () => {
+      unlockAudio();
+      const willBeDark = !document.body.classList.contains("dark-mode");
+      applyTheme(willBeDark ? "dark" : "light");
+      playTone(willBeDark ? 330 : 587, 0.08);
+    });
+  }
+
+  function isAnyModalOpen() {
+    return Boolean(document.querySelector(".modal-backdrop.open")) || (lightboxOverlay ? lightboxOverlay.classList.contains("open") : false);
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+    if (lightboxOverlay) lightboxOverlay.classList.remove("open");
+    clearInputState();
+  }
+
+  function openModal(id) {
+    clearInputState();
+    closeAllModals();
+    const modalEl = document.getElementById(id);
+    if (!modalEl) return;
+    modalEl.classList.add("open");
+    playTone(520, 0.08);
+    if (id === "infoModal") {
+      completeQuest("cv");
+    }
+    const closeBtn = modalEl.querySelector(".close-modal");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+    clearInputState();
+  }
+
+  document.querySelectorAll(".close-modal").forEach(btn => {
+    btn.addEventListener("click", () => closeModal(btn.dataset.close));
+  });
+  document.querySelectorAll(".modal-backdrop").forEach(bg => {
+    bg.addEventListener("click", (e) => {
+      if (e.target === bg) closeModal(bg.id);
+    });
+  });
+
+  const btnQuickPortfolioEl = document.getElementById("btnQuickPortfolio");
+  if (btnQuickPortfolioEl) {
+    btnQuickPortfolioEl.addEventListener("click", () => {
+      unlockAudio();
+      openModal("infoModal");
+    });
+  }
+
+  const btnQuickChessEl = document.getElementById("btnQuickChess");
+  if (btnQuickChessEl) {
+    btnQuickChessEl.addEventListener("click", () => {
+      unlockAudio();
+      openModal("chessModal");
+    });
+  }
+
+  /* ==========================================================================
+     5. RPG TYPEWRITER DIALOGUE SYSTEM
+     ========================================================================== */
+  let typeTimer = null;
+
+  function showDialogue(speaker, message) {
+    if (!DOM.rpgSpeakerName || !DOM.rpgDialogue || !DOM.rpgText) return;
+    DOM.rpgSpeakerName.textContent = speaker;
+    DOM.rpgDialogue.classList.add("active");
+    DOM.rpgText.textContent = "";
+    clearInterval(typeTimer);
+    let i = 0;
+    typeTimer = setInterval(() => {
+      if (i < message.length) {
+        DOM.rpgText.textContent += message.charAt(i);
+        if (i % 3 === 0) playTypeSound();
+        i++;
+      } else {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+    }, 18);
+  }
+
+  const rpgCloseBtnEl = document.getElementById("rpgCloseBtn");
+  if (rpgCloseBtnEl) {
+    rpgCloseBtnEl.addEventListener("click", () => {
+      if (DOM.rpgDialogue) DOM.rpgDialogue.classList.remove("active");
+      clearInterval(typeTimer);
+      typeTimer = null;
+    });
+  }
+
+  /* ==========================================================================
+     6. 2.5D ISOMETRIC WORLD ENGINE WITH BFS PATHFINDING & DEPTH SORTING
+     ========================================================================== */
+  const canvas = document.getElementById("worldCanvas");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+
+  let W = 800, H = 500;
+  function resizeCanvas() {
+    if (!canvas || !ctx) return;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width;
+    H = rect.height;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resizeCanvas);
+  if (canvas && typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => resizeCanvas());
+    ro.observe(canvas);
+  }
+  resizeCanvas();
+
+  let roomWelcomeShown = false;
+
+  // Frame-rate independent smooth scene transition state
+  const sceneTransition = {
+    active: false,
+    alpha: 0,
+    dir: 0,
+    targetScene: "outdoor",
+    callback: null
+  };
+
+  const ambientParticles = Array.from({ length: 16 }, () => ({
+    x: Math.random() * 900,
+    y: Math.random() * 500,
+    vx: 12 + Math.random() * 16,
+    vy: 6 + Math.random() * 10,
+    size: 2.2 + Math.random() * 2.2,
+    phase: Math.random() * Math.PI * 2
+  }));
+
+  const outdoorGrid = [
+    [1, 1, 3, 3, 3, 3, 3, 1, 1, 1],
+    [1, 0, 3, 3, 3, 3, 3, 0, 1, 0],
+    [0, 0, 3, 3, 4, 3, 3, 0, 0, 0],
+    [0, 0, 0, 0, 2, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 2, 0, 6, 6, 6, 0],
+    [0, 5, 5, 0, 2, 0, 6, 6, 6, 0],
+    [0, 0, 0, 0, 2, 0, 6, 6, 6, 7],
+    [0, 0, 0, 0, 2, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  ];
+
+  const lawnDecors = [
+    { x: 1.4, y: 4.3, type: "flower", color: "#f43f5e" },
+    { x: 2.6, y: 5.4, type: "stone" },
+    { x: 6.4, y: 4.2, type: "flower", color: "#fbbf24" },
+    { x: 5.7, y: 8.2, type: "stone" },
+    { x: 2.3, y: 8.5, type: "flower", color: "#a855f7" },
+    { x: 8.5, y: 4.5, type: "stone" }
+  ];
+
+  const indoorGrid = [
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 0, 0, 2, 2, 3, 3, 0, 0, 1],
+    [1, 0, 0, 2, 2, 3, 3, 0, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    [1, 0, 0, 0, 4, 4, 0, 0, 0, 1],
+    [1, 1, 1, 1, 4, 4, 1, 1, 1, 1]
+  ];
+
+  const player = {
+    x: 4.5,
+    y: 8.5,
+    waypoints: [],
+    pendingAction: null,
+    speed: 4.5,
+    bob: 0,
+    facing: 1,
+    isMoving: false,
+    pullUpTimer: 0,
+    pullUpPhase: 0,
+    pullUpLastRep: 0,
+    trail: []
+  };
+
+  const basketball = {
+    x: 7.4,
+    y: 6.6,
+    z: 0,
+    state: "idle",
+    timer: 0,
+    startX: 7.4,
+    startY: 6.6,
+    targetX: 8.45,
+    targetY: 5.55,
+    arcHeight: 58,
+    willScore: true
+  };
+
+  let exerciseXP = 0;
+  let floatingPopups = [];
+  let pullUpCooldown = 0;
+
+  function spawnFloatingPopup(gx, gy, text, color = "#fbbf24", iconImg = null) {
+    floatingPopups.push({ gx, gy, text, color, iconImg, life: 1.4 });
+  }
+
+  function getIsoMetrics() {
+    const tileW = Math.min(W * 0.09, H * 0.155, 76);
+    const tileH = tileW * 0.52;
+    const originX = W * 0.5;
+    const originY = H * 0.24;
+    return { tileW, tileH, originX, originY };
+  }
+
+  function gridToScreen(gx, gy) {
+    const { tileW, tileH, originX, originY } = getIsoMetrics();
+    return {
+      x: originX + (gx - gy) * (tileW / 2),
+      y: originY + (gx + gy) * (tileH / 2)
+    };
+  }
+
+  function screenToGrid(sx, sy) {
+    const { tileW, tileH, originX, originY } = getIsoMetrics();
+    const dx = sx - originX;
+    const dy = sy - originY;
+    const gx = (dx / (tileW / 2) + dy / (tileH / 2)) / 2;
+    const gy = (dy / (tileH / 2) - dx / (tileW / 2)) / 2;
+    return { x: gx, y: gy };
+  }
+
+  function isCellWalkable(c, r) {
+    if (r < 0 || r >= 10 || c < 0 || c >= 10) return false;
+    if (scene === "outdoor") {
+      const cell = outdoorGrid[r][c];
+      return cell === 0 || cell === 2 || cell === 4 || cell === 5 || cell === 6;
+    } else {
+      const cell = indoorGrid[r][c];
+      return cell === 0 || cell === 4;
+    }
+  }
+
+  function isTileWalkable(gx, gy) {
+    if (gx < 0.35 || gx > 9.65 || gy < 0.35 || gy > 9.65) return false;
+    return isCellWalkable(Math.floor(gx), Math.floor(gy));
+  }
+
+  function computeBFSPath(startX, startY, goalX, goalY) {
+    const sc = Math.max(0, Math.min(9, Math.floor(startX)));
+    const sr = Math.max(0, Math.min(9, Math.floor(startY)));
+    let gc = Math.max(0, Math.min(9, Math.floor(goalX)));
+    let gr = Math.max(0, Math.min(9, Math.floor(goalY)));
+
+    if (!isCellWalkable(gc, gr)) {
+      let bestDist = Infinity;
+      let bestCell = null;
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          if (isCellWalkable(c, r)) {
+            const d = Math.hypot(c + 0.5 - goalX, r + 0.5 - goalY);
+            if (d < bestDist) {
+              bestDist = d;
+              bestCell = { c, r };
+            }
+          }
+        }
+      }
+      if (!bestCell) return [];
+      gc = bestCell.c;
+      gr = bestCell.r;
+      goalX = gc + 0.5;
+      goalY = gr + 0.5;
+    }
+
+    if (sc === gc && sr === gr) {
+      return [{ x: goalX, y: goalY }];
+    }
+
+    const visited = Array.from({ length: 10 }, () => Array(10).fill(false));
+    const parent = Array.from({ length: 10 }, () => Array(10).fill(null));
+    const queue = [{ c: sc, r: sr }];
+    visited[sr][sc] = true;
+
+    const dirs = [
+      [1, 0], [-1, 0], [0, 1], [0, -1],
+      [1, 1], [1, -1], [-1, 1], [-1, -1]
+    ];
+
+    let found = false;
+    while (queue.length > 0) {
+      const cur = queue.shift();
+      if (cur.c === gc && cur.r === gr) {
+        found = true;
+        break;
+      }
+      for (const [dc, dr] of dirs) {
+        const nc = cur.c + dc;
+        const nr = cur.r + dr;
+        if (!isCellWalkable(nc, nr) || visited[nr][nc]) continue;
+        if (dc !== 0 && dr !== 0) {
+          if (!isCellWalkable(cur.c + dc, cur.r) || !isCellWalkable(cur.c, cur.r + dr)) continue;
+        }
+        visited[nr][nc] = true;
+        parent[nr][nc] = cur;
+        queue.push({ c: nc, r: nr });
+      }
+    }
+
+    if (!found) {
+      return [{ x: goalX, y: goalY }];
+    }
+
+    const cells = [];
+    let trace = { c: gc, r: gr };
+    while (trace && !(trace.c === sc && trace.r === sr)) {
+      cells.push(trace);
+      trace = parent[trace.r][trace.c];
+    }
+    cells.reverse();
+
+    return cells.map((cell, idx) => {
+      if (idx === cells.length - 1) return { x: goalX, y: goalY };
+      return { x: cell.c + 0.5, y: cell.r + 0.5 };
+    });
+  }
+
+  function setPlayerDestination(gx, gy, action = null) {
+    player.waypoints = computeBFSPath(player.x, player.y, gx, gy);
+    player.pendingAction = action;
+  }
+
+  function applySceneSwap(targetScene, callbackAfterEnter) {
+    scene = targetScene;
+    const t = UI_I18N[currentLang] || UI_I18N.mn;
+    if (scene === "indoor") {
+      player.x = 4.5;
+      player.y = 7.2;
+      player.waypoints = [];
+      if (DOM.sceneIndicator) DOM.sceneIndicator.textContent = t.sceneIndoor;
+      if (DOM.mobileInteractBtn) DOM.mobileInteractBtn.innerHTML = `${icon("door")} ${t.actOutside}`;
+      if (!roomWelcomeShown && !callbackAfterEnter) {
+        roomWelcomeShown = true;
+        setTimeout(() => {
+          showDialogue(
+            "Б.Түвшин (17 настай хөгжүүлэгч)",
+            "Сайн байна уу! Төв аймаг, Зуунмод сумын 17 настай хөгжүүлэгч Б.Түвшингийн урланд тавтай морил. Би анх өвөөтэйгөө шатар тоглож сураад 'Яаж ялах вэ гэдгээ бод' гэдэг үгнээс бууж өгөхгүй байхыг, дараа нь кодын ангид орж CSS, JS, C++ сурсан түүхээ энд хадгалсан. Ширээн дээр очоод танилцаарай!"
+          );
+        }, 220);
+      }
+    } else {
+      player.x = 4.5;
+      player.y = 4.2;
+      player.waypoints = [];
+      if (DOM.sceneIndicator) DOM.sceneIndicator.textContent = t.sceneOutdoor;
+      if (DOM.mobileInteractBtn) DOM.mobileInteractBtn.innerHTML = `${icon("bolt")} ${t.enterHouseBtn}`;
+      if (DOM.roomActionsBar) DOM.roomActionsBar.classList.remove("visible");
+    }
+  }
+
+  function switchScene(targetScene, callbackAfterEnter = null) {
+    if (sceneTransition.active) return;
+    if (scene === targetScene) {
+      if (callbackAfterEnter) callbackAfterEnter();
+      return;
+    }
+    clearInputState();
+    player.waypoints = [];
+    player.pendingAction = null;
+    playDoorSound();
+
+    sceneTransition.active = true;
+    sceneTransition.alpha = 0;
+    sceneTransition.dir = 1;
+    sceneTransition.targetScene = targetScene;
+    sceneTransition.callback = callbackAfterEnter;
+  }
+
+  function updateSceneTransition(dt) {
+    if (!sceneTransition.active) return;
+    const speed = 3.8;
+    sceneTransition.alpha += speed * dt * sceneTransition.dir;
+    if (sceneTransition.dir === 1 && sceneTransition.alpha >= 1) {
+      sceneTransition.alpha = 1;
+      applySceneSwap(sceneTransition.targetScene, sceneTransition.callback);
+      sceneTransition.dir = -1;
+    } else if (sceneTransition.dir === -1 && sceneTransition.alpha <= 0) {
+      sceneTransition.alpha = 0;
+      sceneTransition.active = false;
+      const cb = sceneTransition.callback;
+      sceneTransition.callback = null;
+      if (cb) cb();
+    }
+  }
+
+  function triggerPullUpWorkout() {
+    if (player.pullUpTimer > 0 || pullUpCooldown > 0) return;
+    player.x = 1.85;
+    player.y = 6.5;
+    player.waypoints = [];
+    player.pendingAction = null;
+    player.pullUpTimer = 2.4;
+    player.pullUpPhase = 0;
+    player.pullUpLastRep = 0;
+    pullUpCooldown = 3.0;
+    pullupRepsDone++;
+    exerciseXP += 5;
+    if (DOM.xpCount) DOM.xpCount.textContent = exerciseXP;
+    spawnFloatingPopup(1.85, 6.2, "+5 Дасгал XP!", "#fbbf24");
+    playWinFanfare();
+    completeQuest("pullup");
+    showDialogue(
+      "Б.Түвшин • Биеийн тамир ба Оюун ухаан",
+      "Суниаж, биеэ чийрэгжүүллээ! (+5 Дасгал XP) Эрүүл биед саруул ухаан оршино — богино завсарлага тархийг сэргээж, шийдвэрээ хурдан, зөв гаргахад тусалдаг."
+    );
+  }
+
+  // Basketball Shot with Parabolic Arc, Hoop Target Zone & Rim Rebound Physics
+  function triggerBasketballShot() {
+    if (basketball.state !== "idle") return;
+    const hoopX = 8.45, hoopY = 5.55;
+    const distToHoop = Math.hypot(player.x - hoopX, player.y - hoopY);
+    const inCourtZone = player.x >= 5.7 && player.x <= 8.9 && player.y >= 4.9 && player.y <= 8.1 && distToHoop <= 3.2;
+
+    player.facing = hoopX - player.x >= hoopY - player.y ? 1 : -1;
+    basketball.state = "flying";
+    basketball.timer = 0;
+    basketball.startX = player.x;
+    basketball.startY = player.y;
+    basketball.arcHeight = Math.min(72, Math.max(44, distToHoop * 22));
+
+    if (inCourtZone) {
+      basketball.willScore = true;
+      basketball.targetX = hoopX;
+      basketball.targetY = hoopY;
+    } else {
+      basketball.willScore = false;
+      basketball.targetX = hoopX - 0.18;
+      basketball.targetY = hoopY + 0.18;
+    }
+    playTone(320, 0.08, "triangle", 0.08);
+  }
+
+  const btnQuickPullupEl = document.getElementById("btnQuickPullup");
+  if (btnQuickPullupEl) {
+    btnQuickPullupEl.addEventListener("click", () => {
+      unlockAudio();
+      if (isAnyModalOpen()) closeAllModals();
+      const goPullup = () => {
+        if (Math.hypot(player.x - 1.85, player.y - 6.8) < 1.1) {
+          triggerPullUpWorkout();
+        } else {
+          setPlayerDestination(1.85, 7.1, "pullup");
+        }
+      };
+      if (scene !== "outdoor") {
+        switchScene("outdoor", goPullup);
+      } else {
+        goPullup();
+      }
+    });
+  }
+
+  const btnQuickBasketEl = document.getElementById("btnQuickBasket");
+  if (btnQuickBasketEl) {
+    btnQuickBasketEl.addEventListener("click", () => {
+      unlockAudio();
+      if (isAnyModalOpen()) closeAllModals();
+      const goBasket = () => {
+        if (Math.hypot(player.x - 7.3, player.y - 6.8) < 1.75) {
+          triggerBasketballShot();
+        } else {
+          setPlayerDestination(7.3, 6.8, "basketball");
+        }
+      };
+      if (scene !== "outdoor") {
+        switchScene("outdoor", goBasket);
+      } else {
+        goBasket();
+      }
+    });
+  }
+
+  const btnReplayAllEl = document.getElementById("btnReplayAll");
+  if (btnReplayAllEl) {
+    btnReplayAllEl.addEventListener("click", () => {
+      closeAllModals();
+      clearInputState();
+      quests.pullup = false;
+      quests.basket = false;
+      quests.cv = false;
+      quests.chess = false;
+      basketShotsMade = 0;
+      pullupRepsDone = 0;
+      allQuestsCelebrated = false;
+      updateQuestUI();
+
+      exerciseXP = 0;
+      if (DOM.xpCount) DOM.xpCount.textContent = "0";
+      roomWelcomeShown = false;
+      if (DOM.rpgDialogue) DOM.rpgDialogue.classList.remove("active");
+      clearInterval(typeTimer);
+      typeTimer = null;
+
+      sceneTransition.active = false;
+      sceneTransition.alpha = 0;
+      sceneTransition.callback = null;
+
+      if (scene !== "outdoor") {
+        scene = "outdoor";
+        const t = UI_I18N[currentLang] || UI_I18N.mn;
+        if (DOM.sceneIndicator) DOM.sceneIndicator.textContent = t.sceneOutdoor;
+        if (DOM.mobileInteractBtn) DOM.mobileInteractBtn.innerHTML = `${icon("bolt")} ${t.enterHouseBtn}`;
+        if (DOM.roomActionsBar) DOM.roomActionsBar.classList.remove("visible");
+      }
+      player.x = 4.5;
+      player.y = 8.5;
+      player.waypoints = [];
+      player.pendingAction = null;
+      player.pullUpTimer = 0;
+      player.pullUpPhase = 0;
+      player.pullUpLastRep = 0;
+      pullUpCooldown = 0;
+      player.trail = [];
+      floatingPopups = [];
+
+      basketball.state = "idle";
+      basketball.x = 7.4;
+      basketball.y = 6.6;
+      basketball.z = 0;
+      basketball.timer = 0;
+
+      if (DOM.victoryChallengeBox) DOM.victoryChallengeBox.classList.remove("show");
+      initChess(1);
+      playWinFanfare();
+    });
+  }
+
+  /* ==========================================================================
+     KEYBOARD & MULTI-TOUCH POINTER D-PAD CONTROLS (ZERO STUCK MOVEMENT)
+     ========================================================================== */
+  const keys = {};
+  const activeTouchDirs = new Set();
+
+  function clearInputState() {
+    Object.keys(keys).forEach(k => { keys[k] = false; });
+    activeTouchDirs.clear();
+    document.querySelectorAll(".dpad-btn.active-press").forEach(b => b.classList.remove("active-press"));
+  }
+
+  window.addEventListener("blur", clearInputState);
+
+  window.addEventListener("keydown", (e) => {
+    const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : "";
+    const isTyping = activeTag === "input" || activeTag === "textarea";
+
+    if (e.code === "Escape") {
+      if (isAnyModalOpen()) {
+        closeAllModals();
+      }
+      return;
+    }
+
+    if (isTyping || isAnyModalOpen() || (DOM.startOverlay && DOM.startOverlay.style.display !== "none")) {
+      return;
+    }
+
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) {
+      e.preventDefault();
+    }
+    keys[e.code] = true;
+
+    if (e.code === "Space") {
+      if (scene === "indoor" && player.y <= 4.3) {
+        if (player.x < 5.0) openModal("infoModal");
+        else openModal("chessModal");
+      } else if (scene === "outdoor" && Math.hypot(player.x - 7.5, player.y - 6.5) <= 2.4) {
+        triggerBasketballShot();
+      }
+    }
+  });
+  window.addEventListener("keyup", (e) => { keys[e.code] = false; });
+
+  document.querySelectorAll(".dpad-btn").forEach(btn => {
+    const dir = btn.dataset.dir;
+    const onDown = (e) => {
+      e.preventDefault();
+      unlockAudio();
+      if (isAnyModalOpen()) return;
+      activeTouchDirs.add(dir);
+      btn.classList.add("active-press");
+      if (btn.setPointerCapture && e.pointerId !== undefined) {
+        try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    };
+    const onUp = (e) => {
+      if (e) e.preventDefault();
+      activeTouchDirs.delete(dir);
+      btn.classList.remove("active-press");
+    };
+    btn.addEventListener("pointerdown", onDown);
+    btn.addEventListener("pointerup", onUp);
+    btn.addEventListener("pointercancel", onUp);
+    btn.addEventListener("lostpointercapture", onUp);
+  });
+
+  if (DOM.mobileInteractBtn) {
+    DOM.mobileInteractBtn.addEventListener("click", () => {
+      unlockAudio();
+      if (scene === "outdoor") {
+        setPlayerDestination(4.5, 2.4, "enterHouse");
+      } else {
+        switchScene("outdoor");
+      }
+    });
+  }
+
+  const actOpenInfoEl = document.getElementById("actOpenInfo");
+  if (actOpenInfoEl) actOpenInfoEl.addEventListener("click", () => openModal("infoModal"));
+  const actOpenChessEl = document.getElementById("actOpenChess");
+  if (actOpenChessEl) actOpenChessEl.addEventListener("click", () => openModal("chessModal"));
+  const actGoOutsideEl = document.getElementById("actGoOutside");
+  if (actGoOutsideEl) actGoOutsideEl.addEventListener("click", () => switchScene("outdoor"));
+
+  if (canvas) {
+    canvas.addEventListener("click", (e) => {
+      if (sceneTransition.active || isAnyModalOpen()) return;
+      unlockAudio();
+      const rect = canvas.getBoundingClientRect();
+      const sx = e.clientX - rect.left;
+      const sy = e.clientY - rect.top;
+      const g = screenToGrid(sx, sy);
+
+      if (scene === "outdoor") {
+        if (g.x >= 2.0 && g.x <= 6.8 && g.y >= 0.0 && g.y <= 3.0) {
+          setPlayerDestination(4.5, 2.4, "enterHouse");
+          return;
+        }
+        if (g.x >= 0.7 && g.x <= 3.1 && g.y >= 5.5 && g.y <= 7.6) {
+          setPlayerDestination(1.85, 7.1, "pullup");
+          return;
+        }
+        if (g.x >= 5.8 && g.x <= 9.2 && g.y >= 4.8 && g.y <= 8.2) {
+          if (Math.hypot(player.x - 7.3, player.y - 6.8) < 1.8) {
+            triggerBasketballShot();
+          } else {
+            setPlayerDestination(7.3, 6.8, "basketball");
+          }
+          return;
+        }
+      } else {
+        if (g.x >= 2.2 && g.x <= 4.9 && g.y >= 1.0 && g.y <= 3.3) {
+          setPlayerDestination(3.6, 3.5);
+          openModal("infoModal");
+          return;
+        }
+        if (g.x >= 5.0 && g.x <= 7.7 && g.y >= 1.0 && g.y <= 3.3) {
+          setPlayerDestination(6.3, 3.5);
+          openModal("chessModal");
+          return;
+        }
+        if (g.x >= 3.8 && g.x <= 6.2 && g.y >= 7.8 && g.y <= 9.8) {
+          switchScene("outdoor");
+          return;
+        }
+      }
+
+      const tx = Math.max(1.1, Math.min(8.9, g.x));
+      const ty = Math.max(1.1, Math.min(8.9, g.y));
+      setPlayerDestination(tx, ty);
+    });
+  }
+
+  let stepCooldown = 0;
+  function updatePlayer(dt) {
+    updateSceneTransition(dt);
+    if (pullUpCooldown > 0) pullUpCooldown = Math.max(0, pullUpCooldown - dt);
+
+    ambientParticles.forEach(p => {
+      p.x += p.vx * dt;
+      p.y += p.vy * dt + Math.sin(p.phase += dt * 2) * 0.3;
+      if (p.x > W + 20) p.x = -10;
+      if (p.y > H + 20) p.y = -10;
+    });
+
+    floatingPopups.forEach(fp => {
+      fp.gy -= dt * 0.6;
+      fp.life -= dt;
+    });
+    floatingPopups = floatingPopups.filter(fp => fp.life > 0);
+
+    // Basketball Flight, Swish Goal & Rim Rebound Physics
+    if (basketball.state === "flying") {
+      basketball.timer += dt * 1.45;
+      const t = Math.min(1, basketball.timer);
+      basketball.x = basketball.startX + (basketball.targetX - basketball.startX) * t;
+      basketball.y = basketball.startY + (basketball.targetY - basketball.startY) * t;
+      basketball.z = Math.sin(t * Math.PI) * basketball.arcHeight + t * 24;
+      if (t >= 1) {
+        if (basketball.willScore) {
+          basketball.state = "swish";
+          basketball.timer = 0;
+          exerciseXP += 10;
+          if (DOM.xpCount) DOM.xpCount.textContent = exerciseXP;
+          if (basketShotsMade < 3) basketShotsMade++;
+          updateQuestUI();
+
+          if (basketShotsMade >= 3 && !quests.basket) {
+            spawnFloatingPopup(8.45, 5.4, "Сагс: 3/3 БИЕЛЛЭЭ! (+10 XP)", "#f59e0b", canvasBadgeImages.flameGold);
+            playWinFanfare();
+            completeQuest("basket");
+            showDialogue(
+              "Б.Түвшин • 3x3 Сагсан бөмбөг",
+              "Сагс: 3/3 шидэлт амжилттай! (+10 Сагсны XP) 3x3 сагсны даалгавар 100% биеллээ!"
+            );
+          } else {
+            const leftShots = Math.max(0, 3 - basketShotsMade);
+            spawnFloatingPopup(8.45, 5.4, `Сагс: ${basketShotsMade}/3 (+10 XP)`, "#f59e0b", canvasBadgeImages.flameGold);
+            playTone(660, 0.14, "triangle", 0.09);
+            showDialogue(
+              "Б.Түвшин • 3x3 Сагсан бөмбөг",
+              leftShots > 0
+                ? `Сагс: ${basketShotsMade}/3 шидэлт амжилттай! (+10 XP) Даалгавар биелэхэд дахин ${leftShots} шидэлт дутуу байна!`
+                : `Сагс: 3/3 шидэлт амжилттай! (+10 XP) Цэвэрхэн гоол орлоо!`
+            );
+          }
+        } else {
+          basketball.state = "rebound";
+          basketball.timer = 0;
+          playTone(170, 0.12, "sawtooth", 0.07);
+          spawnFloatingPopup(8.2, 5.6, "Самбар ойлоо! Ойртож шидээрэй", "#f87171");
+        }
+      }
+    } else if (basketball.state === "swish") {
+      basketball.timer += dt;
+      basketball.z = Math.max(0, 24 * (1 - basketball.timer * 2.2));
+      if (basketball.timer > 0.65) {
+        basketball.state = "idle";
+        basketball.x = 7.4;
+        basketball.y = 6.6;
+        basketball.z = 0;
+      }
+    } else if (basketball.state === "rebound") {
+      basketball.timer += dt * 1.35;
+      const t = Math.min(1, basketball.timer);
+      basketball.x = 8.27 - t * 0.87;
+      basketball.y = 5.73 + t * 0.87;
+      basketball.z = Math.abs(Math.cos(t * Math.PI * 1.5)) * 22 * (1 - t);
+      if (t >= 1) {
+        basketball.state = "idle";
+        basketball.x = 7.4;
+        basketball.y = 6.6;
+        basketball.z = 0;
+      }
+    }
+
+    if (isAnyModalOpen() || sceneTransition.active) {
+      player.isMoving = false;
+      return;
+    }
+
+    if (player.pullUpTimer > 0) {
+      player.pullUpTimer -= dt;
+      player.pullUpPhase += dt * 7.8;
+      const currentRep = Math.floor(player.pullUpPhase / (Math.PI * 2)) + 1;
+      if (currentRep > player.pullUpLastRep && currentRep <= 3) {
+        player.pullUpLastRep = currentRep;
+        playTone(440 + currentRep * 65, 0.06, "triangle", 0.06);
+      }
+      player.isMoving = false;
+      return;
+    }
+
+    let vx = 0, vy = 0;
+    if (keys["KeyW"] || keys["ArrowUp"] || activeTouchDirs.has("up")) { vx -= 1; vy -= 1; }
+    if (keys["KeyS"] || keys["ArrowDown"] || activeTouchDirs.has("down")) { vx += 1; vy += 1; }
+    if (keys["KeyA"] || keys["ArrowLeft"] || activeTouchDirs.has("left")) { vx -= 1; vy += 1; }
+    if (keys["KeyD"] || keys["ArrowRight"] || activeTouchDirs.has("right")) { vx += 1; vy -= 1; }
+
+    if (vx !== 0 || vy !== 0) {
+      const len = Math.hypot(vx, vy);
+      vx /= len;
+      vy /= len;
+      const nx = player.x + vx * player.speed * dt;
+      const ny = player.y + vy * player.speed * dt;
+      if (isTileWalkable(nx, player.y)) player.x = nx;
+      if (isTileWalkable(player.x, ny)) player.y = ny;
+      player.waypoints = [];
+      player.pendingAction = null;
+      player.facing = vx - vy >= 0 ? 1 : -1;
+      player.isMoving = true;
+    } else if (player.waypoints.length > 0) {
+      const wp = player.waypoints[0];
+      const dx = wp.x - player.x;
+      const dy = wp.y - player.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.08) {
+        const step = Math.min(dist, player.speed * dt);
+        player.x += (dx / dist) * step;
+        player.y += (dy / dist) * step;
+        player.facing = dx - dy >= 0 ? 1 : -1;
+        player.isMoving = true;
+      } else {
+        player.x = wp.x;
+        player.y = wp.y;
+        player.waypoints.shift();
+        if (player.waypoints.length === 0) {
+          player.isMoving = false;
+          const act = player.pendingAction;
+          player.pendingAction = null;
+          if (act === "pullup") triggerPullUpWorkout();
+          else if (act === "basketball") triggerBasketballShot();
+          else if (act === "enterHouse") switchScene("indoor");
+        }
+      }
+    } else {
+      player.isMoving = false;
+    }
+
+    if (player.isMoving) {
+      player.bob += dt * 12;
+      stepCooldown -= dt;
+      if (stepCooldown <= 0) {
+        playStepSound();
+        stepCooldown = 0.28;
+      }
+      player.trail.push({ x: player.x, y: player.y, alpha: 0.32 });
+      if (player.trail.length > 7) player.trail.shift();
+    } else {
+      player.bob = 0;
+    }
+
+    player.trail.forEach(t => t.alpha -= dt * 0.9);
+    player.trail = player.trail.filter(t => t.alpha > 0);
+
+    if (scene === "outdoor") {
+      if (player.x >= 3.8 && player.x <= 5.4 && player.y <= 2.9) {
+        switchScene("indoor");
+      }
+      if (player.x >= 1.15 && player.x <= 2.75 && player.y >= 6.85 && player.y <= 7.55) {
+        triggerPullUpWorkout();
+      }
+    } else {
+      const nearDesk = player.y <= 4.3 && player.x >= 2.2 && player.x <= 7.6;
+      if (DOM.roomActionsBar) {
+        if (nearDesk) DOM.roomActionsBar.classList.add("visible");
+        else DOM.roomActionsBar.classList.remove("visible");
+      }
+
+      if (player.y >= 8.3 && player.x >= 4.0 && player.x <= 6.0) {
+        switchScene("outdoor");
+      }
+    }
+  }
+
+  /* ==========================================================================
+     ISOMETRIC DRAWING & TRUE 2.5D DEPTH SORTING
+     ========================================================================== */
+  function drawTile(gx, gy, fill, stroke) {
+    const p1 = gridToScreen(gx, gy);
+    const p2 = gridToScreen(gx + 1, gy);
+    const p3 = gridToScreen(gx + 1, gy + 1);
+    const p4 = gridToScreen(gx, gy + 1);
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p3.x, p3.y);
+    ctx.lineTo(p4.x, p4.y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    if (stroke) {
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  function drawIsoBlock(gx, gy, gw, gd, height, topC, leftC, rightC) {
+    const p00 = gridToScreen(gx, gy);
+    const p10 = gridToScreen(gx + gw, gy);
+    const p11 = gridToScreen(gx + gw, gy + gd);
+    const p01 = gridToScreen(gx, gy + gd);
+
+    ctx.beginPath();
+    ctx.moveTo(p01.x, p01.y);
+    ctx.lineTo(p11.x, p11.y);
+    ctx.lineTo(p11.x, p11.y - height);
+    ctx.lineTo(p01.x, p01.y - height);
+    ctx.closePath();
+    ctx.fillStyle = leftC;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(p10.x, p10.y);
+    ctx.lineTo(p11.x, p11.y);
+    ctx.lineTo(p11.x, p11.y - height);
+    ctx.lineTo(p10.x, p10.y - height);
+    ctx.closePath();
+    ctx.fillStyle = rightC;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(p00.x, p00.y - height);
+    ctx.lineTo(p10.x, p10.y - height);
+    ctx.lineTo(p11.x, p11.y - height);
+    ctx.lineTo(p01.x, p01.y - height);
+    ctx.closePath();
+    ctx.fillStyle = topC;
+    ctx.fill();
+  }
+
+  function drawWallFrame(gx, gy, fw, fh, artObj, frameColor) {
+    const p = gridToScreen(gx, gy);
+    const { tileW } = getIsoMetrics();
+    const fy = p.y - tileW * 0.92;
+    ctx.save();
+    ctx.fillStyle = frameColor;
+    ctx.beginPath();
+    ctx.roundRect(p.x - fw / 2 - 3, fy - fh / 2 - 3, fw + 6, fh + 6, 4);
+    ctx.fill();
+
+    const drawable = getArtDrawable(artObj);
+    if (drawable) {
+      try {
+        ctx.drawImage(drawable, p.x - fw / 2, fy - fh / 2, fw, fh);
+      } catch (e) {
+        ctx.fillStyle = artObj.bg1;
+        ctx.fillRect(p.x - fw / 2, fy - fh / 2, fw, fh);
+      }
+    } else {
+      ctx.fillStyle = artObj.bg1;
+      ctx.fillRect(p.x - fw / 2, fy - fh / 2, fw, fh);
+    }
+    ctx.restore();
+  }
+
+  function drawPillLabel(cx, topY, height, radius, bgColor, textColor, fontStr, text, iconImg = null) {
+    ctx.save();
+    ctx.font = fontStr;
+    const textW = ctx.measureText(text).width;
+    const hasIcon = iconImg && iconImg._ready && iconImg.complete && iconImg.naturalWidth > 0;
+    const icoSize = Math.round(height * 0.62);
+    const gap = hasIcon ? 4 : 0;
+    const pillW = textW + 16 + (hasIcon ? icoSize + gap : 0);
+
+    ctx.fillStyle = bgColor;
+    ctx.beginPath();
+    ctx.roundRect(cx - pillW / 2, topY, pillW, height, radius);
+    ctx.fill();
+
+    const contentStartX = cx - (textW + (hasIcon ? icoSize + gap : 0)) / 2;
+    if (hasIcon) {
+      try {
+        ctx.drawImage(iconImg, contentStartX, topY + (height - icoSize) / 2, icoSize, icoSize);
+      } catch (e) {}
+    }
+
+    ctx.fillStyle = textColor;
+    ctx.textAlign = "left";
+    ctx.fillText(text, contentStartX + (hasIcon ? icoSize + gap : 0), topY + height * 0.68);
+    ctx.restore();
+    return pillW;
+  }
+
+  function drawBouncingBadge(sx, sy, text, bgColor, textColor, phaseOffset = 0, iconImg = null) {
+    const bounce = Math.sin(performance.now() * 0.006 + phaseOffset) * 4;
+    const ay = sy + bounce;
+    const pillH = 18;
+
+    drawPillLabel(
+      sx,
+      ay - pillH - 6,
+      pillH,
+      9,
+      bgColor,
+      textColor,
+      "bold 9.5px sans-serif",
+      text,
+      iconImg
+    );
+
+    ctx.save();
+    ctx.fillStyle = bgColor;
+    ctx.beginPath();
+    ctx.moveTo(sx - 5, ay - 6);
+    ctx.lineTo(sx + 5, ay - 6);
+    ctx.lineTo(sx, ay + 1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawPlayerAvatar(tileW) {
+    player.trail.forEach(tr => {
+      const tp = gridToScreen(tr.x, tr.y);
+      ctx.fillStyle = `rgba(37, 99, 235, ${tr.alpha})`;
+      ctx.beginPath();
+      ctx.ellipse(tp.x, tp.y, 10, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    const p = gridToScreen(player.x, player.y);
+    const isPullUp = player.pullUpTimer > 0;
+    const pullLift = isPullUp ? (Math.sin(player.pullUpPhase) * 0.5 + 0.5) * 14 + 8 : 0;
+    const bounce = isPullUp ? pullLift : Math.abs(Math.sin(player.bob)) * 4;
+    const swing = player.isMoving ? Math.sin(player.bob) * 4 : 0;
+
+    ctx.fillStyle = "rgba(15, 23, 42, 0.25)";
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y + 2, 13, 6.5, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    const baseY = p.y - bounce;
+
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(p.x - 4, baseY - 12);
+    ctx.lineTo(p.x - 4 + swing * 0.5, baseY - 2);
+    ctx.moveTo(p.x + 4, baseY - 12);
+    ctx.lineTo(p.x + 4 - swing * 0.5, baseY - 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath();
+    ctx.roundRect(p.x - (player.facing > 0 ? 11 : -3), baseY - 27, 8, 13, 3);
+    ctx.fill();
+
+    ctx.fillStyle = "#2563eb";
+    ctx.beginPath();
+    ctx.roundRect(p.x - 8, baseY - 29, 16, 17, 5);
+    ctx.fill();
+
+    ctx.strokeStyle = "#1d4ed8";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    if (isPullUp) {
+      const barTopY = gridToScreen(1.85, 6.45).y - tileW * 0.96;
+      ctx.moveTo(p.x - 7, baseY - 25);
+      ctx.lineTo(p.x - 8, barTopY);
+      ctx.moveTo(p.x + 7, baseY - 25);
+      ctx.lineTo(p.x + 8, barTopY);
+    } else {
+      ctx.moveTo(p.x - 8, baseY - 25);
+      ctx.lineTo(p.x - 10 - swing * 0.6, baseY - 15);
+      ctx.moveTo(p.x + 8, baseY - 25);
+      ctx.lineTo(p.x + 10 + swing * 0.6, baseY - 15);
+    }
+    ctx.stroke();
+
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath();
+    ctx.arc(p.x, baseY - 37, 8.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#0f172a";
+    ctx.beginPath();
+    ctx.arc(p.x, baseY - 39, 8.8, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#0f172a";
+    const eyeOff = player.facing * 2.5;
+    ctx.fillRect(p.x + eyeOff - 2, baseY - 37, 2, 2);
+    ctx.fillRect(p.x + eyeOff + 2, baseY - 37, 2, 2);
+  }
+
+  function drawScene() {
+    if (!ctx) return;
+    const isDark = document.body.classList.contains("dark-mode");
+    const { tileW } = getIsoMetrics();
+    ctx.clearRect(0, 0, W, H);
+
+    const renderables = [];
+
+    if (scene === "outdoor") {
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, isDark ? "#090d16" : "#dbeafe");
+      sky.addColorStop(1, isDark ? "#111827" : "#f0fdf4");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < 10; x++) {
+          const cell = outdoorGrid[y][x];
+          let fill = (x + y) % 2 === 0 ? (isDark ? "#14532d" : "#86efac") : (isDark ? "#166534" : "#4ade80");
+          if (cell === 2) fill = isDark ? "#475569" : "#e2e8f0";
+          if (cell === 6) fill = isDark ? "#7c2d12" : "#fdba74";
+          drawTile(x, y, fill, "rgba(0,0,0,0.06)");
+        }
+      }
+
+      const courtCenter = gridToScreen(7.5, 6.5);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(courtCenter.x, courtCenter.y, tileW * 0.85, tileW * 0.44, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const houseH = tileW * 1.35;
+      renderables.push({
+        depth: 7.5,
+        draw: () => {
+          drawIsoBlock(2, 0, 5, 3, houseH, isDark ? "#334155" : "#f8fafc", isDark ? "#1e293b" : "#e2e8f0", isDark ? "#0f172a" : "#cbd5e1");
+          drawIsoBlock(1.85, -0.15, 5.3, 3.3, tileW * 0.25, "#dc2626", "#b91c1c", "#991b1b");
+          drawIsoBlock(5.8, 0.4, 0.5, 0.5, houseH + tileW * 0.55, "#7f1d1d", "#991b1b", "#450a0a");
+          drawIsoBlock(4.1, 2.92, 0.85, 0.12, tileW * 0.85, "#fbbf24", "#f59e0b", "#d97706");
+          drawIsoBlock(2.6, 2.94, 0.7, 0.1, tileW * 0.55, "#fef08a", "#fde047", "#eab308");
+          drawIsoBlock(5.7, 2.94, 0.7, 0.1, tileW * 0.55, "#fef08a", "#fde047", "#eab308");
+        }
+      });
+
+      renderables.push({
+        depth: 8.33,
+        draw: () => {
+          drawIsoBlock(1.2, 6.4, 0.16, 0.16, tileW * 1.0, "#64748b", "#475569", "#334155");
+          drawIsoBlock(2.4, 6.4, 0.16, 0.16, tileW * 1.0, "#64748b", "#475569", "#334155");
+          const barL = gridToScreen(1.28, 6.48);
+          const barR = gridToScreen(2.48, 6.48);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(barL.x, barL.y - tileW * 0.98);
+          ctx.lineTo(barR.x, barR.y - tileW * 0.98);
+          ctx.stroke();
+        }
+      });
+
+      renderables.push({
+        depth: 14.0,
+        draw: () => {
+          drawIsoBlock(8.65, 5.25, 0.25, 0.25, tileW * 1.15, "#64748b", "#475569", "#334155");
+          const hoopPos = gridToScreen(8.55, 5.45);
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 2;
+          ctx.fillRect(hoopPos.x - 12, hoopPos.y - tileW * 1.25, 24, 16);
+          ctx.strokeRect(hoopPos.x - 12, hoopPos.y - tileW * 1.25, 24, 16);
+
+          ctx.strokeStyle = "#f97316";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(hoopPos.x - 5, hoopPos.y - tileW * 1.02, 7, 3.5, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      });
+
+      renderables.push({
+        depth: basketball.x + basketball.y,
+        draw: () => {
+          const idleBounce = basketball.state === "idle" ? Math.abs(Math.sin(performance.now() * 0.005)) * 8 : 0;
+          const bPos = gridToScreen(basketball.x, basketball.y);
+          ctx.fillStyle = "rgba(0,0,0,0.22)";
+          ctx.beginPath();
+          ctx.ellipse(bPos.x, bPos.y + 2, 6, 3, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#ea580c";
+          ctx.beginPath();
+          ctx.arc(bPos.x, bPos.y - 5 - idleBounce - basketball.z, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      renderables.push({
+        depth: 9.35 + 7.52,
+        draw: () => {
+          drawIsoBlock(9.1, 7.1, 0.5, 0.85, tileW * 0.25, "#b45309", "#92400e", "#78350f");
+        }
+      });
+
+      lawnDecors.forEach(d => {
+        renderables.push({
+          depth: d.x + d.y,
+          draw: () => {
+            const dp = gridToScreen(d.x, d.y);
+            if (d.type === "stone") {
+              ctx.fillStyle = "#94a3b8";
+              ctx.beginPath();
+              ctx.ellipse(dp.x, dp.y, 5, 3, 0, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = d.color;
+              ctx.beginPath();
+              ctx.arc(dp.x, dp.y - 2, 3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        });
+      });
+
+      for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < 10; x++) {
+          if (outdoorGrid[y][x] === 1) {
+            renderables.push({
+              depth: x + y + 1.0,
+              draw: () => {
+                drawIsoBlock(x + 0.35, y + 0.35, 0.3, 0.3, tileW * 0.45, "#78350f", "#451a03", "#451a03");
+                const tp = gridToScreen(x + 0.5, y + 0.5);
+                ctx.fillStyle = isDark ? "#15803d" : "#22c55e";
+                ctx.beginPath();
+                ctx.arc(tp.x, tp.y - tileW * 0.65, tileW * 0.34, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = isDark ? "#16a34a" : "#4ade80";
+                ctx.beginPath();
+                ctx.arc(tp.x - 4, tp.y - tileW * 0.82, tileW * 0.24, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            });
+          }
+        }
+      }
+
+      renderables.push({
+        depth: player.x + player.y,
+        draw: () => drawPlayerAvatar(tileW)
+      });
+
+      renderables.sort((a, b) => a.depth - b.depth);
+      renderables.forEach(item => item.draw());
+
+      const houseLbl = gridToScreen(4.5, 1.3);
+      drawPillLabel(
+        houseLbl.x,
+        houseLbl.y - houseH - 28,
+        20,
+        10,
+        "rgba(37, 99, 235, 0.96)",
+        "#ffffff",
+        "bold 10px sans-serif",
+        "ТҮВШИНГИЙН УРЛАН",
+        canvasBadgeImages.houseWhite
+      );
+
+      const doorP = gridToScreen(4.52, 3.25);
+      drawBouncingBadge(doorP.x, doorP.y - tileW * 0.92, "ИЙШЭЭ ОР", "rgba(16, 185, 129, 0.96)", "#ffffff", 0, canvasBadgeImages.downWhite);
+
+      const turLbl = gridToScreen(1.85, 6.45);
+      drawBouncingBadge(turLbl.x, turLbl.y - tileW * 1.12, "СУНИАХ (+5 XP)", "rgba(16, 185, 129, 0.96)", "#ffffff", 2.1, canvasBadgeImages.downWhite);
+
+      const courtLbl = gridToScreen(7.7, 6.2);
+      drawBouncingBadge(courtLbl.x, courtLbl.y - tileW * 0.95, `САГС ${Math.min(basketShotsMade, 3)}/3 (+10 XP)`, "rgba(234, 88, 12, 0.96)", "#ffffff", 4.2, canvasBadgeImages.downWhite);
+
+    } else {
+      const roomBg = ctx.createLinearGradient(0, 0, 0, H);
+      roomBg.addColorStop(0, isDark ? "#090d16" : "#e2e8f0");
+      roomBg.addColorStop(1, isDark ? "#111827" : "#f8fafc");
+      ctx.fillStyle = roomBg;
+      ctx.fillRect(0, 0, W, H);
+
+      for (let y = 0; y < 10; y++) {
+        for (let x = 0; x < 10; x++) {
+          const isExit = indoorGrid[y][x] === 4;
+          const fill = isExit
+            ? "#38bdf8"
+            : ((x + y) % 2 === 0
+              ? (isDark ? "#292524" : "#d97706")
+              : (isDark ? "#1c1917" : "#b45309"));
+          drawTile(x, y, fill, isDark ? "rgba(255,255,255,0.04)" : "rgba(120,53,15,0.18)");
+        }
+      }
+
+      for (let cy = 4; cy <= 6; cy++) {
+        for (let cx = 3; cx <= 6; cx++) {
+          const isBorder = cx === 3 || cx === 6 || cy === 4 || cy === 6;
+          drawTile(
+            cx, cy,
+            isBorder ? (isDark ? "#1e3a8a" : "#2563eb") : (isDark ? "#172554" : "#dbeafe"),
+            "rgba(255,255,255,0.15)"
+          );
+        }
+      }
+
+      const sunCenter = gridToScreen(4.8, 4.8);
+      const sunGrad = ctx.createRadialGradient(sunCenter.x, sunCenter.y, 10, sunCenter.x, sunCenter.y, tileW * 2.6);
+      sunGrad.addColorStop(0, isDark ? "rgba(56, 189, 248, 0.14)" : "rgba(254, 243, 199, 0.45)");
+      sunGrad.addColorStop(1, "rgba(254, 243, 199, 0)");
+      ctx.fillStyle = sunGrad;
+      ctx.beginPath();
+      ctx.arc(sunCenter.x, sunCenter.y, tileW * 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      const wallH = tileW * 1.55;
+      drawIsoBlock(0, 0, 10, 0.3, wallH, isDark ? "#334155" : "#f1f5f9", isDark ? "#1e293b" : "#cbd5e1", isDark ? "#0f172a" : "#94a3b8");
+      drawIsoBlock(0, 0, 0.3, 10, wallH, isDark ? "#475569" : "#ffffff", isDark ? "#334155" : "#e2e8f0", isDark ? "#1e293b" : "#cbd5e1");
+
+      const winP = gridToScreen(8.3, 0.25);
+      ctx.fillStyle = isDark ? "#1e293b" : "#bae6fd";
+      ctx.strokeStyle = isDark ? "#38bdf8" : "#64748b";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(winP.x - 24, winP.y - wallH + 14, 48, 36, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(winP.x, winP.y - wallH + 14);
+      ctx.lineTo(winP.x, winP.y - wallH + 50);
+      ctx.moveTo(winP.x - 24, winP.y - wallH + 32);
+      ctx.lineTo(winP.x + 24, winP.y - wallH + 32);
+      ctx.stroke();
+
+      drawWallFrame(0.3, 6.2, 48, 36, wallArts.duduRace, "#dc2626");
+      drawWallFrame(0.3, 3.8, 48, 36, wallArts.aiArt, "#8b5cf6");
+      drawWallFrame(0.3, 1.6, 46, 34, wallArts.camp, "#0284c7");
+      drawWallFrame(3.4, 0.3, 48, 36, wallArts.awards, "#f59e0b");
+      drawWallFrame(6.4, 0.3, 48, 36, wallArts.dudu, "#dc2626");
+
+      renderables.push({
+        depth: 0.53 + 8.05,
+        draw: () => {
+          drawIsoBlock(0.32, 7.4, 0.42, 1.3, tileW * 1.05, "#92400e", "#78350f", "#451a03");
+          const bookColors = ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6"];
+          for (let bi = 0; bi < 5; bi++) {
+            const bp = gridToScreen(0.55, 7.55 + bi * 0.2);
+            ctx.fillStyle = bookColors[bi];
+            ctx.fillRect(bp.x - 4, bp.y - tileW * 0.78, 5, 13);
+            ctx.fillRect(bp.x - 4, bp.y - tileW * 0.45, 5, 13);
+          }
+        }
+      });
+
+      renderables.push({
+        depth: 8.82 + 1.42,
+        draw: () => {
+          drawIsoBlock(8.6, 1.2, 0.45, 0.45, tileW * 0.32, "#c2410c", "#9a3412", "#7c2d12");
+          const plantP = gridToScreen(8.82, 1.42);
+          ctx.fillStyle = "#16a34a";
+          ctx.beginPath();
+          ctx.arc(plantP.x, plantP.y - tileW * 0.48, 12, 0, Math.PI * 2);
+          ctx.arc(plantP.x - 7, plantP.y - tileW * 0.38, 8, 0, Math.PI * 2);
+          ctx.arc(plantP.x + 7, plantP.y - tileW * 0.38, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      renderables.push({
+        depth: 3.6 + 2.05,
+        draw: () => {
+          drawIsoBlock(2.5, 1.4, 2.2, 1.3, tileW * 0.55, "#b45309", "#92400e", "#78350f");
+          drawIsoBlock(2.8, 1.7, 0.55, 0.45, tileW * 0.62, "#334155", "#1e293b", "#0f172a");
+          const lapP = gridToScreen(3.05, 1.85);
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(lapP.x - 8, lapP.y - tileW * 0.78, 16, 10);
+          drawIsoBlock(3.85, 1.85, 0.55, 0.32, tileW * 0.64, "#ef4444", "#dc2626", "#991b1b");
+          const lampP = gridToScreen(4.35, 1.55);
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath();
+          ctx.arc(lampP.x, lampP.y - tileW * 0.72, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      renderables.push({
+        depth: 6.3 + 2.05,
+        draw: () => {
+          drawIsoBlock(5.2, 1.4, 2.2, 1.3, tileW * 0.55, "#1e293b", "#0f172a", "#020617");
+          for (let cr = 0; cr < 4; cr++) {
+            for (let cc = 0; cc < 4; cc++) {
+              const cp = gridToScreen(5.65 + cc * 0.22, 1.75 + cr * 0.22);
+              ctx.fillStyle = (cr + cc) % 2 === 0 ? "#f8fafc" : "#475569";
+              ctx.fillRect(cp.x - 4, cp.y - tileW * 0.57, 7, 4);
+            }
+          }
+          const mugP = gridToScreen(6.95, 1.9);
+          ctx.fillStyle = "#f59e0b";
+          ctx.fillRect(mugP.x - 4, mugP.y - tileW * 0.64, 8, 8);
+          const steamOff = Math.sin(performance.now() * 0.004) * 2;
+          ctx.strokeStyle = "rgba(255,255,255,0.65)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(mugP.x - 1, mugP.y - tileW * 0.68);
+          ctx.lineTo(mugP.x + steamOff, mugP.y - tileW * 0.8);
+          ctx.stroke();
+        }
+      });
+
+      renderables.push({
+        depth: player.x + player.y,
+        draw: () => drawPlayerAvatar(tileW)
+      });
+
+      renderables.sort((a, b) => a.depth - b.depth);
+      renderables.forEach(item => item.draw());
+
+      const infoLbl = gridToScreen(3.3, 2.2);
+      drawPillLabel(
+        infoLbl.x,
+        infoLbl.y - tileW * 0.55 - 26,
+        19,
+        9.5,
+        "rgba(37, 99, 235, 0.95)",
+        "#ffffff",
+        "bold 9.5px sans-serif",
+        "[1] ЗУРАГ & CV",
+        canvasBadgeImages.folderWhite
+      );
+
+      const chessLbl = gridToScreen(6.6, 2.2);
+      drawPillLabel(
+        chessLbl.x,
+        chessLbl.y - tileW * 0.55 - 26,
+        19,
+        9.5,
+        "rgba(245, 158, 11, 0.96)",
+        "#0f172a",
+        "bold 9.5px sans-serif",
+        "[2] ШАТРЫН БОТ",
+        canvasBadgeImages.chessDark
+      );
+    }
+
+    floatingPopups.forEach(fp => {
+      const pos = gridToScreen(fp.gx, fp.gy);
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, fp.life);
+      ctx.fillStyle = fp.color;
+      ctx.font = "bold 12.5px sans-serif";
+      const tw = ctx.measureText(fp.text).width;
+      const hasIco = fp.iconImg && fp.iconImg._ready && fp.iconImg.complete && fp.iconImg.naturalWidth > 0;
+      const sx = pos.x - (tw + (hasIco ? 18 : 0)) / 2;
+      ctx.textAlign = "left";
+      ctx.fillText(fp.text, sx, pos.y - 36);
+      if (hasIco) {
+        try {
+          ctx.drawImage(fp.iconImg, sx + tw + 3, pos.y - 47, 14, 14);
+        } catch (e) {}
+      }
+      ctx.restore();
+    });
+
+    ctx.fillStyle = isDark ? "rgba(56, 189, 248, 0.25)" : "rgba(34, 197, 94, 0.35)";
+    ambientParticles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    if (sceneTransition.alpha > 0) {
+      ctx.fillStyle = `rgba(11, 15, 25, ${sceneTransition.alpha})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+
+  // Pausable 60 FPS Animation Loop (stops cleanly when tab is hidden)
+  let lastFrame = performance.now();
+  let rafId = null;
+
+  function gameLoop(now) {
+    if (document.hidden) {
+      rafId = null;
+      return;
+    }
+    const dt = Math.min(0.05, Math.max(0, (now - lastFrame) / 1000));
+    lastFrame = now;
+    updatePlayer(dt);
+    drawScene();
+    rafId = requestAnimationFrame(gameLoop);
+  }
+
+  function startGameLoop() {
+    if (rafId === null) {
+      lastFrame = performance.now();
+      rafId = requestAnimationFrame(gameLoop);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      clearInputState();
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else {
+      startGameLoop();
+    }
+  });
+
+  startGameLoop();
+
+  const btnStartGameEl = document.getElementById("btnStartGame");
+  if (btnStartGameEl) {
+    btnStartGameEl.addEventListener("click", () => {
+      unlockAudio();
+      playWinFanfare();
+      if (DOM.startOverlay) DOM.startOverlay.style.display = "none";
+    });
+  }
+
+  /* ==========================================================================
+     7. 2-STAGE CHESS AI ENGINE WITH MINIMAX & ALPHA-BETA PRUNING
+     ========================================================================== */
+  const PIECE_VALUE = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 20000 };
+
+  // Piece-Square Positional Tables (White perspective, mirrored vertically for Black)
+  const PST = {
+    p: [
+      [ 0,  0,  0,  0,  0,  0,  0,  0],
+      [50, 50, 50, 50, 50, 50, 50, 50],
+      [10, 10, 20, 30, 30, 20, 10, 10],
+      [ 5,  5, 10, 25, 25, 10,  5,  5],
+      [ 0,  0,  0, 20, 20,  0,  0,  0],
+      [ 5, -5,-10,  0,  0,-10, -5,  5],
+      [ 5, 10, 10,-20,-20, 10, 10,  5],
+      [ 0,  0,  0,  0,  0,  0,  0,  0]
+    ],
+    n: [
+      [-50,-40,-30,-30,-30,-30,-40,-50],
+      [-40,-20,  0,  0,  0,  0,-20,-40],
+      [-30,  0, 10, 15, 15, 10,  0,-30],
+      [-30,  5, 15, 20, 20, 15,  5,-30],
+      [-30,  0, 15, 20, 20, 15,  0,-30],
+      [-30,  5, 10, 15, 15, 10,  5,-30],
+      [-40,-20,  0,  5,  5,  0,-20,-40],
+      [-50,-40,-30,-30,-30,-30,-40,-50]
+    ],
+    b: [
+      [-20,-10,-10,-10,-10,-10,-10,-20],
+      [-10,  0,  0,  0,  0,  0,  0,-10],
+      [-10,  0,  5, 10, 10,  5,  0,-10],
+      [-10,  5,  5, 10, 10,  5,  5,-10],
+      [-10,  0, 10, 10, 10, 10,  0,-10],
+      [-10, 10, 10, 10, 10, 10, 10,-10],
+      [-10,  5,  0,  0,  0,  0,  5,-10],
+      [-20,-10,-10,-10,-10,-10,-10,-20]
+    ],
+    r: [
+      [ 0,  0,  0,  0,  0,  0,  0,  0],
+      [ 5, 10, 10, 10, 10, 10, 10,  5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [-5,  0,  0,  0,  0,  0,  0, -5],
+      [ 0,  0,  0,  5,  5,  0,  0,  0]
+    ],
+    q: [
+      [-20,-10,-10, -5, -5,-10,-10,-20],
+      [-10,  0,  0,  0,  0,  0,  0,-10],
+      [-10,  0,  5,  5,  5,  5,  0,-10],
+      [ -5,  0,  5,  5,  5,  5,  0, -5],
+      [  0,  0,  5,  5,  5,  5,  0, -5],
+      [-10,  5,  5,  5,  5,  5,  0,-10],
+      [-10,  0,  5,  0,  0,  0,  0,-10],
+      [-20,-10,-10, -5, -5,-10,-10,-20]
+    ],
+    k: [
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-30,-40,-40,-50,-50,-40,-40,-30],
+      [-20,-30,-30,-40,-40,-30,-30,-20],
+      [-10,-20,-20,-20,-20,-20,-20,-10],
+      [ 20, 20,  0,  0,  0,  0, 20, 20],
+      [ 20, 30, 10,  0,  0, 10, 30, 20]
+    ]
+  };
+
+  let chessStage = 1;
+  let board = [];
+  let turn = "w";
+  let selectedSq = null;
+  let validMoves = [];
+  let lastMove = null;
+  let hintMove = null;
+  let gameEnded = false;
+  let chessGameId = 0;
+  let pendingChessTimers = [];
+
+  let castlingRights = { wK: true, wQ: true, bK: true, bQ: true };
+  let enPassantTarget = null;
+
+  function clearAllChessTimers() {
+    pendingChessTimers.forEach(id => clearTimeout(id));
+    pendingChessTimers = [];
+  }
+
+  function scheduleChessTimer(fn, delay) {
+    const id = setTimeout(() => {
+      pendingChessTimers = pendingChessTimers.filter(t => t !== id);
+      fn();
+    }, delay);
+    pendingChessTimers.push(id);
+    return id;
+  }
+
+  const BOT_QUOTES = {
+    gameStart1: [
+      '"За, өрөг эхэллээ! Өвөөгийн маань хэлсэнчлэн \'Яаж ялах вэ гэдгээ сайн бод\' шүү!"',
+      '"Өө, дахиад нэг зоригтон ирлээ! 5 нүүдлийн дотор буугаад өгчихгүй биз дээ?"',
+      '"Сайн суугаарай, би цайгаа уугаад дуусахаас өмнө өрөг дуусчих вий дээ!"',
+      '"Шатар ч, код ч нэг л зарчимтай шүү: тэсвэртэй нь хожно!"',
+      '"Төв аймгийн аваргын бот шүү, амархан хожно гэж зүүдлээ ч үгүй биз?"',
+      '"Хөөх, харц чинь их шийдэмгий байна шүү. Тархиа сайн ажиллуулаарай даа!"'
+    ],
+    gameStart2: [
+      '"За одоо жинхэнэ тоглоом эхэллээ! Саяынх чинь зүгээр бие халаалт байсан юм!"',
+      '"v2.0 PRO горим аслаа! Одоо алдаа гаргавал өршөөл байхгүй шүү, найз минь!"',
+      '"Сая аз таарч хожсон уу, эсвэл үнэхээр чаддаг уу? Одоо шалгаад өгье!"',
+      '"Миний бүх процессор чам дээр төвлөрлөө. Нүүгээд бай даа, харъя!"',
+      '"Энэ удаад чамд ганц ч хүү зүгээр өгөхгүй шүү. Бэлэн үү?"'
+    ],
+    playerCaptured: [
+      '"Хөөх, ийм нүүдэл хийнэ гэж зүүдэлсэнгүй шүү! Санамсаргүй дарчихсан юм биш биз?"',
+      '"За яах вэ, энэ удаа өршөөе. Дараагийн нүүдэл дээр чинь харуулъя!"',
+      '"Аая, саяныхыг чинь харсангүй шүү! Гэхдээ наадах чинь урхи байсан юм даа!"',
+      '"Нэг дүрс авчихаад баярлаад байна уу? Хүлээж бай, хариу нь хатуу ирнэ!"',
+      '"Пөөх, нүд чинь хурц болчихсон уу, эсвэл зөвлөгөө товч дарчихав уу?"',
+      '"Миний дүрсийг идчихлээ шүү... Одоо миний уур хүрлээ дээ!"'
+    ],
+    botCaptured: [
+      '"Хэхэ, бэрсээ алдчих вий дээ, сайн хараарай! Наадах чинь зүгээр бэлэг болчихлоо!"',
+      '"Өвөө чинь чамд ингэж заагаагүй л байх даа? Хамгаалалтгүй орхичих юм!"',
+      '"Баярлалаа! Ийм үнэгүй хоолноос татгалздаг бот гэж хаана байх вэ!"',
+      '"Нүдээ нээгээд тоглоорой! Саяын дүрс чинь над руу өөрөө гүйгээд ирлээ шүү дээ!"',
+      '"Төв аймгийн аваргын тактик ийм л байдаг юм даа! Дахиад алийг нь өгөх вэ?"',
+      '"Хөөе, унтаж байгаа юм уу? Дүрс чинь нэг нэгээрээ алга болоод байна шүү!"'
+    ],
+    check: [
+      '"ШАХ! Ноён чинь сандарч эхэллээ шүү, хаашаа зугтах вэ?"',
+      '"За, одоо яаж мултрахыг чинь харъя! Амьсгалах зай үлдээгүй шүү!"',
+      '"Ноёноо хамгаалаарай! Нэг алхвал л дууслаа шүү!"',
+      '"Түгшүүр зарлалаа! Ноён чинь тусламж дуудаад байна!"',
+      '"Хөлс чинь гараад эхэллээ дээ? ШАХ!"'
+    ],
+    special: [
+      '"Сэлгэлт (Castling) хийж ноёноо нуучихлаа шүү! Гэхдээ би тэнд нь ч очоод олно!"',
+      '"Хөөх, En passant дүрмийг мэддэг байх нь ээ! Зүгээр нэг сонирхогч биш бололтой!"',
+      '"Зальтай нүүдэл байна шүү! Дүрмийн номоо сайн уншжээ!"',
+      '"Ноёноо булан руу нуулаа гээд аюулгүй болчихлоо гэж бодоо юу?"',
+      '"Хараач ээ, сэлгэлт хийгээд бүр сүртэй болчихлоо шүү!"'
+    ],
+    normal: [
+      '"Ийм удаан бодох юм уу? Миний батерей дууслаа шүү дээ!"',
+      '"Өвөөгийн маань хэлсэнчлэн \'Яаж ялах вэ гэдгээ сайн бод\' шүү!"',
+      '"Чиний дараагийн 4 нүүдлийн алдааг би аль хэдийн харчихсан!"',
+      '"Уралдааны зам шиг торгон рефлекс, сэрэмжтэй ухаан хэрэгтэй шүү, найз минь!"',
+      '"Нэг л их бодсон хүн... Тэгээд нүүсэн нь энэ үү?"',
+      '"За байз, чи намайг хуурах гээд байна уу, өөрийгөө хуураад байна уу?"'
+    ],
+    botWin: [
+      '"ШАХ МАД! Би хэлсэн биз дээ? Дахиад нэг үзэх үү, эсвэл бууж өгөх үү?"',
+      '"Хэхэ, амархан байлаа! Бэлтгэлээ сайн хийгээд дахин ирээрэй, найз минь!"',
+      '"Мад! Төв аймгийн аваргын ботыг барах арай болоогүй байна даа!"',
+      '"Нүд ирмэхийн зуур л мад тавьчихлаа! Дахин эхлэх товч дараад хариугаа ав!"',
+      '"Өнөөдөр чиний өдөр биш бололтой. Дахиад нэг өрөг тоглоод үзэх үү?"'
+    ],
+    playerWin1: [
+      '"Юу вэ?! Би сая анхаарал сарничихлаа! 2-р үеийн PRO бот дээр чамайг яахыг чинь харъя!"',
+      '"Аз чинь гийлээ шүү! Гэхдээ v2.0 PRO хувилбар дээр ийм юм болохгүй!"',
+      '"Хөөх, үнэхээр мад тавьчихлаа гэж үү?! За яах вэ, хүлээн зөвшөөрье... Одоо PRO-той үз!"',
+      '"Миний код дээр алдаа гарсан байх аа! Дахиад 2-р үе дээр үзэлцье!"',
+      '"Сайн байна! Гэхдээ жинхэнэ хүч 2-р үе дээр байгаа шүү, зориг чинь хүрэх үү?"'
+    ],
+    playerWin2: [
+      '"Би бууж өглөө! Чи үнэхээр Төв аймгийн аварга Б.Түвшинтэй өрсөлдөх хэмжээний шатарчин байна!"',
+      '"Гайхалтай! Миний v2.0 PRO ботыг хүртэл буулгаж авлаа. Доорх хэсгээр Түвшинтэй бодитоор тоглох сорил илгээгээрэй!"',
+      '"Итгэмээргүй юм! Чи миний бүх тооцооллыг эвдлээ. Жинхэнэ мастер байна шүү!"',
+      '"Аварга аа, би ялагдлаа хүлээн зөвшөөрлөө! Одоо эзэнтэй маань өөртэй нь тоглоод үз!"',
+      '"Хэлэх үг алга! Гар барья — чи энэ урлангийн шилдэг шатарчин боллоо!"'
+    ]
+  };
+
+  function getRandomQuote(category) {
+    const list = BOT_QUOTES[category] || BOT_QUOTES.normal;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function setBotEmotion(category) {
+    if (!DOM.botCommentary) return;
+    const msg = getRandomQuote(category);
+    const el = DOM.botCommentary;
+    el.textContent = msg;
+    el.classList.remove("pulse-msg");
+    void el.offsetWidth;
+    el.classList.add("pulse-msg");
+  }
+
+  function isWhite(p) { return p && p === p.toUpperCase(); }
+  function isBlack(p) { return p && p === p.toLowerCase(); }
+  function cloneBoard(b) { return b.map(row => row.slice()); }
+
+  function initChess(stage) {
+    clearAllChessTimers();
+    chessGameId++;
+    chessStage = stage;
+    turn = "w";
+    selectedSq = null;
+    validMoves = [];
+    lastMove = null;
+    hintMove = null;
+    gameEnded = false;
+    enPassantTarget = null;
+
+    if (stage === 1) {
+      if (DOM.btnChessStage2) DOM.btnChessStage2.style.display = "none";
+      if (DOM.chessStageBadge) DOM.chessStageBadge.textContent = "1-Р ҮЕ: Tuvshin-Bot v1.0 (Сурагч)";
+      setBotEmotion("gameStart1");
+      board = [
+        ["r", "", "b", "q", "k", "b", "n", "r"],
+        ["p", "p", "p", "", "p", "p", "p", "p"],
+        ["", "", "n", "", "", "", "", ""],
+        ["", "", "", "p", "", "", "", ""],
+        ["", "", "B", "P", "P", "", "", ""],
+        ["", "", "N", "", "", "N", "", ""],
+        ["P", "P", "P", "", "", "P", "P", "P"],
+        ["R", "", "B", "Q", "K", "", "", "R"]
+      ];
+      castlingRights = {
+        wK: board[7][4] === "K" && board[7][7] === "R",
+        wQ: board[7][4] === "K" && board[7][0] === "R",
+        bK: board[0][4] === "k" && board[0][7] === "r",
+        bQ: board[0][4] === "k" && board[0][0] === "r"
+      };
+    } else {
+      if (DOM.btnChessStage2) DOM.btnChessStage2.style.display = "none";
+      if (DOM.chessStageBadge) DOM.chessStageBadge.textContent = "2-Р ҮЕ: Tuvshin-Bot v2.0 PRO (Аваргын түвшин)";
+      setBotEmotion("gameStart2");
+      board = [
+        ["r", "n", "b", "q", "k", "b", "n", "r"],
+        ["p", "p", "p", "p", "p", "p", "p", "p"],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["", "", "", "", "", "", "", ""],
+        ["P", "P", "P", "P", "P", "P", "P", "P"],
+        ["R", "N", "B", "Q", "K", "B", "N", "R"]
+      ];
+      castlingRights = { wK: true, wQ: true, bK: true, bQ: true };
+    }
+
+    if (DOM.chessTurnText) DOM.chessTurnText.textContent = "Таны ээлж (Цагаан)";
+    renderChessBoard();
+  }
+
+  function isSquareAttacked(b, targetR, targetC, bySide) {
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = b[r][c];
+        if (!p) continue;
+        if ((bySide === "w" && !isWhite(p)) || (bySide === "b" && !isBlack(p))) continue;
+        const type = p.toLowerCase();
+
+        if (type === "p") {
+          const dir = bySide === "w" ? -1 : 1;
+          if (r + dir === targetR && Math.abs(c - targetC) === 1) return true;
+        } else if (type === "n") {
+          const dr = Math.abs(r - targetR), dc = Math.abs(c - targetC);
+          if ((dr === 2 && dc === 1) || (dr === 1 && dc === 2)) return true;
+        } else if (type === "k") {
+          if (Math.abs(r - targetR) <= 1 && Math.abs(c - targetC) <= 1) return true;
+        } else {
+          const dirs = [];
+          if (type === "r" || type === "q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+          if (type === "b" || type === "q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+          for (const [dr, dc] of dirs) {
+            let nr = r + dr, nc = c + dc;
+            while (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+              if (nr === targetR && nc === targetC) return true;
+              if (b[nr][nc]) break;
+              nr += dr;
+              nc += dc;
+            }
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  function isKingInCheck(b, side) {
+    let kr = -1, kc = -1;
+    const targetK = side === "w" ? "K" : "k";
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        if (b[r][c] === targetK) { kr = r; kc = c; }
+      }
+    }
+    if (kr === -1) return true;
+    const opp = side === "w" ? "b" : "w";
+    return isSquareAttacked(b, kr, kc, opp);
+  }
+
+  function getPseudoMoves(b, r, c, rights = castlingRights, ep = enPassantTarget) {
+    const p = b[r][c];
+    if (!p) return [];
+    const white = isWhite(p);
+    const type = p.toLowerCase();
+    const moves = [];
+
+    const addIfValid = (tr, tc, extra = {}) => {
+      if (tr < 0 || tr > 7 || tc < 0 || tc > 7) return false;
+      const target = b[tr][tc];
+      if (!target) {
+        moves.push({ fr: r, fc: c, tr, tc, ...extra });
+        return true;
+      }
+      if ((white && isBlack(target)) || (!white && isWhite(target))) {
+        moves.push({ fr: r, fc: c, tr, tc, ...extra });
+      }
+      return false;
+    };
+
+    if (type === "p") {
+      const dir = white ? -1 : 1;
+      const startRow = white ? 6 : 1;
+      if (r + dir >= 0 && r + dir <= 7 && !b[r + dir][c]) {
+        moves.push({ fr: r, fc: c, tr: r + dir, tc: c });
+        if (r === startRow && !b[r + dir * 2][c]) {
+          moves.push({ fr: r, fc: c, tr: r + dir * 2, tc: c, doublePawn: true });
+        }
+      }
+      [-1, 1].forEach(dc => {
+        const nr = r + dir, nc = c + dc;
+        if (nr >= 0 && nr <= 7 && nc >= 0 && nc <= 7) {
+          const target = b[nr][nc];
+          if (target && ((white && isBlack(target)) || (!white && isWhite(target)))) {
+            moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+          } else if (ep && ep.r === nr && ep.c === nc) {
+            moves.push({ fr: r, fc: c, tr: nr, tc: nc, enPassant: true });
+          }
+        }
+      });
+    } else if (type === "n") {
+      [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr, dc]) => {
+        addIfValid(r + dr, c + dc);
+      });
+    } else if (type === "k") {
+      for (let dr = -1; dr <= 1; dr++) {
+        for (let dc = -1; dc <= 1; dc++) {
+          if (dr !== 0 || dc !== 0) addIfValid(r + dr, c + dc);
+        }
+      }
+      const opp = white ? "b" : "w";
+      const homeRow = white ? 7 : 0;
+      if (r === homeRow && c === 4 && !isSquareAttacked(b, homeRow, 4, opp)) {
+        const canK = white ? rights.wK : rights.bK;
+        const rookK = white ? "R" : "r";
+        if (canK && b[homeRow][7] === rookK && !b[homeRow][5] && !b[homeRow][6]) {
+          if (!isSquareAttacked(b, homeRow, 5, opp) && !isSquareAttacked(b, homeRow, 6, opp)) {
+            moves.push({ fr: homeRow, fc: 4, tr: homeRow, tc: 6, castle: "K" });
+          }
+        }
+        const canQ = white ? rights.wQ : rights.bQ;
+        const rookQ = white ? "R" : "r";
+        if (canQ && b[homeRow][0] === rookQ && !b[homeRow][1] && !b[homeRow][2] && !b[homeRow][3]) {
+          if (!isSquareAttacked(b, homeRow, 3, opp) && !isSquareAttacked(b, homeRow, 2, opp)) {
+            moves.push({ fr: homeRow, fc: 4, tr: homeRow, tc: 2, castle: "Q" });
+          }
+        }
+      }
+    } else {
+      const dirs = [];
+      if (type === "r" || type === "q") dirs.push([-1,0],[1,0],[0,-1],[0,1]);
+      if (type === "b" || type === "q") dirs.push([-1,-1],[-1,1],[1,-1],[1,1]);
+      dirs.forEach(([dr, dc]) => {
+        let nr = r + dr, nc = c + dc;
+        while (addIfValid(nr, nc)) {
+          nr += dr;
+          nc += dc;
+        }
+      });
+    }
+    return moves;
+  }
+
+  function getAllMoves(b, side, rights = castlingRights, ep = enPassantTarget) {
+    const all = [];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = b[r][c];
+        if ((side === "w" && isWhite(p)) || (side === "b" && isBlack(p))) {
+          all.push(...getPseudoMoves(b, r, c, rights, ep));
+        }
+      }
+    }
+    return all;
+  }
+
+  function applyMove(b, m) {
+    const nb = cloneBoard(b);
+    let piece = nb[m.fr][m.fc];
+
+    if (m.enPassant) {
+      nb[m.fr][m.tc] = "";
+    }
+
+    if (m.castle === "K") {
+      nb[m.fr][5] = nb[m.fr][7];
+      nb[m.fr][7] = "";
+    } else if (m.castle === "Q") {
+      nb[m.fr][3] = nb[m.fr][0];
+      nb[m.fr][0] = "";
+    }
+
+    if (piece === "P" && m.tr === 0) piece = "Q";
+    if (piece === "p" && m.tr === 7) piece = "q";
+    nb[m.tr][m.tc] = piece;
+    nb[m.fr][m.fc] = "";
+    return nb;
+  }
+
+  function computeNextCastlingAndEP(bBefore, m, prevRights) {
+    const nextRights = { ...prevRights };
+    const piece = bBefore[m.fr][m.fc];
+    const target = bBefore[m.tr][m.tc];
+
+    if (piece === "K") { nextRights.wK = false; nextRights.wQ = false; }
+    if (piece === "k") { nextRights.bK = false; nextRights.bQ = false; }
+
+    if (piece === "R" && m.fr === 7 && m.fc === 0) nextRights.wQ = false;
+    if (piece === "R" && m.fr === 7 && m.fc === 7) nextRights.wK = false;
+    if (piece === "r" && m.fr === 0 && m.fc === 0) nextRights.bQ = false;
+    if (piece === "r" && m.fr === 0 && m.fc === 7) nextRights.bK = false;
+
+    if (target === "R" && m.tr === 7 && m.tc === 0) nextRights.wQ = false;
+    if (target === "R" && m.tr === 7 && m.tc === 7) nextRights.wK = false;
+    if (target === "r" && m.tr === 0 && m.tc === 0) nextRights.bQ = false;
+    if (target === "r" && m.tr === 0 && m.tc === 7) nextRights.bK = false;
+
+    const nextEP = m.doublePawn ? { r: (m.fr + m.tr) / 2, c: m.fc } : null;
+    return { rights: nextRights, ep: nextEP };
+  }
+
+  function updateCastlingAndEP(bBefore, m) {
+    const next = computeNextCastlingAndEP(bBefore, m, castlingRights);
+    castlingRights = next.rights;
+    enPassantTarget = next.ep;
+  }
+
+  function evaluateBoard(b) {
+    let score = 0;
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const p = b[r][c];
+        if (!p) continue;
+        const type = p.toLowerCase();
+        const val = PIECE_VALUE[type] || 0;
+        const white = isWhite(p);
+        const pstRow = white ? r : 7 - r;
+        const posVal = PST[type] ? PST[type][pstRow][c] : 0;
+        score += white ? (val + posVal) : -(val + posVal);
+      }
+    }
+    return score;
+  }
+
+  function getLegalMoves(b, side, rights = castlingRights, ep = enPassantTarget) {
+    return getAllMoves(b, side, rights, ep).filter(m => {
+      const nb = applyMove(b, m);
+      return !isKingInCheck(nb, side);
+    });
+  }
+
+  // Minimax with Alpha-Beta Pruning (White maximizes, Black minimizes)
+  function minimaxAlphaBeta(b, depth, alpha, beta, side, rights, ep) {
+    const legal = getLegalMoves(b, side, rights, ep);
+    if (legal.length === 0) {
+      if (isKingInCheck(b, side)) {
+        return side === "w" ? (-90000 - depth * 100) : (90000 + depth * 100);
+      }
+      return 0;
+    }
+    if (depth === 0) {
+      return evaluateBoard(b);
+    }
+
+    // Move ordering: captures first for faster alpha-beta pruning
+    legal.sort((m1, m2) => {
+      const cap1 = b[m1.tr][m1.tc] ? 1 : 0;
+      const cap2 = b[m2.tr][m2.tc] ? 1 : 0;
+      return cap2 - cap1;
+    });
+
+    if (side === "w") {
+      let maxEval = -Infinity;
+      for (const m of legal) {
+        const nb = applyMove(b, m);
+        const ns = computeNextCastlingAndEP(b, m, rights);
+        const ev = minimaxAlphaBeta(nb, depth - 1, alpha, beta, "b", ns.rights, ns.ep);
+        if (ev > maxEval) maxEval = ev;
+        if (ev > alpha) alpha = ev;
+        if (beta <= alpha) break;
+      }
+      return maxEval;
+    } else {
+      let minEval = Infinity;
+      for (const m of legal) {
+        const nb = applyMove(b, m);
+        const ns = computeNextCastlingAndEP(b, m, rights);
+        const ev = minimaxAlphaBeta(nb, depth - 1, alpha, beta, "w", ns.rights, ns.ep);
+        if (ev < minEval) minEval = ev;
+        if (ev < beta) beta = ev;
+        if (beta <= alpha) break;
+      }
+      return minEval;
+    }
+  }
+
+  function handleSquareClick(r, c) {
+    if (turn !== "w" || gameEnded) return;
+    unlockAudio();
+
+    const move = validMoves.find(m => m.tr === r && m.tc === c);
+    if (move) {
+      executePlayerMove(move);
+      return;
+    }
+
+    const p = board[r][c];
+    if (isWhite(p)) {
+      selectedSq = { r, c };
+      validMoves = getLegalMoves(board, "w").filter(m => m.fr === r && m.fc === c);
+      hintMove = null;
+      playTone(540, 0.045, "sine", 0.055);
+    } else {
+      selectedSq = null;
+      validMoves = [];
+    }
+    renderChessBoard();
+  }
+
+  function executePlayerMove(move) {
+    if (turn !== "w" || gameEnded) return;
+    const captured = Boolean(board[move.tr][move.tc]) || Boolean(move.enPassant);
+    const isSpecial = Boolean(move.castle) || Boolean(move.enPassant);
+
+    updateCastlingAndEP(board, move);
+    board = applyMove(board, move);
+    lastMove = move;
+    selectedSq = null;
+    validMoves = [];
+    hintMove = null;
+    captured ? playCaptureSound() : playMoveSound();
+    renderChessBoard();
+
+    completeQuest("chess");
+
+    if (isSpecial) {
+      setBotEmotion("special");
+    } else if (captured) {
+      setBotEmotion("playerCaptured");
+    }
+
+    const botLegal = getLegalMoves(board, "b");
+    if (botLegal.length === 0) {
+      if (isKingInCheck(board, "b")) {
+        handlePlayerWinStage();
+      } else {
+        handleStalemate();
+      }
+      return;
+    }
+
+    turn = "b";
+    if (DOM.chessTurnText) {
+      DOM.chessTurnText.textContent =
+        chessStage === 1 ? "Tuvshin-Bot v1.0 бодож байна..." : "Tuvshin-Bot v2.0 PRO тооцоолж байна...";
+    }
+
+    const activeGameId = chessGameId;
+    scheduleChessTimer(() => {
+      if (activeGameId !== chessGameId || turn !== "b" || gameEnded) return;
+      makeBotMove(captured || isSpecial);
+    }, 450);
+  }
+
+  function makeBotMove(playerJustActedSpecial) {
+    if (gameEnded || turn !== "b") return;
+    const legal = getLegalMoves(board, "b");
+    if (legal.length === 0) {
+      if (isKingInCheck(board, "b")) handlePlayerWinStage();
+      else handleStalemate();
+      return;
+    }
+
+    // Order captures first for efficient alpha-beta search
+    legal.sort((m1, m2) => (board[m2.tr][m2.tc] ? 1 : 0) - (board[m1.tr][m1.tc] ? 1 : 0));
+
+    let chosen = legal[0];
+    if (chessStage === 1) {
+      // Stage 1: Depth-1 evaluation with human-like slight inaccuracy
+      let bestVal = Infinity;
+      legal.forEach(m => {
+        const b1 = applyMove(board, m);
+        const ns = computeNextCastlingAndEP(board, m, castlingRights);
+        const baseScore = minimaxAlphaBeta(b1, 0, -Infinity, Infinity, "w", ns.rights, ns.ep);
+        const noise = Math.random() * 110 - 55;
+        if (baseScore + noise < bestVal) {
+          bestVal = baseScore + noise;
+          chosen = m;
+        }
+      });
+    } else {
+      // Stage 2 PRO: Depth-2 Minimax with Alpha-Beta Pruning & tight positional accuracy
+      let bestVal = Infinity;
+      let alpha = -Infinity;
+      const beta = Infinity;
+      for (const m of legal) {
+        const b1 = applyMove(board, m);
+        const ns = computeNextCastlingAndEP(board, m, castlingRights);
+        const score = minimaxAlphaBeta(b1, 1, alpha, beta, "w", ns.rights, ns.ep);
+        const jitter = Math.random() * 12 - 6;
+        if (score + jitter < bestVal) {
+          bestVal = score + jitter;
+          chosen = m;
+        }
+      }
+    }
+
+    const captured = Boolean(board[chosen.tr][chosen.tc]) || Boolean(chosen.enPassant);
+    const isSpecial = Boolean(chosen.castle) || Boolean(chosen.enPassant);
+
+    updateCastlingAndEP(board, chosen);
+    board = applyMove(board, chosen);
+    lastMove = chosen;
+    captured ? playCaptureSound() : playMoveSound();
+    renderChessBoard();
+
+    const playerLegal = getLegalMoves(board, "w");
+    if (playerLegal.length === 0) {
+      gameEnded = true;
+      if (isKingInCheck(board, "w")) {
+        if (DOM.chessTurnText) DOM.chessTurnText.innerHTML = `${icon("crown")} ШАХ МАД! Бот хожлоо!`;
+        setBotEmotion("botWin");
+      } else {
+        handleStalemate();
+      }
+      return;
+    }
+
+    turn = "w";
+    const inCheck = isKingInCheck(board, "w");
+    if (DOM.chessTurnText) {
+      DOM.chessTurnText.innerHTML = inCheck
+        ? `${icon("warn")} ШАХ! Таны ээлж (Цагаан)`
+        : "Таны ээлж (Цагаан)";
+    }
+
+    if (inCheck) {
+      setBotEmotion("check");
+    } else if (isSpecial) {
+      setBotEmotion("special");
+    } else if (captured) {
+      setBotEmotion("botCaptured");
+    } else if (!playerJustActedSpecial) {
+      setBotEmotion("normal");
+    }
+  }
+
+  function handleStalemate() {
+    gameEnded = true;
+    playTone(440, 0.2, "sine", 0.08);
+    if (DOM.chessTurnText) DOM.chessTurnText.textContent = "ПАТ! Хайнцлаа (Тэнцээ)";
+    if (DOM.botCommentary) {
+      DOM.botCommentary.textContent =
+        '"Шахгүйгээр нүүдэлгүй болчихлоо — энэ бол Пат буюу тэнцээ! Хожихын тулд Ноёнд заавал МАД тавих ёстой шүү. Дахин оролдоорой!"';
+    }
+  }
+
+  function handlePlayerWinStage() {
+    gameEnded = true;
+    playWinFanfare();
+
+    if (chessStage === 1) {
+      if (DOM.chessTurnText) DOM.chessTurnText.innerHTML = `${icon("trophy")} МАД! 1-Р ҮЕИЙГ ЯЛЛАА!`;
+      setBotEmotion("playerWin1");
+      if (DOM.victoryHeadline) DOM.victoryHeadline.innerHTML = `${icon("swords")} REAL PLAYER CHALLENGE (1-Р ҮЕ ЯЛЛАА)`;
+      if (DOM.victoryChallengeBox) DOM.victoryChallengeBox.classList.add("show");
+      if (DOM.btnChessStage2) DOM.btnChessStage2.style.display = "inline-flex";
+    } else {
+      if (DOM.chessTurnText) DOM.chessTurnText.innerHTML = `${icon("trophy")} МАД! 2-Р ҮЕИЙГ Ч БАС ЯЛЛАА!`;
+      setBotEmotion("playerWin2");
+      if (DOM.victoryHeadline) DOM.victoryHeadline.innerHTML = `${icon("swords")} REAL PLAYER CHALLENGE (PRO ЯЛЛАА)`;
+      if (DOM.victoryChallengeBox) DOM.victoryChallengeBox.classList.add("show");
+      if (DOM.btnChessStage2) DOM.btnChessStage2.style.display = "none";
+    }
+  }
+
+  const btnChessHintEl = document.getElementById("btnChessHint");
+  if (btnChessHintEl) {
+    btnChessHintEl.addEventListener("click", () => {
+      if (turn !== "w" || gameEnded) return;
+      unlockAudio();
+      const legal = getLegalMoves(board, "w");
+      if (legal.length === 0) return;
+      let best = legal[0];
+      let bestScore = -Infinity;
+      for (const m of legal) {
+        const nb = applyMove(board, m);
+        const ns = computeNextCastlingAndEP(board, m, castlingRights);
+        const sc = minimaxAlphaBeta(nb, 1, -Infinity, Infinity, "b", ns.rights, ns.ep);
+        if (sc > bestScore) {
+          bestScore = sc;
+          best = m;
+        }
+      }
+      hintMove = best;
+      selectedSq = { r: best.fr, c: best.fc };
+      validMoves = [best];
+      playTone(784, 0.08, "sine", 0.07);
+      renderChessBoard();
+    });
+  }
+
+  const btnChessResetEl = document.getElementById("btnChessReset");
+  if (btnChessResetEl) {
+    btnChessResetEl.addEventListener("click", () => {
+      unlockAudio();
+      if (DOM.victoryChallengeBox) DOM.victoryChallengeBox.classList.remove("show");
+      initChess(1);
+    });
+  }
+
+  if (DOM.btnChessStage2) {
+    DOM.btnChessStage2.addEventListener("click", () => {
+      unlockAudio();
+      initChess(2);
+    });
+  }
+
+  function sanitizeChessUsername(raw) {
+    return String(raw || "").trim().replace(/^@+/, "").replace(/[^a-zA-Z0-9_-]/g, "");
+  }
+
+  function validateChessProfileUrl(rawUrl) {
+    const trimmed = String(rawUrl || "").trim();
+    if (!trimmed) return { valid: false, empty: true, normalizedUrl: "", handle: "" };
+    const match = trimmed.match(/^https:\/\/(?:www\.)?chess\.com\/member\/([a-zA-Z0-9_-]{2,40})\/?$/i);
+    if (!match) return { valid: false, empty: false, normalizedUrl: "", handle: "" };
+    const safeHandle = match[1];
+    return {
+      valid: true,
+      empty: false,
+      normalizedUrl: `https://www.chess.com/member/${safeHandle}`,
+      handle: safeHandle
+    };
+  }
+
+  function validateChallengeInputs(showErrors = false) {
+    const nameEl = document.getElementById("challengerName");
+    const userEl = document.getElementById("challengerChessUsername");
+    const profEl = document.getElementById("challengerChessProfile");
+    const warnName = document.getElementById("warnChallengerName");
+    const warnUser = document.getElementById("warnChessUsername");
+    const warnProf = document.getElementById("warnChessProfile");
+    const previewCard = document.getElementById("chessProfilePreview");
+    const previewHandle = document.getElementById("previewChessHandle");
+    const previewLink = document.getElementById("previewChessLink");
+
+    if (!nameEl || !userEl || !profEl) return { isValid: false };
+
+    const rawName = nameEl.value.trim();
+    const cleanUser = sanitizeChessUsername(userEl.value);
+    const rawProf = profEl.value.trim();
+
+    let resolvedProfileUrl = "";
+    let profileValid = false;
+    let previewUser = cleanUser;
+
+    if (rawProf === "" && cleanUser !== "") {
+      resolvedProfileUrl = `https://www.chess.com/member/${cleanUser}`;
+      profileValid = true;
+    } else {
+      const check = validateChessProfileUrl(rawProf);
+      profileValid = check.valid;
+      resolvedProfileUrl = check.normalizedUrl;
+      if (check.handle) previewUser = check.handle;
+    }
+
+    if (previewCard && previewHandle && previewLink) {
+      if (profileValid && resolvedProfileUrl) {
+        previewHandle.textContent = `@${previewUser || "player"}`;
+        previewLink.href = resolvedProfileUrl;
+        previewCard.classList.add("visible");
+      } else {
+        previewCard.classList.remove("visible");
+      }
+    }
+
+    const nameOk = rawName.length > 0;
+    const userOk = cleanUser.length > 0;
+    const profOk = (rawProf === "" && userOk) || profileValid;
+
+    if (showErrors) {
+      nameEl.classList.toggle("input-invalid", !nameOk);
+      if (warnName) warnName.classList.toggle("visible", !nameOk);
+
+      userEl.classList.toggle("input-invalid", !userOk);
+      if (warnUser) warnUser.classList.toggle("visible", !userOk);
+
+      profEl.classList.toggle("input-invalid", !profOk);
+      if (warnProf) warnProf.classList.toggle("visible", !profOk);
+    } else {
+      if (nameOk) { nameEl.classList.remove("input-invalid"); if (warnName) warnName.classList.remove("visible"); }
+      if (userOk) { userEl.classList.remove("input-invalid"); if (warnUser) warnUser.classList.remove("visible"); }
+      if (profOk) { profEl.classList.remove("input-invalid"); if (warnProf) warnProf.classList.remove("visible"); }
+    }
+
+    return {
+      isValid: nameOk && userOk && profOk,
+      name: rawName || "Anonymous Challenger",
+      username: cleanUser || "Unknown",
+      profileUrl: resolvedProfileUrl || (cleanUser ? `https://www.chess.com/member/${cleanUser}` : "https://www.chess.com")
+    };
+  }
+
+  function updateChallengeMail() {
+    const nameEl = document.getElementById("challengerName");
+    const userEl = document.getElementById("challengerChessUsername");
+    const profEl = document.getElementById("challengerChessProfile");
+    const msgEl = document.getElementById("challengerMsg");
+    const sendBtn = document.getElementById("sendChallengeMail");
+    if (!nameEl || !userEl || !profEl || !msgEl || !sendBtn) return;
+
+    const status = validateChallengeInputs(false);
+    const name = status.name;
+    const username = status.username;
+    const profileUrl = status.profileUrl;
+    const message = msgEl.value.trim() || "Ботыг чинь яллаа! Бодитоор шатар тоглоё.";
+
+    const subject = encodeURIComponent(`Chess Challenge — @${username} vs Tuvshiiin`);
+    const bodyText =
+`Сайн байна уу, Tuvshiiin!
+
+Би таны 2.5D portfolio website дээрх Chess AI bot-ыг яллаа.
+
+CHESS.COM CHALLENGE
+Нэр: ${name}
+Chess.com Username: @${username}
+Chess.com Profile:
+${profileUrl}
+
+Зурвас:
+${message}
+
+Би таныг Chess.com дээр бодитоор тоглохыг урьж байна.
+
+Хүндэтгэсэн,
+${name}`;
+
+    sendBtn.href = `mailto:tuvshinbayarmagnai@gmail.com?subject=${subject}&body=${encodeURIComponent(bodyText)}`;
+  }
+
+  ["challengerName", "challengerChessUsername", "challengerChessProfile", "challengerMsg"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener("input", () => {
+        if (id === "challengerChessUsername") {
+          const clean = sanitizeChessUsername(el.value);
+          const profEl = document.getElementById("challengerChessProfile");
+          if (profEl && !profEl.dataset.userEdited) {
+            profEl.value = clean ? `https://www.chess.com/member/${clean}` : "";
+          }
+        }
+        if (id === "challengerChessProfile") {
+          el.dataset.userEdited = el.value.trim() === "" ? "" : "1";
+        }
+        updateChallengeMail();
+      });
+    }
+  });
+
+  const sendChallengeBtn = document.getElementById("sendChallengeMail");
+  if (sendChallengeBtn) {
+    sendChallengeBtn.addEventListener("click", (e) => {
+      updateChallengeMail();
+      const check = validateChallengeInputs(true);
+      if (!check.isValid) {
+        e.preventDefault();
+        playTone(180, 0.14, "sawtooth", 0.08);
+      } else {
+        playWinFanfare();
+      }
+    });
+  }
+  updateChallengeMail();
+
+  function renderChessBoard() {
+    if (!DOM.chessBoard) return;
+    DOM.chessBoard.innerHTML = "";
+    const files = ["a", "b", "c", "d", "e", "f", "g", "h"];
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const sq = document.createElement("div");
+        sq.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+        sq.setAttribute("role", "gridcell");
+        sq.setAttribute("tabindex", "0");
+        sq.setAttribute("aria-label", `${files[c]}${8 - r}`);
+
+        if (selectedSq && selectedSq.r === r && selectedSq.c === c) sq.classList.add("selected");
+        if (lastMove && ((lastMove.fr === r && lastMove.fc === c) || (lastMove.tr === r && lastMove.tc === c))) {
+          sq.classList.add("last-move");
+        }
+        if (hintMove && hintMove.fr === r && hintMove.fc === c) sq.classList.add("hint-from");
+        if (hintMove && hintMove.tr === r && hintMove.tc === c) sq.classList.add("hint-to");
+        if (validMoves.some(m => m.tr === r && m.tc === c)) sq.classList.add("valid-target");
+
+        const p = board[r][c];
+        if (p && PIECES[p]) {
+          sq.innerHTML = PIECES[p];
+        }
+
+        sq.addEventListener("click", () => handleSquareClick(r, c));
+        sq.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleSquareClick(r, c);
+          }
+        });
+        DOM.chessBoard.appendChild(sq);
+      }
+    }
+  }
+
+  updateQuestUI();
+  initChess(1);
+})();
+</script>
+</body>
+</html>
